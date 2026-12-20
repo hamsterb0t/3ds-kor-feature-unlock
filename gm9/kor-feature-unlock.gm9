@@ -1,0 +1,438 @@
+# 3DS KOR Feature Unlock: copies the original files of this console that the app needs to the SD card.
+# Run it in GodMode9 v2.1.1 or newer: HOME button > Scripts... > kor-feature-unlock
+# It only reads the console's memory. It writes only to 0:/3ds/kor-feature-unlock/source
+# Made by tools/make_gm9.py from data/kit.bin. Do not change it by hand.
+
+set PREVIEW_MODE "3DS KOR Feature Unlock\n \nCopies original files of this\nconsole to the SD card.\n \nNothing in the console is changed."
+set ERRORMSG "Copying failed.\nNothing in the console was changed.\n \nTake a photo of this screen."
+set SUCCESSMSG ""
+set OUT "0:/3ds/kor-feature-unlock/source"
+
+# the NAND the app runs on: it leaves this file when Luma3DS started the console from the EmuNAND
+set NAND "1:"
+if exist 0:/3ds/kor-feature-unlock/emunand
+	set NAND "4:"
+end
+
+# the Korean firmware only: region 5 (KOR) in SecureInfo and the Korean HOME Menu
+set KREG ""
+if exist $[NAND]/rw/sys/SecureInfo_A
+	fget $[NAND]/rw/sys/SecureInfo_A@100:1 KREG
+elif exist $[NAND]/rw/sys/SecureInfo_B
+	fget $[NAND]/rw/sys/SecureInfo_B@100:1 KREG
+end
+if chk "$[KREG]" ""
+	echo "The region could not be read\nfrom $[NAND] (1: SysNAND, 4: EmuNAND).\nStart 3DS KOR Feature Unlock once,\nthen run this script again.\n \nNothing was changed."
+	goto Stop
+end
+if not chk "$[KREG]" "05"
+	echo "This is not a Korean firmware.\nThis script works on the Korean\nfirmware only.\n \nNothing was changed."
+	goto Stop
+end
+if not exist $[NAND]/title/00040030/00008a02/content
+	echo "The Korean HOME Menu is not there.\nThis script works on the Korean\nfirmware only.\n \nNothing was changed."
+	goto Stop
+end
+
+allow -a 0:/3ds/kor-feature-unlock
+# old copies go, except what came from a file the app saved: that file is gone by now
+rm -o -s $[OUT]/000400300000A902
+rm -o -s $[OUT]/0004001000027000
+rm -o -s $[OUT]/0004003000008B02
+rm -o -s $[OUT]/000400100002C000
+rm -o -s $[OUT]/0004001B00018002
+rm -o -s $[OUT]/0004001B00018102
+rm -o -s $[OUT]/000400300000BD02
+rm -o -s $[OUT]/0004009B00014202
+rm -o -s $[OUT]/0004001B00018202
+rm -o -s $[OUT]/emunand
+
+# 000400300000A902: 1 file
+if exist $[NAND]/title/00040030/0000a902/content
+	for $[NAND]/title/00040030/0000a902/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/message/KR_Hangeul/menu_msbt_LZ.bin
+			cp -k -n G:/romfs/message/KR_Hangeul/menu_msbt_LZ.bin $[OUT]/000400300000A902/message/KR_Hangeul/menu_msbt_LZ.bin
+		end
+		imgumount
+	next
+end
+# 0004001000027000: 3 files
+if exist $[NAND]/title/00040010/00027000/content
+	for $[NAND]/title/00040010/00027000/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/message_KR_LZ.bin
+			cp -k -n G:/romfs/message_KR_LZ.bin $[OUT]/0004001000027000/message_KR_LZ.bin
+			cp -k -n G:/romfs/font/Hud_KR.bcfnt $[OUT]/0004001000027000/font/Hud_KR.bcfnt
+			cp -k -n G:/exefs/banner $[OUT]/0004001000027000/exefs/banner
+		end
+		imgumount
+	next
+end
+# 0004003000008B02: 2 files
+if exist $[NAND]/title/00040030/00008b02/content
+	for $[NAND]/title/00040030/00008b02/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/message/US_English/message.msbt.lz
+			cp -k -n G:/romfs/message/US_English/message.msbt.lz $[OUT]/0004003000008B02/message/US_English/message.msbt.lz
+			cp -k -n G:/romfs/message/US_English/RI.mstl.lz $[OUT]/0004003000008B02/message/US_English/RI.mstl.lz
+		end
+		imgumount
+	next
+end
+# 000400100002C000: 1 file
+if exist $[NAND]/title/00040010/0002c000/content
+	for $[NAND]/title/00040010/0002c000/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/message/US_English/cave.msbt
+			cp -k -n G:/romfs/message/US_English/cave.msbt $[OUT]/000400100002C000/message/US_English/cave.msbt
+		end
+		imgumount
+	next
+end
+# 0004001B00018002: 200 files
+if exist $[NAND]/title/0004001b/00018002/content
+	for $[NAND]/title/0004001b/00018002/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/css/all.min.css
+			cp -k -n G:/romfs/css/all.min.css $[OUT]/0004001B00018002/css/all.min.css
+			cp -k -n G:/romfs/images/alert_00.png $[OUT]/0004001B00018002/images/alert_00.png
+			cp -k -n G:/romfs/images/btn_bg_01.png $[OUT]/0004001B00018002/images/btn_bg_01.png
+			cp -k -n G:/romfs/images/btn_bg_01b.png $[OUT]/0004001B00018002/images/btn_bg_01b.png
+			cp -k -n G:/romfs/images/btn_bg_02.png $[OUT]/0004001B00018002/images/btn_bg_02.png
+			cp -k -n G:/romfs/images/btn_bg_03.png $[OUT]/0004001B00018002/images/btn_bg_03.png
+			cp -k -n G:/romfs/images/btn_bg_04.png $[OUT]/0004001B00018002/images/btn_bg_04.png
+			cp -k -n G:/romfs/images/btn_bg_05.png $[OUT]/0004001B00018002/images/btn_bg_05.png
+			cp -k -n G:/romfs/images/btn_bg_06.png $[OUT]/0004001B00018002/images/btn_bg_06.png
+			cp -k -n G:/romfs/images/btn_btbg_01.png $[OUT]/0004001B00018002/images/btn_btbg_01.png
+			cp -k -n G:/romfs/images/btn_btbg_21.png $[OUT]/0004001B00018002/images/btn_btbg_21.png
+			cp -k -n G:/romfs/images/btn_line_01.png $[OUT]/0004001B00018002/images/btn_line_01.png
+			cp -k -n G:/romfs/images/btn_question.png $[OUT]/0004001B00018002/images/btn_question.png
+			cp -k -n G:/romfs/images/btn_question_mini.png $[OUT]/0004001B00018002/images/btn_question_mini.png
+			cp -k -n G:/romfs/images/btn_slide_left.png $[OUT]/0004001B00018002/images/btn_slide_left.png
+			cp -k -n G:/romfs/images/btn_slide_right.png $[OUT]/0004001B00018002/images/btn_slide_right.png
+			cp -k -n G:/romfs/images/card_mc.png $[OUT]/0004001B00018002/images/card_mc.png
+			cp -k -n G:/romfs/images/card_visa.png $[OUT]/0004001B00018002/images/card_visa.png
+			cp -k -n G:/romfs/images/common_bg01.png $[OUT]/0004001B00018002/images/common_bg01.png
+			cp -k -n G:/romfs/images/common_bg02.png $[OUT]/0004001B00018002/images/common_bg02.png
+			cp -k -n G:/romfs/images/damii01.png $[OUT]/0004001B00018002/images/damii01.png
+			cp -k -n G:/romfs/images/damii02.png $[OUT]/0004001B00018002/images/damii02.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_01.png $[OUT]/0004001B00018002/images/del_rbtn_bg_01.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_02.png $[OUT]/0004001B00018002/images/del_rbtn_bg_02.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_03.png $[OUT]/0004001B00018002/images/del_rbtn_bg_03.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_04.png $[OUT]/0004001B00018002/images/del_rbtn_bg_04.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_21.png $[OUT]/0004001B00018002/images/del_rbtn_bg_21.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_22.png $[OUT]/0004001B00018002/images/del_rbtn_bg_22.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_23.png $[OUT]/0004001B00018002/images/del_rbtn_bg_23.png
+			cp -k -n G:/romfs/images/del_rbtn_bg_24.png $[OUT]/0004001B00018002/images/del_rbtn_bg_24.png
+			cp -k -n G:/romfs/images/havewiiu_02.png $[OUT]/0004001B00018002/images/havewiiu_02.png
+			cp -k -n G:/romfs/images/icon_pear.png $[OUT]/0004001B00018002/images/icon_pear.png
+			cp -k -n G:/romfs/images/icon_pear02.png $[OUT]/0004001B00018002/images/icon_pear02.png
+			cp -k -n G:/romfs/images/icon_setup_01.png $[OUT]/0004001B00018002/images/icon_setup_01.png
+			cp -k -n G:/romfs/images/icon_setup_01s.png $[OUT]/0004001B00018002/images/icon_setup_01s.png
+			cp -k -n G:/romfs/images/icon_setup_02.png $[OUT]/0004001B00018002/images/icon_setup_02.png
+			cp -k -n G:/romfs/images/icon_setup_03.png $[OUT]/0004001B00018002/images/icon_setup_03.png
+			cp -k -n G:/romfs/images/icon_setup_04.png $[OUT]/0004001B00018002/images/icon_setup_04.png
+			cp -k -n G:/romfs/images/icon_setup_05.png $[OUT]/0004001B00018002/images/icon_setup_05.png
+			cp -k -n G:/romfs/images/illustrat_01.png $[OUT]/0004001B00018002/images/illustrat_01.png
+			cp -k -n G:/romfs/images/illustrat_02.png $[OUT]/0004001B00018002/images/illustrat_02.png
+			cp -k -n G:/romfs/images/illustrat_03.png $[OUT]/0004001B00018002/images/illustrat_03.png
+			cp -k -n G:/romfs/images/illustrat_05.png $[OUT]/0004001B00018002/images/illustrat_05.png
+			cp -k -n G:/romfs/images/illustrat_07.png $[OUT]/0004001B00018002/images/illustrat_07.png
+			cp -k -n G:/romfs/images/illustrat_08.png $[OUT]/0004001B00018002/images/illustrat_08.png
+			cp -k -n G:/romfs/images/illustrat_09.png $[OUT]/0004001B00018002/images/illustrat_09.png
+			cp -k -n G:/romfs/images/illustrat_10.png $[OUT]/0004001B00018002/images/illustrat_10.png
+			cp -k -n G:/romfs/images/illustrat_11.png $[OUT]/0004001B00018002/images/illustrat_11.png
+			cp -k -n G:/romfs/images/illustrat_12.png $[OUT]/0004001B00018002/images/illustrat_12.png
+			cp -k -n G:/romfs/images/illustrat_20.png $[OUT]/0004001B00018002/images/illustrat_20.png
+			cp -k -n G:/romfs/images/illustrat_27.png $[OUT]/0004001B00018002/images/illustrat_27.png
+			cp -k -n G:/romfs/images/illustrat_28.png $[OUT]/0004001B00018002/images/illustrat_28.png
+			cp -k -n G:/romfs/images/illustrat_31.png $[OUT]/0004001B00018002/images/illustrat_31.png
+			cp -k -n G:/romfs/images/mii_bg_01.png $[OUT]/0004001B00018002/images/mii_bg_01.png
+			cp -k -n G:/romfs/images/mii_bg_01_login.png $[OUT]/0004001B00018002/images/mii_bg_01_login.png
+			cp -k -n G:/romfs/images/mii_bg_02.png $[OUT]/0004001B00018002/images/mii_bg_02.png
+			cp -k -n G:/romfs/images/ndnsetup01_eudu.png $[OUT]/0004001B00018002/images/ndnsetup01_eudu.png
+			cp -k -n G:/romfs/images/ndnsetup01_euen.png $[OUT]/0004001B00018002/images/ndnsetup01_euen.png
+			cp -k -n G:/romfs/images/ndnsetup01_eufr.png $[OUT]/0004001B00018002/images/ndnsetup01_eufr.png
+			cp -k -n G:/romfs/images/ndnsetup01_euge.png $[OUT]/0004001B00018002/images/ndnsetup01_euge.png
+			cp -k -n G:/romfs/images/ndnsetup01_euit.png $[OUT]/0004001B00018002/images/ndnsetup01_euit.png
+			cp -k -n G:/romfs/images/ndnsetup01_eupo.png $[OUT]/0004001B00018002/images/ndnsetup01_eupo.png
+			cp -k -n G:/romfs/images/ndnsetup01_euru.png $[OUT]/0004001B00018002/images/ndnsetup01_euru.png
+			cp -k -n G:/romfs/images/ndnsetup01_eusp.png $[OUT]/0004001B00018002/images/ndnsetup01_eusp.png
+			cp -k -n G:/romfs/images/ndnsetup01_jpja.png $[OUT]/0004001B00018002/images/ndnsetup01_jpja.png
+			cp -k -n G:/romfs/images/ndnsetup01_usen.png $[OUT]/0004001B00018002/images/ndnsetup01_usen.png
+			cp -k -n G:/romfs/images/ndnsetup01_uspo.png $[OUT]/0004001B00018002/images/ndnsetup01_uspo.png
+			cp -k -n G:/romfs/images/ndnsetup01_ussp.png $[OUT]/0004001B00018002/images/ndnsetup01_ussp.png
+			cp -k -n G:/romfs/images/ndnsetup02_eudu.png $[OUT]/0004001B00018002/images/ndnsetup02_eudu.png
+			cp -k -n G:/romfs/images/ndnsetup02_euen.png $[OUT]/0004001B00018002/images/ndnsetup02_euen.png
+			cp -k -n G:/romfs/images/ndnsetup02_eufr.png $[OUT]/0004001B00018002/images/ndnsetup02_eufr.png
+			cp -k -n G:/romfs/images/ndnsetup02_euge.png $[OUT]/0004001B00018002/images/ndnsetup02_euge.png
+			cp -k -n G:/romfs/images/ndnsetup02_euit.png $[OUT]/0004001B00018002/images/ndnsetup02_euit.png
+			cp -k -n G:/romfs/images/ndnsetup02_eupo.png $[OUT]/0004001B00018002/images/ndnsetup02_eupo.png
+			cp -k -n G:/romfs/images/ndnsetup02_euru.png $[OUT]/0004001B00018002/images/ndnsetup02_euru.png
+			cp -k -n G:/romfs/images/ndnsetup02_eusp.png $[OUT]/0004001B00018002/images/ndnsetup02_eusp.png
+			cp -k -n G:/romfs/images/ndnsetup02_jpja.png $[OUT]/0004001B00018002/images/ndnsetup02_jpja.png
+			cp -k -n G:/romfs/images/ndnsetup02_usen.png $[OUT]/0004001B00018002/images/ndnsetup02_usen.png
+			cp -k -n G:/romfs/images/ndnsetup02_uspo.png $[OUT]/0004001B00018002/images/ndnsetup02_uspo.png
+			cp -k -n G:/romfs/images/ndnsetup02_ussp.png $[OUT]/0004001B00018002/images/ndnsetup02_ussp.png
+			cp -k -n G:/romfs/images/nnlogo.png $[OUT]/0004001B00018002/images/nnlogo.png
+			cp -k -n G:/romfs/images/pageicon.png $[OUT]/0004001B00018002/images/pageicon.png
+			cp -k -n G:/romfs/images/pic_card_01.png $[OUT]/0004001B00018002/images/pic_card_01.png
+			cp -k -n G:/romfs/images/pic_card_02.png $[OUT]/0004001B00018002/images/pic_card_02.png
+			cp -k -n G:/romfs/images/pic_card_03.png $[OUT]/0004001B00018002/images/pic_card_03.png
+			cp -k -n G:/romfs/images/pic_card_04.png $[OUT]/0004001B00018002/images/pic_card_04.png
+			cp -k -n G:/romfs/images/pic_miiiste01.png $[OUT]/0004001B00018002/images/pic_miiiste01.png
+			cp -k -n G:/romfs/images/pic_miiiste01s.png $[OUT]/0004001B00018002/images/pic_miiiste01s.png
+			cp -k -n G:/romfs/images/pic_miiiste02.png $[OUT]/0004001B00018002/images/pic_miiiste02.png
+			cp -k -n G:/romfs/images/pic_miiiste02s.png $[OUT]/0004001B00018002/images/pic_miiiste02s.png
+			cp -k -n G:/romfs/images/rad_bg_01.png $[OUT]/0004001B00018002/images/rad_bg_01.png
+			cp -k -n G:/romfs/images/rad_bg_01_un.png $[OUT]/0004001B00018002/images/rad_bg_01_un.png
+			cp -k -n G:/romfs/images/rad_bg_01b.png $[OUT]/0004001B00018002/images/rad_bg_01b.png
+			cp -k -n G:/romfs/images/rad_bg_01b_un.png $[OUT]/0004001B00018002/images/rad_bg_01b_un.png
+			cp -k -n G:/romfs/images/rad_bg_01c.png $[OUT]/0004001B00018002/images/rad_bg_01c.png
+			cp -k -n G:/romfs/images/rad_bg_01c_un.png $[OUT]/0004001B00018002/images/rad_bg_01c_un.png
+			cp -k -n G:/romfs/images/rad_bg_01d.png $[OUT]/0004001B00018002/images/rad_bg_01d.png
+			cp -k -n G:/romfs/images/rad_bg_01e.png $[OUT]/0004001B00018002/images/rad_bg_01e.png
+			cp -k -n G:/romfs/images/rad_bg_01f.png $[OUT]/0004001B00018002/images/rad_bg_01f.png
+			cp -k -n G:/romfs/images/rad_bg_01g.png $[OUT]/0004001B00018002/images/rad_bg_01g.png
+			cp -k -n G:/romfs/images/rad_bg_01g_un.png $[OUT]/0004001B00018002/images/rad_bg_01g_un.png
+			cp -k -n G:/romfs/images/rad_bg_02a.png $[OUT]/0004001B00018002/images/rad_bg_02a.png
+			cp -k -n G:/romfs/images/rad_bg_02a_un.png $[OUT]/0004001B00018002/images/rad_bg_02a_un.png
+			cp -k -n G:/romfs/images/rad_bg_02b.png $[OUT]/0004001B00018002/images/rad_bg_02b.png
+			cp -k -n G:/romfs/images/rad_bg_02b_un.png $[OUT]/0004001B00018002/images/rad_bg_02b_un.png
+			cp -k -n G:/romfs/images/rad_bg_02c.png $[OUT]/0004001B00018002/images/rad_bg_02c.png
+			cp -k -n G:/romfs/images/rad_bg_12a.png $[OUT]/0004001B00018002/images/rad_bg_12a.png
+			cp -k -n G:/romfs/images/rad_bg_12a_un.png $[OUT]/0004001B00018002/images/rad_bg_12a_un.png
+			cp -k -n G:/romfs/images/rad_bg_12b.png $[OUT]/0004001B00018002/images/rad_bg_12b.png
+			cp -k -n G:/romfs/images/rad_bg_12b_un.png $[OUT]/0004001B00018002/images/rad_bg_12b_un.png
+			cp -k -n G:/romfs/images/registered_00.png $[OUT]/0004001B00018002/images/registered_00.png
+			cp -k -n G:/romfs/images/sel_bg_01.png $[OUT]/0004001B00018002/images/sel_bg_01.png
+			cp -k -n G:/romfs/images/sel_bg_01b.png $[OUT]/0004001B00018002/images/sel_bg_01b.png
+			cp -k -n G:/romfs/images/sel_bg_01c.png $[OUT]/0004001B00018002/images/sel_bg_01c.png
+			cp -k -n G:/romfs/images/sel_bg_01d.png $[OUT]/0004001B00018002/images/sel_bg_01d.png
+			cp -k -n G:/romfs/images/sel_bg_01e.png $[OUT]/0004001B00018002/images/sel_bg_01e.png
+			cp -k -n G:/romfs/images/sel_bg_01f.png $[OUT]/0004001B00018002/images/sel_bg_01f.png
+			cp -k -n G:/romfs/images/sel_bg_01g.png $[OUT]/0004001B00018002/images/sel_bg_01g.png
+			cp -k -n G:/romfs/images/sel_bg_02.png $[OUT]/0004001B00018002/images/sel_bg_02.png
+			cp -k -n G:/romfs/images/sel_bg_02b.png $[OUT]/0004001B00018002/images/sel_bg_02b.png
+			cp -k -n G:/romfs/images/sel_bg_02c.png $[OUT]/0004001B00018002/images/sel_bg_02c.png
+			cp -k -n G:/romfs/images/settingbg.png $[OUT]/0004001B00018002/images/settingbg.png
+			cp -k -n G:/romfs/images/solidtitle_bg_01b.png $[OUT]/0004001B00018002/images/solidtitle_bg_01b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_01t.png $[OUT]/0004001B00018002/images/solidtitle_bg_01t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_02b.png $[OUT]/0004001B00018002/images/solidtitle_bg_02b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_02t.png $[OUT]/0004001B00018002/images/solidtitle_bg_02t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_03b.png $[OUT]/0004001B00018002/images/solidtitle_bg_03b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_03t.png $[OUT]/0004001B00018002/images/solidtitle_bg_03t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_04b.png $[OUT]/0004001B00018002/images/solidtitle_bg_04b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_04t.png $[OUT]/0004001B00018002/images/solidtitle_bg_04t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_21b.png $[OUT]/0004001B00018002/images/solidtitle_bg_21b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_21t.png $[OUT]/0004001B00018002/images/solidtitle_bg_21t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_22b.png $[OUT]/0004001B00018002/images/solidtitle_bg_22b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_22t.png $[OUT]/0004001B00018002/images/solidtitle_bg_22t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_23b.png $[OUT]/0004001B00018002/images/solidtitle_bg_23b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_23t.png $[OUT]/0004001B00018002/images/solidtitle_bg_23t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_24b.png $[OUT]/0004001B00018002/images/solidtitle_bg_24b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_24t.png $[OUT]/0004001B00018002/images/solidtitle_bg_24t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_25b.png $[OUT]/0004001B00018002/images/solidtitle_bg_25b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_25t.png $[OUT]/0004001B00018002/images/solidtitle_bg_25t.png
+			cp -k -n G:/romfs/images/solidtitle_bg_26b.png $[OUT]/0004001B00018002/images/solidtitle_bg_26b.png
+			cp -k -n G:/romfs/images/solidtitle_bg_26t.png $[OUT]/0004001B00018002/images/solidtitle_bg_26t.png
+			cp -k -n G:/romfs/images/textfield_bg_01.png $[OUT]/0004001B00018002/images/textfield_bg_01.png
+			cp -k -n G:/romfs/images/textfield_bg_01b.png $[OUT]/0004001B00018002/images/textfield_bg_01b.png
+			cp -k -n G:/romfs/images/textfield_bg_02.png $[OUT]/0004001B00018002/images/textfield_bg_02.png
+			cp -k -n G:/romfs/images/textfield_bg_02b.png $[OUT]/0004001B00018002/images/textfield_bg_02b.png
+			cp -k -n G:/romfs/images/textfield_bg_03.png $[OUT]/0004001B00018002/images/textfield_bg_03.png
+			cp -k -n G:/romfs/images/textfield_bg_03b.png $[OUT]/0004001B00018002/images/textfield_bg_03b.png
+			cp -k -n G:/romfs/images/textfield_bg_04.png $[OUT]/0004001B00018002/images/textfield_bg_04.png
+			cp -k -n G:/romfs/images/textfield_bg_04b.png $[OUT]/0004001B00018002/images/textfield_bg_04b.png
+			cp -k -n G:/romfs/images/textfield_bg_05.png $[OUT]/0004001B00018002/images/textfield_bg_05.png
+			cp -k -n G:/romfs/images/textfield_bg_05b.png $[OUT]/0004001B00018002/images/textfield_bg_05b.png
+			cp -k -n G:/romfs/images/textfield_bg_06.png $[OUT]/0004001B00018002/images/textfield_bg_06.png
+			cp -k -n G:/romfs/images/textfield_bg_06b.png $[OUT]/0004001B00018002/images/textfield_bg_06b.png
+			cp -k -n G:/romfs/images/textfield_bg_07b.png $[OUT]/0004001B00018002/images/textfield_bg_07b.png
+			cp -k -n G:/romfs/images/textfield_bg_07m.png $[OUT]/0004001B00018002/images/textfield_bg_07m.png
+			cp -k -n G:/romfs/images/textfield_bg_07t.png $[OUT]/0004001B00018002/images/textfield_bg_07t.png
+			cp -k -n G:/romfs/images/textfield_bg_08.png $[OUT]/0004001B00018002/images/textfield_bg_08.png
+			cp -k -n G:/romfs/images/textfield_bg_08b.png $[OUT]/0004001B00018002/images/textfield_bg_08b.png
+			cp -k -n G:/romfs/images/textfield_bg_09.png $[OUT]/0004001B00018002/images/textfield_bg_09.png
+			cp -k -n G:/romfs/images/textfield_bg_09b.png $[OUT]/0004001B00018002/images/textfield_bg_09b.png
+			cp -k -n G:/romfs/images/textfield_bg_21.png $[OUT]/0004001B00018002/images/textfield_bg_21.png
+			cp -k -n G:/romfs/images/textfield_bg_21b.png $[OUT]/0004001B00018002/images/textfield_bg_21b.png
+			cp -k -n G:/romfs/images/textfield_bg_23.png $[OUT]/0004001B00018002/images/textfield_bg_23.png
+			cp -k -n G:/romfs/images/textfield_bg_23b.png $[OUT]/0004001B00018002/images/textfield_bg_23b.png
+			cp -k -n G:/romfs/images/textfield_bg_27b.png $[OUT]/0004001B00018002/images/textfield_bg_27b.png
+			cp -k -n G:/romfs/images/textfield_bg_27m.png $[OUT]/0004001B00018002/images/textfield_bg_27m.png
+			cp -k -n G:/romfs/images/textfield_bg_27t.png $[OUT]/0004001B00018002/images/textfield_bg_27t.png
+			cp -k -n G:/romfs/images/welcome_00.png $[OUT]/0004001B00018002/images/welcome_00.png
+			cp -k -n G:/romfs/index_EU_Dutch.html $[OUT]/0004001B00018002/index_EU_Dutch.html
+			cp -k -n G:/romfs/index_EU_English.html $[OUT]/0004001B00018002/index_EU_English.html
+			cp -k -n G:/romfs/index_EU_French.html $[OUT]/0004001B00018002/index_EU_French.html
+			cp -k -n G:/romfs/index_EU_German.html $[OUT]/0004001B00018002/index_EU_German.html
+			cp -k -n G:/romfs/index_EU_Italian.html $[OUT]/0004001B00018002/index_EU_Italian.html
+			cp -k -n G:/romfs/index_EU_Portuguese.html $[OUT]/0004001B00018002/index_EU_Portuguese.html
+			cp -k -n G:/romfs/index_EU_Russian.html $[OUT]/0004001B00018002/index_EU_Russian.html
+			cp -k -n G:/romfs/index_EU_Spanish.html $[OUT]/0004001B00018002/index_EU_Spanish.html
+			cp -k -n G:/romfs/index_JP_Japanese.html $[OUT]/0004001B00018002/index_JP_Japanese.html
+			cp -k -n G:/romfs/index_US_English.html $[OUT]/0004001B00018002/index_US_English.html
+			cp -k -n G:/romfs/index_US_French.html $[OUT]/0004001B00018002/index_US_French.html
+			cp -k -n G:/romfs/index_US_Portuguese.html $[OUT]/0004001B00018002/index_US_Portuguese.html
+			cp -k -n G:/romfs/index_US_Spanish.html $[OUT]/0004001B00018002/index_US_Spanish.html
+			cp -k -n G:/romfs/js/cave.js $[OUT]/0004001B00018002/js/cave.js
+			cp -k -n G:/romfs/js/cave.min.js $[OUT]/0004001B00018002/js/cave.min.js
+			cp -k -n G:/romfs/js/lib.min.js $[OUT]/0004001B00018002/js/lib.min.js
+			cp -k -n G:/romfs/json/images.json $[OUT]/0004001B00018002/json/images.json
+			cp -k -n G:/romfs/json/message_EU_Dutch.json $[OUT]/0004001B00018002/json/message_EU_Dutch.json
+			cp -k -n G:/romfs/json/message_EU_English.json $[OUT]/0004001B00018002/json/message_EU_English.json
+			cp -k -n G:/romfs/json/message_EU_French.json $[OUT]/0004001B00018002/json/message_EU_French.json
+			cp -k -n G:/romfs/json/message_EU_German.json $[OUT]/0004001B00018002/json/message_EU_German.json
+			cp -k -n G:/romfs/json/message_EU_Italian.json $[OUT]/0004001B00018002/json/message_EU_Italian.json
+			cp -k -n G:/romfs/json/message_EU_Portuguese.json $[OUT]/0004001B00018002/json/message_EU_Portuguese.json
+			cp -k -n G:/romfs/json/message_EU_Russian.json $[OUT]/0004001B00018002/json/message_EU_Russian.json
+			cp -k -n G:/romfs/json/message_EU_Spanish.json $[OUT]/0004001B00018002/json/message_EU_Spanish.json
+			cp -k -n G:/romfs/json/message_JP_Japanese.json $[OUT]/0004001B00018002/json/message_JP_Japanese.json
+			cp -k -n G:/romfs/json/message_US_English.json $[OUT]/0004001B00018002/json/message_US_English.json
+			cp -k -n G:/romfs/json/message_US_French.json $[OUT]/0004001B00018002/json/message_US_French.json
+			cp -k -n G:/romfs/json/message_US_Portuguese.json $[OUT]/0004001B00018002/json/message_US_Portuguese.json
+			cp -k -n G:/romfs/json/message_US_Spanish.json $[OUT]/0004001B00018002/json/message_US_Spanish.json
+			cp -k -n G:/romfs/version.txt $[OUT]/0004001B00018002/version.txt
+		end
+		imgumount
+	next
+end
+# 0004001B00018102: 45 files
+if exist $[NAND]/title/0004001b/00018102/content
+	for $[NAND]/title/0004001b/00018102/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/css/n3ds-offline.css
+			cp -k -n G:/romfs/css/n3ds-offline.css $[OUT]/0004001B00018102/css/n3ds-offline.css
+			cp -k -n G:/romfs/html/de/index.html $[OUT]/0004001B00018102/html/de/index.html
+			cp -k -n G:/romfs/html/en/index.html $[OUT]/0004001B00018102/html/en/index.html
+			cp -k -n G:/romfs/html/en-gb/index.html $[OUT]/0004001B00018102/html/en-gb/index.html
+			cp -k -n G:/romfs/html/es/index.html $[OUT]/0004001B00018102/html/es/index.html
+			cp -k -n G:/romfs/html/es-021/index.html $[OUT]/0004001B00018102/html/es-021/index.html
+			cp -k -n G:/romfs/html/fr/index.html $[OUT]/0004001B00018102/html/fr/index.html
+			cp -k -n G:/romfs/html/fr-ca/index.html $[OUT]/0004001B00018102/html/fr-ca/index.html
+			cp -k -n G:/romfs/html/it/index.html $[OUT]/0004001B00018102/html/it/index.html
+			cp -k -n G:/romfs/html/ja/index.html $[OUT]/0004001B00018102/html/ja/index.html
+			cp -k -n G:/romfs/html/nl/index.html $[OUT]/0004001B00018102/html/nl/index.html
+			cp -k -n G:/romfs/html/pt/index.html $[OUT]/0004001B00018102/html/pt/index.html
+			cp -k -n G:/romfs/html/pt-br/index.html $[OUT]/0004001B00018102/html/pt-br/index.html
+			cp -k -n G:/romfs/html/ru/index.html $[OUT]/0004001B00018102/html/ru/index.html
+			cp -k -n G:/romfs/img/add-post-image-forbidden.png $[OUT]/0004001B00018102/img/add-post-image-forbidden.png
+			cp -k -n G:/romfs/img/add-post-no-image.png $[OUT]/0004001B00018102/img/add-post-no-image.png
+			cp -k -n G:/romfs/img/baloon-part-dropdown.png $[OUT]/0004001B00018102/img/baloon-part-dropdown.png
+			cp -k -n G:/romfs/img/button-bg.png $[OUT]/0004001B00018102/img/button-bg.png
+			cp -k -n G:/romfs/img/default-image.png $[OUT]/0004001B00018102/img/default-image.png
+			cp -k -n G:/romfs/img/feeling-icons.png $[OUT]/0004001B00018102/img/feeling-icons.png
+			cp -k -n G:/romfs/img/form-icons.png $[OUT]/0004001B00018102/img/form-icons.png
+			cp -k -n G:/romfs/img/green-button-bg.png $[OUT]/0004001B00018102/img/green-button-bg.png
+			cp -k -n G:/romfs/img/icon-arrow-left.png $[OUT]/0004001B00018102/img/icon-arrow-left.png
+			cp -k -n G:/romfs/img/icons-big.png $[OUT]/0004001B00018102/img/icons-big.png
+			cp -k -n G:/romfs/img/icons.png $[OUT]/0004001B00018102/img/icons.png
+			cp -k -n G:/romfs/img/loading-image-white.gif $[OUT]/0004001B00018102/img/loading-image-white.gif
+			cp -k -n G:/romfs/img/notify-icon.png $[OUT]/0004001B00018102/img/notify-icon.png
+			cp -k -n G:/romfs/img/official-user.png $[OUT]/0004001B00018102/img/official-user.png
+			cp -k -n G:/romfs/img/spacer.gif $[OUT]/0004001B00018102/img/spacer.gif
+			cp -k -n G:/romfs/img/text-bg.png $[OUT]/0004001B00018102/img/text-bg.png
+			cp -k -n G:/romfs/img/video-play.png $[OUT]/0004001B00018102/img/video-play.png
+			cp -k -n G:/romfs/img/zoomin.png $[OUT]/0004001B00018102/img/zoomin.png
+			cp -k -n G:/romfs/js/complete/complete-de.js $[OUT]/0004001B00018102/js/complete/complete-de.js
+			cp -k -n G:/romfs/js/complete/complete-en-gb.js $[OUT]/0004001B00018102/js/complete/complete-en-gb.js
+			cp -k -n G:/romfs/js/complete/complete-en.js $[OUT]/0004001B00018102/js/complete/complete-en.js
+			cp -k -n G:/romfs/js/complete/complete-es-021.js $[OUT]/0004001B00018102/js/complete/complete-es-021.js
+			cp -k -n G:/romfs/js/complete/complete-es.js $[OUT]/0004001B00018102/js/complete/complete-es.js
+			cp -k -n G:/romfs/js/complete/complete-fr-ca.js $[OUT]/0004001B00018102/js/complete/complete-fr-ca.js
+			cp -k -n G:/romfs/js/complete/complete-fr.js $[OUT]/0004001B00018102/js/complete/complete-fr.js
+			cp -k -n G:/romfs/js/complete/complete-it.js $[OUT]/0004001B00018102/js/complete/complete-it.js
+			cp -k -n G:/romfs/js/complete/complete-ja.js $[OUT]/0004001B00018102/js/complete/complete-ja.js
+			cp -k -n G:/romfs/js/complete/complete-nl.js $[OUT]/0004001B00018102/js/complete/complete-nl.js
+			cp -k -n G:/romfs/js/complete/complete-pt-br.js $[OUT]/0004001B00018102/js/complete/complete-pt-br.js
+			cp -k -n G:/romfs/js/complete/complete-pt.js $[OUT]/0004001B00018102/js/complete/complete-pt.js
+			cp -k -n G:/romfs/js/complete/complete-ru.js $[OUT]/0004001B00018102/js/complete/complete-ru.js
+		end
+		imgumount
+	next
+end
+# 000400300000BD02: 1 file
+if exist $[NAND]/title/00040030/0000bd02/content
+	for $[NAND]/title/00040030/0000bd02/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/message/US_English/cave.msbt
+			cp -k -n G:/romfs/message/US_English/cave.msbt $[OUT]/000400300000BD02/message/US_English/cave.msbt
+		end
+		imgumount
+	next
+end
+# 0004009B00014202: 1 file
+if exist $[NAND]/title/0004009b/00014202/content
+	for $[NAND]/title/0004009b/00014202/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/cbf_ko-Hang-KR.bcfnt.lz
+			cp -k -n G:/romfs/cbf_ko-Hang-KR.bcfnt.lz $[OUT]/0004009B00014202/cbf_ko-Hang-KR.bcfnt.lz
+		end
+		imgumount
+	next
+end
+# 0004001B00018202: 1 file
+if exist $[NAND]/title/0004001b/00018202/content
+	for $[NAND]/title/0004001b/00018202/content *.app
+		imgmount -o -s $[FORPATH]
+		if exist G:/romfs/font/nintendo.ttf
+			cp -k -n G:/romfs/font/nintendo.ttf $[OUT]/0004001B00018202/font/nintendo.ttf
+		end
+		imgumount
+	next
+end
+# 0004001000021000: from the file the app saved (it is not installed)
+if exist 0:/3ds/kor-feature-unlock/0004001000021000.cia
+	imgmount 0:/3ds/kor-feature-unlock/0004001000021000.cia
+	if exist G:/0000.00000051/exefs/banner
+		cp -k -n G:/0000.00000051/exefs/banner $[OUT]/0004001000021000/exefs/banner
+	end
+	if exist G:/header.bin
+	end
+	imgumount
+end
+
+if chk $[NAND] "4:"
+	fdummy $[OUT]/emunand 1
+end
+
+set MISSING1 ""
+set MISSING2 ""
+if not exist $[OUT]/000400300000A902/message/KR_Hangeul/menu_msbt_LZ.bin
+	set MISSING1 "$[MISSING1] 0000A902"
+end
+if not exist $[OUT]/0004001000027000/exefs/banner
+	set MISSING1 "$[MISSING1] 00027000"
+end
+if not exist $[OUT]/0004003000008B02/message/US_English/RI.mstl.lz
+	set MISSING1 "$[MISSING1] 00008B02"
+end
+if not exist $[OUT]/000400100002C000/message/US_English/cave.msbt
+	set MISSING1 "$[MISSING1] 0002C000"
+end
+if not exist $[OUT]/0004001B00018002/version.txt
+	set MISSING1 "$[MISSING1] 00018002"
+end
+if not exist $[OUT]/0004001B00018102/js/complete/complete-ru.js
+	set MISSING2 "$[MISSING2] 00018102"
+end
+if not exist $[OUT]/000400300000BD02/message/US_English/cave.msbt
+	set MISSING2 "$[MISSING2] 0000BD02"
+end
+if not exist $[OUT]/0004001000021000/exefs/banner
+	set MISSING2 "$[MISSING2] 00021000"
+end
+if not exist $[OUT]/0004009B00014202/cbf_ko-Hang-KR.bcfnt.lz
+	set MISSING2 "$[MISSING2] 00014202"
+end
+if not exist $[OUT]/0004001B00018202/font/nintendo.ttf
+	set MISSING2 "$[MISSING2] 00018202"
+end
+if chk -u "$[MISSING1]$[MISSING2]" ""
+	echo "Not found in this console:\n$[MISSING1]\n$[MISSING2]\n \nThemes and badges may not need them.\nFor NNID and Miiverse, turn them on\nin 3DS KOR Feature Unlock: it gets\nwhat is missing. Then run this again."
+else
+	echo "Done.\n \nTurn the console off. Start\n3DS KOR Feature Unlock again."
+end
+@Stop
