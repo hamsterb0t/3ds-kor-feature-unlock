@@ -1,10 +1,10 @@
-[English](docs/tutorial/en.md) · [한국어](docs/tutorial/ko.md) · [日本語](docs/tutorial/ja.md) · [简体中文](docs/tutorial/zh_cn.md) · [繁體中文](docs/tutorial/zh_tw.md) · [Français](docs/tutorial/fr.md) · [Deutsch](docs/tutorial/de.md) · [Italiano](docs/tutorial/it.md) · [Español](docs/tutorial/es.md) · [Português](docs/tutorial/pt.md) · [Nederlands](docs/tutorial/nl.md) · [Русский](docs/tutorial/ru.md)
+**English** · [한국어](docs/readme/ko.md) · [日本語](docs/readme/ja.md) · [简体中文](docs/readme/zh_cn.md) · [繁體中文](docs/readme/zh_tw.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [Italiano](docs/readme/it.md) · [Español](docs/readme/es.md) · [Português](docs/readme/pt.md) · [Nederlands](docs/readme/nl.md) · [Русский](docs/readme/ru.md)
 
 # 3DS KOR Feature Unlock
 
 Korean 3DS consoles came without themes, badges, Nintendo Network ID and Miiverse. This app turns them on, with Korean text, right on the console.
 
-The links at the top open a step-by-step guide in your language. The app itself speaks Korean and English.
+**[Step-by-step guide](docs/tutorial/en.md)**: how to install and use it, with pictures. The app itself speaks Korean and English.
 
 | Main page | Done |
 |---|---|
@@ -71,9 +71,9 @@ Neither this repository nor the download contains programs, pictures or fonts of
 
 ## How it works
 
-Why these features are hidden on Korean consoles, what each patch changes, and how the files are made without including any of Nintendo's:
+Why these features are hidden on Korean consoles, what each patch changes, and how the files are made without including any of Nintendo's.
 
-[English](docs/how-it-works/en.md) · [한국어](docs/how-it-works/ko.md) · [日本語](docs/how-it-works/ja.md) · [简体中文](docs/how-it-works/zh_cn.md) · [繁體中文](docs/how-it-works/zh_tw.md) · [Français](docs/how-it-works/fr.md) · [Deutsch](docs/how-it-works/de.md) · [Italiano](docs/how-it-works/it.md) · [Español](docs/how-it-works/es.md) · [Português](docs/how-it-works/pt.md) · [Nederlands](docs/how-it-works/nl.md) · [Русский](docs/how-it-works/ru.md)
+**[Read how it works](docs/how-it-works/en.md)**
 
 ## For developers
 
