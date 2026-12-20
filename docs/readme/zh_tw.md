@@ -10,6 +10,14 @@
 |---|---|
 | ![Main page](../images/main-en.png) | ![Done](../images/done-en.png) |
 
+以下畫面擷取自韓版 3DS 實機，ID 和暱稱已遮蓋：
+
+| HOME 選單中的 Miiverse | 主題和徽章設定 | Miiverse 啟動畫面 |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **主機設定中的 NNID 按鈕** | **NNID 設定** | **Miiverse 社群** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **請先移除 [Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) 以及其他 HOME 選單改造或主題修補。** 它們使用同一個資料夾（`luma/titles/000400300000A902`），會發生衝突，HOME 選單可能無法啟動。請依照[該專案自己的解除安裝說明](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-)操作；如果曾經以 CIA 方式安裝過，也請照此處理。
 
@@ -67,7 +75,7 @@
 
 ## 不含任天堂的檔案
 
-這個儲存庫和下載檔案都不包含任天堂的程式、圖片或字型。`data/kit.bin` 中只有我們的韓文文字、我們的程式碼變更，以及要從主機自身檔案中複製哪些部分的清單。每個原始檔案在使用前、每個產生的檔案在製作後都會經過檢查。請不要分享應用程式產生的檔案或 `3ds/kor-feature-unlock/source` 中的副本，也不要把它們附加到 issue 中。
+這個儲存庫和下載檔案都不包含任天堂的程式、圖片或字型。（螢幕截圖只是為了展示在主機上的樣子。）`data/kit.bin` 中只有我們的韓文文字、我們的程式碼變更，以及要從主機自身檔案中複製哪些部分的清單。每個原始檔案在使用前、每個產生的檔案在製作後都會經過檢查。請不要分享應用程式產生的檔案或 `3ds/kor-feature-unlock/source` 中的副本，也不要把它們附加到 issue 中。
 
 ## 運作原理
 

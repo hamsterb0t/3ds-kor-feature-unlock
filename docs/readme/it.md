@@ -10,6 +10,14 @@ Sui 3DS coreani mancano temi, stemmi (badge), ID Nintendo Network e Miiverse. Qu
 |---|---|
 | ![Main page](../images/main-en.png) | ![Done](../images/done-en.png) |
 
+Schermate di un vero 3DS coreano. L'ID e il nickname sono coperti:
+
+| Miiverse nel menu HOME | Impostazioni di temi e stemmi | Avvio di Miiverse |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **Pulsante NNID nelle Impostazioni della console** | **Impostazioni NNID** | **Community di Miiverse** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **Rimuovi prima [Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) e le altre mod del menu HOME o patch dei temi.** Usano la stessa cartella (`luma/titles/000400300000A902`), quindi entrano in conflitto e il menu HOME potrebbe non avviarsi più. Segui [le istruzioni di disinstallazione di quel progetto](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-), anche se in passato l'avevi installato come CIA.
 
@@ -67,7 +75,7 @@ Fai un backup della scheda SD e, se puoi, anche della NAND. Se provi l'app, facc
 
 ## Nessun file di Nintendo
 
-Né questo repository né il download contengono programmi, immagini o caratteri di Nintendo. `data/kit.bin` contiene i nostri testi coreani, le nostre modifiche al codice e un elenco delle parti da copiare dai file della console. Ogni file originale viene controllato prima dell'uso e ogni risultato dopo. Non condividere i file creati dall'app né le copie in `3ds/kor-feature-unlock/source`, e non allegarli alle issue.
+Né questo repository né il download contengono programmi, immagini o caratteri di Nintendo. (Le schermate mostrano solo l'aspetto su una console.) `data/kit.bin` contiene i nostri testi coreani, le nostre modifiche al codice e un elenco delle parti da copiare dai file della console. Ogni file originale viene controllato prima dell'uso e ogni risultato dopo. Non condividere i file creati dall'app né le copie in `3ds/kor-feature-unlock/source`, e non allegarli alle issue.
 
 ## Come funziona
 

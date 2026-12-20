@@ -10,6 +10,14 @@ Koreaanse 3DS-systemen hebben geen thema's, badges, Nintendo Network ID of Miive
 |---|---|
 | ![Main page](../images/main-en.png) | ![Done](../images/done-en.png) |
 
+Gemaakt op een echte Koreaanse 3DS. De ID en de bijnaam zijn afgedekt:
+
+| Miiverse in het HOME-menu | Instellingen voor thema's en badges | Miiverse start op |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **NNID-knop in de Systeeminstellingen** | **NNID-instellingen** | **Miiverse-community's** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **Verwijder eerst [Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) en andere mods voor het HOME-menu of themapatches.** Ze gebruiken dezelfde map (`luma/titles/000400300000A902`). Daardoor geven ze conflicten en start het HOME-menu misschien niet meer. Volg [de verwijderinstructies van dat project](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-), ook als je het ooit als CIA hebt geïnstalleerd.
 
@@ -67,7 +75,7 @@ Maak een back-up van de SD-kaart en, als dat kan, ook van de NAND. Probeer je de
 
 ## Geen bestanden van Nintendo
 
-Deze repository en de download bevatten geen programma's, afbeeldingen of lettertypen van Nintendo. `data/kit.bin` bevat onze Koreaanse teksten, onze codewijzigingen en een lijst van de delen die uit de eigen bestanden van het systeem worden gekopieerd. Elk origineel bestand wordt vóór gebruik gecontroleerd, en elk resultaat daarna. Deel de bestanden die de app maakt en de kopieën in `3ds/kor-feature-unlock/source` niet met anderen, en voeg ze niet toe aan issues.
+Deze repository en de download bevatten geen programma's, afbeeldingen of lettertypen van Nintendo. (De schermafbeeldingen laten alleen zien hoe het er op een systeem uitziet.) `data/kit.bin` bevat onze Koreaanse teksten, onze codewijzigingen en een lijst van de delen die uit de eigen bestanden van het systeem worden gekopieerd. Elk origineel bestand wordt vóór gebruik gecontroleerd, en elk resultaat daarna. Deel de bestanden die de app maakt en de kopieën in `3ds/kor-feature-unlock/source` niet met anderen, en voeg ze niet toe aan issues.
 
 ## Hoe het werkt
 

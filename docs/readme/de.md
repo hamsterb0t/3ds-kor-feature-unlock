@@ -10,6 +10,14 @@ Koreanische 3DS-Systeme haben keine Designs, keine Marken (Badges), keine Ninten
 |---|---|
 | ![Main page](../images/main-en.png) | ![Done](../images/done-en.png) |
 
+Aufgenommen auf einem echten koreanischen 3DS. ID und Nickname sind verdeckt:
+
+| Miiverse im HOME-Menü | Einstellungen für Designs und Marken | Miiverse beim Start |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **NNID-Schaltfläche in den Systemeinstellungen** | **NNID-Einstellungen** | **Miiverse-Communitys** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **Entferne zuerst [Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) und andere HOME-Menü-Mods oder Design-Patches.** Sie benutzen denselben Ordner (`luma/titles/000400300000A902`). Dadurch geraten sie in Konflikt, und das HOME-Menü startet möglicherweise nicht mehr. Folge der [Deinstallationsanleitung dieses Projekts](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-), auch wenn du es früher einmal als CIA installiert hast.
 
@@ -67,7 +75,7 @@ Sichere die SD Card und möglichst auch die NAND. Wenn du die App ausprobierst, 
 
 ## Keine Dateien von Nintendo
 
-Weder dieses Repository noch der Download enthält Programme, Bilder oder Schriften von Nintendo. `data/kit.bin` enthält unsere koreanischen Texte, unsere Codeänderungen und eine Liste, welche Teile aus den eigenen Dateien des Systems kopiert werden. Jede Originaldatei wird vor der Verwendung geprüft, jedes Ergebnis danach. Bitte gib die von der App erstellten Dateien und die Kopien in `3ds/kor-feature-unlock/source` nicht weiter und hänge sie nicht an Issues an.
+Weder dieses Repository noch der Download enthält Programme, Bilder oder Schriften von Nintendo. (Die Screenshots zeigen nur, wie es auf einem System aussieht.) `data/kit.bin` enthält unsere koreanischen Texte, unsere Codeänderungen und eine Liste, welche Teile aus den eigenen Dateien des Systems kopiert werden. Jede Originaldatei wird vor der Verwendung geprüft, jedes Ergebnis danach. Bitte gib die von der App erstellten Dateien und die Kopien in `3ds/kor-feature-unlock/source` nicht weiter und hänge sie nicht an Issues an.
 
 ## Wie es funktioniert
 

@@ -10,6 +10,14 @@
 |---|---|
 | ![Main page](../images/main-ko.png) | ![Done](../images/done-ko.png) |
 
+실제 한국판 3DS에서 찍은 화면입니다. ID와 닉네임은 가렸습니다.
+
+| HOME 메뉴의 Miiverse | 테마와 배지 설정 | Miiverse 시작 화면 |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **본체 설정의 NNID 버튼** | **NNID 설정** | **Miiverse 커뮤니티** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **[Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS)나 다른 HOME 메뉴 개조, 테마 패치를 먼저 제거하세요.** 같은 폴더(`luma/titles/000400300000A902`)를 쓰기 때문에 충돌해서 HOME 메뉴가 켜지지 않을 수 있습니다. [그 프로젝트의 제거 안내](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-)를 따르세요. 예전에 CIA로 설치한 적이 있어도 마찬가지입니다.
 
@@ -67,7 +75,7 @@ SD 카드를 백업하고, 가능하면 NAND도 백업해 두세요. 써 보셨�
 
 ## 닌텐도 파일은 들어 있지 않습니다
 
-이 저장소와 배포 파일에는 닌텐도의 프로그램, 그림, 글꼴이 없습니다. `data/kit.bin`에는 직접 쓴 한국어 문구, 직접 만든 코드 변경 내용, 그리고 본체 파일에서 어느 부분을 복사할지 적은 목록이 들어 있습니다. 원본 파일은 사용하기 전에, 만든 파일은 만든 뒤에 모두 검사합니다. 앱이 만든 파일이나 `3ds/kor-feature-unlock/source`의 복사본을 다른 사람에게 나눠 주거나 이슈에 첨부하지 마세요.
+이 저장소와 배포 파일에는 닌텐도의 프로그램, 그림, 글꼴이 없습니다. (화면 사진은 본체에서 어떻게 보이는지 보여 줄 뿐입니다.) `data/kit.bin`에는 직접 쓴 한국어 문구, 직접 만든 코드 변경 내용, 그리고 본체 파일에서 어느 부분을 복사할지 적은 목록이 들어 있습니다. 원본 파일은 사용하기 전에, 만든 파일은 만든 뒤에 모두 검사합니다. 앱이 만든 파일이나 `3ds/kor-feature-unlock/source`의 복사본을 다른 사람에게 나눠 주거나 이슈에 첨부하지 마세요.
 
 ## 작동 원리
 

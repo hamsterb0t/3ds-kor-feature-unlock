@@ -10,6 +10,14 @@
 |---|---|
 | ![Main page](../images/main-en.png) | ![Done](../images/done-en.png) |
 
+韓国版3DSの実機で撮った画面です。IDとニックネームは隠してあります。
+
+| HOMEメニューのMiiverse | テーマとバッジの設定 | Miiverseの起動画面 |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **本体設定のNNIDボタン** | **NNID設定** | **Miiverseのコミュニティ** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **[Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) やほかのHOMEメニュー改造、テーマパッチを先に取りのぞいてください。** 同じフォルダー(`luma/titles/000400300000A902`)を使うため競合し、HOMEメニューが起動しなくなることがあります。[そのプロジェクトのアンインストール手順](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-)に従ってください。以前にCIAでインストールしたことがある場合も同じです。
 
@@ -67,7 +75,7 @@ SDカードをバックアップし、できればNANDもバックアップし�
 
 ## 任天堂のファイルは含まれていません
 
-このリポジトリにも配布ファイルにも、任天堂のプログラム、画像、フォントは入っていません。`data/kit.bin` に入っているのは、自作の韓国語の文章とコードの変更、そして本体のファイルのどの部分をコピーするかの一覧です。元のファイルは使う前に、作ったファイルは作ったあとに、すべて検査します。アプリが作ったファイルや `3ds/kor-feature-unlock/source` のコピーを配布したり、issueに添付したりしないでください。
+このリポジトリにも配布ファイルにも、任天堂のプログラム、画像、フォントは入っていません。(画面写真は、本体での見えかたを示すためのものです。)`data/kit.bin` に入っているのは、自作の韓国語の文章とコードの変更、そして本体のファイルのどの部分をコピーするかの一覧です。元のファイルは使う前に、作ったファイルは作ったあとに、すべて検査します。アプリが作ったファイルや `3ds/kor-feature-unlock/source` のコピーを配布したり、issueに添付したりしないでください。
 
 ## しくみ
 

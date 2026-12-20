@@ -10,6 +10,14 @@ Las 3DS coreanas salieron a la venta sin temas, insignias, ID de Nintendo Networ
 |---|---|
 | ![Main page](../images/main-en.png) | ![Done](../images/done-en.png) |
 
+Capturas hechas en una 3DS coreana real. El ID y el apodo están tapados:
+
+| Miiverse en el menú HOME | Ajustes de temas e insignias | Inicio de Miiverse |
+|---|---|---|
+| ![Miiverse in the HOME Menu](../images/real-home.png) | ![Themes and badges](../images/real-home-settings.png) | ![Miiverse](../images/real-miiverse.png) |
+| **Botón NNID en la Configuración de la consola** | **Ajustes de NNID** | **Comunidades de Miiverse** |
+| ![System Settings](../images/real-settings.png) | ![NNID settings](../images/real-nnid.png) | ![Miiverse communities](../images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **Quita primero [Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) y cualquier otro mod del menú HOME o parche de temas.** Usan la misma carpeta (`luma/titles/000400300000A902`), así que entran en conflicto y el menú HOME podría dejar de arrancar. Sigue [las instrucciones de desinstalación de ese proyecto](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-), también si alguna vez lo instalaste como CIA.
 
@@ -67,7 +75,7 @@ Haz una copia de seguridad de la tarjeta SD y, si puedes, también de la NAND. S
 
 ## Sin archivos de Nintendo
 
-Ni este repositorio ni la descarga contienen programas, imágenes o fuentes de Nintendo. `data/kit.bin` contiene nuestros textos en coreano, nuestros cambios de código y una lista de las partes que hay que copiar de los archivos de la propia consola. Cada archivo original se comprueba antes de usarlo y cada resultado, después. No compartas los archivos que crea la aplicación ni las copias de `3ds/kor-feature-unlock/source`, y no los adjuntes a ninguna issue.
+Ni este repositorio ni la descarga contienen programas, imágenes o fuentes de Nintendo. (Las capturas solo muestran cómo se ve en una consola). `data/kit.bin` contiene nuestros textos en coreano, nuestros cambios de código y una lista de las partes que hay que copiar de los archivos de la propia consola. Cada archivo original se comprueba antes de usarlo y cada resultado, después. No compartas los archivos que crea la aplicación ni las copias de `3ds/kor-feature-unlock/source`, y no los adjuntes a ninguna issue.
 
 ## Cómo funciona
 

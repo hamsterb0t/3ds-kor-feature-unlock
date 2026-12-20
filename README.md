@@ -10,6 +10,14 @@ Korean 3DS consoles came without themes, badges, Nintendo Network ID and Miivers
 |---|---|
 | ![Main page](docs/images/main-en.png) | ![Done](docs/images/done-en.png) |
 
+Captured on a real Korean 3DS. The ID and the nickname are covered:
+
+| Miiverse in the HOME Menu | Theme and badge settings | Miiverse starting |
+|---|---|---|
+| ![Miiverse in the HOME Menu](docs/images/real-home.png) | ![Themes and badges](docs/images/real-home-settings.png) | ![Miiverse](docs/images/real-miiverse.png) |
+| **NNID button in System Settings** | **NNID settings** | **Miiverse communities** |
+| ![System Settings](docs/images/real-settings.png) | ![NNID settings](docs/images/real-nnid.png) | ![Miiverse communities](docs/images/real-miiverse-communities.png) |
+
 > [!IMPORTANT]
 > **Remove [Coool Custom Homemenu](https://github.com/cooolgamer/Custom-Homemenu-3DS) and other HOME Menu or theme patches first.** They use the same folder (`luma/titles/000400300000A902`), so they conflict and the HOME Menu may no longer start. Follow [that project's own uninstall guide](https://github.com/cooolgamer/Custom-Homemenu-3DS#how-to-uninstall-), also if you once installed it as a CIA.
 
@@ -67,7 +75,7 @@ Make a backup of the SD Card, and of the NAND if you can. If you try it, please 
 
 ## No Nintendo files inside
 
-Neither this repository nor the download contains programs, pictures or fonts of Nintendo. `data/kit.bin` holds our Korean texts, our code changes and a list of which parts of the console's own files to copy. Every original file is checked before it is used and every result afterwards. Please do not share the files the app makes or the copies in `3ds/kor-feature-unlock/source`, and do not attach them to issues.
+Neither this repository nor the download contains programs, pictures or fonts of Nintendo. (The screenshots only show how it looks on a console.) `data/kit.bin` holds our Korean texts, our code changes and a list of which parts of the console's own files to copy. Every original file is checked before it is used and every result afterwards. Please do not share the files the app makes or the copies in `3ds/kor-feature-unlock/source`, and do not attach them to issues.
 
 ## How it works
 
