@@ -24,9 +24,9 @@
 - HOME 選單的**主題和徽章**
 - 主機設定中的 **Nintendo Network ID 設定**
 - HOME 選單中的 **Miiverse**，支援手繪。它連線到由愛好者營運的 [Pretendo Network](https://pretendo.network)，而不是任天堂
-- 所有檔案都在你的主機上，用主機自己的檔案製作，這些檔案只需用 GodMode9 複製一次。缺少的系統應用程式會直接從任天堂官方更新伺服器下載
+- 所有內容都是在你的主機上，用主機自身的檔案製作的，這些檔案只需用 GodMode9 複製一次。缺少的系統應用程式會直接從任天堂官方更新伺服器下載
 - 每個功能都有自己的開關按鈕：**Themes**、**Badges**、**NNID and Miiverse**。**Turn everything on** 會同時開啟三項
-- 用一個按鈕 **Remove all patches** 移除所有修補。如果原本裝有其他改造，會保存在備份資料夾中，並放回原處
+- 用一個按鈕 **Remove all patches** 移除所有修補。如果有其他改造與之衝突，會先移到備份資料夾，移除修補時再放回原處
 
 ## 安裝概要
 
@@ -37,7 +37,7 @@
 5. 如需 NNID 和 Miiverse：在網站上建立 Pretendo 帳號，安裝 [Nimbus](https://github.com/PretendoNetwork/nimbus) 並啟動一次。
 6. 從 Homebrew Launcher 開啟 **3DS KOR Feature Unlock**。如需 NNID 和 Miiverse，請觸碰 **Step 1: Get the system apps**：它會從任天堂更新伺服器下載最多 32 MB 的資料（其中也包括美版主機設定，只會當作檔案存到 SD 卡，用來取得帶有 NNID 按鈕的上螢幕橫幅；它不會被安裝，複製完成後就會刪除該檔案）。如果只需要主題和徽章，可以跳過這一步。
 7. 複製一次主機的檔案：按住 START 開機，選擇 GodMode9，按 HOME，然後選擇 **Scripts...** › **kor-feature-unlock**。完成後關閉主機電源。
-8. 再次開啟應用程式，選擇 **Turn everything on**，或用 **Themes**、**Badges** 和 **NNID and Miiverse** 按鈕單獨開啟某項功能。然後重新啟動主機。
+8. 再次開啟應用程式，選擇 **Turn everything on**，或用 **Themes: Turn on**、**Badges: Turn on** 和 **NNID and Miiverse: Turn on** 按鈕單獨開啟某項功能。然後重新啟動主機。
 
 ## 會變更什麼
 
@@ -45,9 +45,9 @@
 |---|---|---|
 | SD 卡，`luma/` | HOME 選單、主機設定和 Miiverse 的修補與韓文文字 | 移除，並把你以前的檔案放回原處 |
 | SD 卡，`3ds/kor-feature-unlock/source` | GodMode9 腳本製作的主機自身檔案的副本 | 保留。不需要時可以刪除該資料夾 |
-| 主機記憶體（NAND），僅在使用 NNID 和 Miiverse 時 | 最多七個美版主機的小型系統應用程式，未經修改，帶有任天堂簽章 | 保留。不會顯示在任何地方，也沒有害處 |
+| 主機記憶體（NAND），僅在使用 NNID 和 Miiverse 時 | 美版主機的小型系統應用程式，最多七個，未經修改，帶有任天堂簽章 | 保留。不會顯示在任何地方，也沒有害處 |
 
-如果 HOME 選單無法啟動：按住 SELECT 開機，關閉 **Enable game patching**，然後按 START。如果連這個畫面都進不去，請在電腦上刪除 `luma/sysmodules/0004013000008002.ips`。
+如果 HOME 選單無法啟動：按住 SELECT 開機，關閉 **Enable game patching**，然後按 START。如果主機連 HOME 選單都進不去，請在電腦上刪除 `luma/sysmodules/0004013000008002.ips`。
 
 ## 實機測試環境
 

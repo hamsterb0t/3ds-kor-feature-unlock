@@ -37,7 +37,7 @@ Korean 3DS consoles came without themes, badges, Nintendo Network ID and Miivers
 5. For NNID and Miiverse: make a Pretendo account on the website, install [Nimbus](https://github.com/PretendoNetwork/nimbus) and start it once.
 6. Open **3DS KOR Feature Unlock** from the Homebrew Launcher. For NNID and Miiverse touch **Step 1: Get the system apps**: it downloads up to 32 MB from Nintendo's update server (also the US System Settings, only saved as a file on the SD Card for their top-screen banner with the NNID button: they are never installed, and the file is deleted after the copy). For themes and badges only, skip it.
 7. Copy the console's files once: hold START while turning the console on, choose GodMode9, press HOME, then **Scripts...** › **kor-feature-unlock**. Turn the console off.
-8. Open the app again and choose **Turn everything on**, or turn on single features with the buttons **Themes**, **Badges** and **NNID and Miiverse**. Then restart.
+8. Open the app again and choose **Turn everything on**, or turn on single features with the buttons **Themes: Turn on**, **Badges: Turn on** and **NNID and Miiverse: Turn on**. Then restart.
 
 ## What it changes
 
@@ -47,7 +47,7 @@ Korean 3DS consoles came without themes, badges, Nintendo Network ID and Miivers
 | SD Card, `3ds/kor-feature-unlock/source` | copies of the console's own files, made by the GodMode9 script | stay. Delete the folder if you like |
 | Console memory (NAND), only with NNID and Miiverse | up to seven small system apps of the US console, unchanged and signed by Nintendo | stay. Nothing shows them, and they do no harm |
 
-If the HOME Menu does not start: hold SELECT while turning the console on, switch **Enable game patching** off and press START. If the console does not even get that far, delete `luma/sysmodules/0004013000008002.ips` on a PC.
+If the HOME Menu does not start: hold SELECT while turning the console on, switch **Enable game patching** off and press START. If the console does not even reach the HOME Menu, delete `luma/sysmodules/0004013000008002.ips` on a PC.
 
 ## What has been tested
 

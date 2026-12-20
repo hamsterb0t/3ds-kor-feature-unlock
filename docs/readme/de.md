@@ -17,16 +17,16 @@ Koreanische 3DS-Systeme haben keine Designs, keine Marken (Badges), keine Ninten
 > **Auf einem koreanischen System kannst du keine neue ID erstellen.** Auf unserem System erschienen dabei die Fehlercodes 022-5432 und 022-2402. Erstelle zuerst ein Pretendo-Konto auf [pretendo.network](https://pretendo.network/account/register) und verknüpfe es dann auf dem System.
 
 > [!NOTE]
-> **Beim ersten Mal brauchst du einmal GodMode9.** Auf einem echten System können Apps die Dateien anderer System-Apps wie des HOME-Menüs nicht lesen. Deshalb beginnt die App mit zwei Schritten: **Step 1: Get the system apps** (für NNID und Miiverse) und **Step 2: GodMode9**, wo gezeigt wird, wie du die Dateien mit dem beiliegenden Skript kopierst. Das Skript liest den Systemspeicher nur und schreibt die Kopien auf die SD Card. In dieser Reihenfolge brauchst du GodMode9 nur einmal. Siehe Abschnitt 4 der Anleitung.
+> **Beim ersten Mal brauchst du einmal GodMode9.** Auf einem echten System können Apps die Dateien anderer System-Apps wie des HOME-Menüs nicht lesen. Deshalb beginnt die App mit zwei Schritten: **Step 1: Get the system apps** (für NNID und Miiverse) und **Step 2: GodMode9**, wo gezeigt wird, wie du die Dateien mit dem beiliegenden Skript kopierst. Das Skript liest den Systemspeicher nur aus und schreibt die Kopien auf die SD Card. In dieser Reihenfolge brauchst du GodMode9 nur einmal. Siehe Abschnitt 4 der Anleitung.
 
 ## Funktionen
 
 - **Designs und Marken** im HOME-Menü
-- **Nintendo Network ID-Einstellungen** in den Systemeinstellungen
+- **Einstellungen für die Nintendo Network ID** in den Systemeinstellungen
 - **Miiverse** im HOME-Menü, mit Zeichenfunktion. Es verbindet sich mit dem von Fans betriebenen [Pretendo Network](https://pretendo.network), nicht mit Nintendo
 - Alles wird auf deinem System aus dessen eigenen Dateien erstellt, die du einmal mit GodMode9 kopierst. Fehlende System-Apps kommen direkt vom offiziellen Update-Server von Nintendo
 - Jede Funktion hat ihre eigene Schaltfläche zum Ein- und Ausschalten: **Themes**, **Badges**, **NNID and Miiverse**. **Turn everything on** schaltet alle drei ein
-- **Remove all patches** entfernt alle Patches mit einer Schaltfläche. War vorher ein anderer Mod da, wird er in einem Sicherungsordner aufbewahrt und wieder zurückgelegt
+- **Remove all patches** entfernt alle Patches mit einer Schaltfläche. War ein anderer Mod im Weg, wird er in einem Sicherungsordner aufbewahrt und dabei wiederhergestellt
 
 ## Installation in Kürze
 
@@ -37,17 +37,17 @@ Koreanische 3DS-Systeme haben keine Designs, keine Marken (Badges), keine Ninten
 5. Für NNID und Miiverse: Erstelle auf der Website ein Pretendo-Konto, installiere [Nimbus](https://github.com/PretendoNetwork/nimbus) und starte es einmal.
 6. Öffne **3DS KOR Feature Unlock** im Homebrew Launcher. Für NNID und Miiverse tippe auf **Step 1: Get the system apps**: Die App lädt bis zu 32 MB vom Update-Server von Nintendo herunter (auch die US-Systemeinstellungen. Sie werden wegen ihres Banners mit der NNID-Schaltfläche auf dem oberen Bildschirm nur als Datei auf der SD Card gespeichert, nie installiert und nach dem Kopieren gelöscht). Wenn du nur Designs und Marken willst, überspringe diesen Schritt.
 7. Kopiere einmal die Dateien des Systems: Halte beim Einschalten START gedrückt, wähle GodMode9, drücke HOME und wähle dann **Scripts...** › **kor-feature-unlock**. Schalte das System danach aus.
-8. Öffne die App wieder und wähle **Turn everything on**, oder schalte einzelne Funktionen mit **Themes**, **Badges** und **NNID and Miiverse** ein. Starte das System danach neu.
+8. Öffne die App wieder und wähle **Turn everything on**, oder schalte einzelne Funktionen mit **Themes: Turn on**, **Badges: Turn on** und **NNID and Miiverse: Turn on** ein. Starte das System danach neu.
 
 ## Was geändert wird
 
 | Ort | Inhalt | Nach **Remove all patches** |
 |---|---|---|
-| SD Card, `luma/` | Patches und koreanische Texte für HOME-Menü, Systemeinstellungen und Miiverse | werden entfernt, deine früheren Dateien werden zurückgelegt |
+| SD Card, `luma/` | Patches und koreanische Texte für HOME-Menü, Systemeinstellungen und Miiverse | werden entfernt, deine früheren Dateien werden wiederhergestellt |
 | SD Card, `3ds/kor-feature-unlock/source` | Kopien der eigenen Dateien des Systems, erstellt vom GodMode9-Skript | bleiben. Du kannst den Ordner löschen |
 | Systemspeicher (NAND), nur mit NNID und Miiverse | bis zu sieben kleine System-Apps des US-Systems, unverändert und von Nintendo signiert | bleiben. Sie werden nirgends angezeigt und schaden nicht |
 
-Wenn das HOME-Menü nicht startet: Halte beim Einschalten SELECT gedrückt, schalte **Enable game patching** aus und drücke START. Kommt das System nicht einmal so weit, lösche am PC `luma/sysmodules/0004013000008002.ips`.
+Wenn das HOME-Menü nicht startet: Halte beim Einschalten SELECT gedrückt, schalte **Enable game patching** aus und drücke START. Kommt das System nicht einmal bis zum HOME-Menü, lösche am PC `luma/sysmodules/0004013000008002.ips`.
 
 ## Testumgebung
 

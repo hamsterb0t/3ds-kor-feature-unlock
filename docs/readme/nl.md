@@ -17,16 +17,16 @@ Koreaanse 3DS-systemen hebben geen thema's, badges, Nintendo Network ID of Miive
 > **Op een Koreaans systeem kun je geen nieuwe ID maken.** Op ons systeem kregen we de fouten 022-5432 en 022-2402. Maak eerst een Pretendo-account aan op [pretendo.network](https://pretendo.network/account/register) en koppel het daarna op het systeem.
 
 > [!NOTE]
-> **De eerste keer heb je één keer GodMode9 nodig.** Op een echt systeem kunnen apps de bestanden van andere systeemapps, zoals het HOME-menu, niet lezen. Daarom begint de app met twee stappen: **Step 1: Get the system apps** (voor NNID en Miiverse) en **Step 2: GodMode9**, waar staat hoe je de bestanden met het meegeleverde script kopieert. Het script leest het systeemgeheugen alleen en schrijft de kopieën naar de SD-kaart. In deze volgorde heb je GodMode9 maar één keer nodig. Zie deel 4 van de handleiding.
+> **De eerste keer heb je één keer GodMode9 nodig.** Op een echt systeem kunnen apps de bestanden van andere systeemapps, zoals het HOME-menu, niet lezen. Daarom begint de app met twee stappen: **Step 1: Get the system apps** (voor NNID en Miiverse) en **Step 2: GodMode9**, waar staat hoe je de bestanden met het meegeleverde script kopieert. Het script leest het systeemgeheugen alleen uit en schrijft de kopieën naar de SD-kaart. In deze volgorde heb je GodMode9 maar één keer nodig. Zie deel 4 van de handleiding.
 
-## Wat de app doet
+## Functies
 
 - **Thema's en badges** in het HOME-menu
 - **Nintendo Network ID-instellingen** in de Systeeminstellingen
 - **Miiverse** in het HOME-menu, inclusief tekenen. Het maakt verbinding met het door fans beheerde [Pretendo Network](https://pretendo.network), niet met Nintendo
 - Alles wordt op je eigen systeem gemaakt uit de bestanden van dat systeem, die je één keer met GodMode9 kopieert. Ontbrekende systeemapps komen rechtstreeks van de officiële updateserver van Nintendo
 - Elke functie heeft een eigen knop om hem aan of uit te zetten: **Themes**, **Badges**, **NNID and Miiverse**. **Turn everything on** zet ze alle drie aan
-- **Remove all patches** verwijdert alle patches met één knop. Stond er al een andere mod, dan wordt die in een back-upmap bewaard en weer teruggezet
+- **Remove all patches** verwijdert alle patches met één knop. Zat een andere mod in de weg, dan wordt die in een back-upmap bewaard en op dat moment teruggezet
 
 ## Installatie in het kort
 
@@ -37,7 +37,7 @@ Koreaanse 3DS-systemen hebben geen thema's, badges, Nintendo Network ID of Miive
 5. Voor NNID en Miiverse: maak op de website een Pretendo-account aan, installeer [Nimbus](https://github.com/PretendoNetwork/nimbus) en start het één keer.
 6. Open **3DS KOR Feature Unlock** in de Homebrew Launcher. Tik voor NNID en Miiverse op **Step 1: Get the system apps**: de app downloadt tot 32 MB van de updateserver van Nintendo (ook de Amerikaanse Systeeminstellingen, die alleen als bestand op de SD-kaart worden gezet vanwege hun banner op het bovenste scherm met de NNID-knop: ze worden nooit geïnstalleerd en het bestand wordt na het kopiëren verwijderd). Wil je alleen thema's en badges, sla deze stap dan over.
 7. Kopieer één keer de bestanden van het systeem: houd START ingedrukt terwijl je het systeem aanzet, kies GodMode9, druk op HOME en kies dan **Scripts...** › **kor-feature-unlock**. Zet het systeem uit.
-8. Open de app weer en kies **Turn everything on**, of zet losse functies aan met de knoppen **Themes**, **Badges** en **NNID and Miiverse**. Start het systeem daarna opnieuw op.
+8. Open de app weer en kies **Turn everything on**, of zet losse functies aan met de knoppen **Themes: Turn on**, **Badges: Turn on** en **NNID and Miiverse: Turn on**. Start het systeem daarna opnieuw op.
 
 ## Wat er verandert
 
@@ -47,7 +47,7 @@ Koreaanse 3DS-systemen hebben geen thema's, badges, Nintendo Network ID of Miive
 | SD-kaart, `3ds/kor-feature-unlock/source` | kopieën van de eigen bestanden van het systeem, gemaakt door het GodMode9-script | blijven staan. Je mag de map verwijderen |
 | Systeemgeheugen (NAND), alleen met NNID en Miiverse | tot zeven kleine systeemapps van het Amerikaanse systeem, ongewijzigd en ondertekend door Nintendo | blijven staan. Je ziet ze nergens en ze kunnen geen kwaad |
 
-Start het HOME-menu niet: houd SELECT ingedrukt terwijl je het systeem aanzet, zet **Enable game patching** uit en druk op START. Komt het systeem niet eens zo ver, verwijder dan op een pc `luma/sysmodules/0004013000008002.ips`.
+Start het HOME-menu niet op? Houd dan SELECT ingedrukt terwijl je het systeem aanzet, zet **Enable game patching** uit en druk op START. Komt het systeem niet eens bij het HOME-menu, verwijder dan op een pc `luma/sysmodules/0004013000008002.ips`.
 
 ## Geteste systemen
 
@@ -91,4 +91,4 @@ Zie [docs/BUILD.md](../BUILD.md) (in het Engels).
 
 [MIT License](../../LICENSE). Bibliotheken hebben hun eigen licenties: [THIRD_PARTY.md](../../THIRD_PARTY.md).
 
-Dit is een onofficieel fanproject. Het wordt niet gemaakt of ondersteund door Nintendo of Pretendo. Nintendo 3DS en Miiverse zijn handelsmerken van Nintendo. Gebruik is op eigen risico; bewaar een back-up.
+Dit is een onofficieel fanproject. Het wordt niet gemaakt of ondersteund door Nintendo of Pretendo. Nintendo 3DS en Miiverse zijn handelsmerken van Nintendo. Gebruik op eigen risico en maak een back-up.

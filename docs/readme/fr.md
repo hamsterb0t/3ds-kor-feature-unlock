@@ -17,7 +17,7 @@ Les 3DS coréennes n'ont ni thèmes, ni badges, ni identifiant Nintendo Network,
 > **On ne peut pas créer de nouvel identifiant sur une console coréenne.** Sur notre console, cela a échoué avec les erreurs 022-5432 et 022-2402. Créez d'abord un compte Pretendo sur [pretendo.network](https://pretendo.network/account/register), puis associez-le sur la console.
 
 > [!NOTE]
-> **La première fois, il faut passer une fois par GodMode9.** Sur une vraie console, une application ne peut pas lire les fichiers des autres applications système, comme le menu HOME. L'application commence donc par deux étapes : **Step 1: Get the system apps** (pour NNID et Miiverse) et **Step 2: GodMode9**, qui explique comment copier les fichiers avec le script fourni. Le script ne fait que lire la mémoire de la console et enregistre les copies sur la carte SD. Dans cet ordre, GodMode9 ne sert qu'une seule fois. Voir la section 4 du guide.
+> **La première fois, il faut passer une fois par GodMode9.** Sur une vraie console, une application ne peut pas lire les fichiers des autres applications système, comme le menu HOME. L'application commence donc par deux étapes : **Step 1: Get the system apps** (pour NNID et Miiverse) et **Step 2: GodMode9**, qui explique comment copier les fichiers avec le script fourni. Le script lit seulement la mémoire de la console et enregistre les copies sur la carte SD. Dans cet ordre, GodMode9 ne sert qu'une seule fois. Voir la section 4 du guide.
 
 ## Fonctions
 
@@ -25,8 +25,8 @@ Les 3DS coréennes n'ont ni thèmes, ni badges, ni identifiant Nintendo Network,
 - **Paramètres de l'identifiant Nintendo Network** dans les Paramètres de la console
 - **Miiverse** dans le menu HOME, avec le dessin. Il se connecte au [Pretendo Network](https://pretendo.network), géré par des fans, et non à Nintendo
 - Tout est créé sur votre console à partir de ses propres fichiers, copiés une seule fois avec GodMode9. Les applications système manquantes viennent directement du serveur de mise à jour officiel de Nintendo
-- Chaque fonction a son propre bouton d'activation : **Themes**, **Badges**, **NNID and Miiverse**. **Turn everything on** active les trois
-- **Remove all patches** supprime tous les patchs avec un seul bouton. Si un autre mod était déjà présent, il est conservé dans un dossier de sauvegarde puis remis en place
+- Chaque fonction a son propre bouton pour l'activer ou la désactiver : **Themes**, **Badges**, **NNID and Miiverse**. **Turn everything on** active les trois
+- **Remove all patches** supprime tous les patchs avec un seul bouton. Si un autre mod gênait, il est conservé dans un dossier de sauvegarde et remis en place à ce moment-là
 
 ## Installation en bref
 
@@ -37,7 +37,7 @@ Les 3DS coréennes n'ont ni thèmes, ni badges, ni identifiant Nintendo Network,
 5. Pour NNID et Miiverse : créez un compte Pretendo sur le site, installez [Nimbus](https://github.com/PretendoNetwork/nimbus) et lancez-le une fois.
 6. Ouvrez **3DS KOR Feature Unlock** depuis le Homebrew Launcher. Pour NNID et Miiverse, touchez **Step 1: Get the system apps** : l'application télécharge jusqu'à 32 Mo depuis le serveur de mise à jour de Nintendo (y compris les Paramètres de la console de la version américaine, enregistrés seulement sous forme de fichier sur la carte SD pour leur bannière de l'écran du haut avec le bouton NNID : ils ne sont jamais installés, et le fichier est supprimé après la copie). Si vous ne voulez que les thèmes et les badges, passez cette étape.
 7. Copiez une fois les fichiers de la console : allumez-la en maintenant START, choisissez GodMode9, appuyez sur HOME, puis **Scripts...** › **kor-feature-unlock**. Éteignez ensuite la console.
-8. Rouvrez l'application et choisissez **Turn everything on**, ou activez les fonctions une par une avec les boutons **Themes**, **Badges** et **NNID and Miiverse**. Redémarrez ensuite la console.
+8. Rouvrez l'application et choisissez **Turn everything on**, ou activez les fonctions une par une avec les boutons **Themes: Turn on**, **Badges: Turn on** et **NNID and Miiverse: Turn on**. Redémarrez ensuite la console.
 
 ## Ce qui est modifié
 
@@ -47,7 +47,7 @@ Les 3DS coréennes n'ont ni thèmes, ni badges, ni identifiant Nintendo Network,
 | Carte SD, `3ds/kor-feature-unlock/source` | copies des fichiers de la console, faites par le script GodMode9 | restent. Vous pouvez supprimer le dossier |
 | Mémoire de la console (NAND), uniquement avec NNID et Miiverse | jusqu'à sept petites applications système de la console américaine, non modifiées et signées par Nintendo | restent. Elles n'apparaissent nulle part et ne gênent pas |
 
-Si le menu HOME ne démarre pas : allumez la console en maintenant SELECT, désactivez **Enable game patching** et appuyez sur START. Si la console ne va même pas jusque-là, supprimez `luma/sysmodules/0004013000008002.ips` sur un PC.
+Si le menu HOME ne démarre pas : allumez la console en maintenant SELECT, désactivez **Enable game patching** et appuyez sur START. Si la console n'arrive même pas jusqu'au menu HOME, supprimez `luma/sysmodules/0004013000008002.ips` sur un PC.
 
 ## Ce qui a été testé
 
