@@ -35,13 +35,18 @@ static const struct { u64 tid; u16 version; u32 size; u8 sha[32]; } NEED[] = { /
     /* the US System Settings, saved on the SD Card only (US_SET_CIA): their banner (top screen) shows the NNID button.
      * Two contents, the second is the manual. */
     {0x0004001000021000ULL, 11265, 5246976, {0x09, 0x1d, 0xcb, 0xf1, 0xf8, 0x95, 0x2f, 0x68, 0x88, 0xf9, 0x11, 0x29, 0x17, 0xbb, 0x3b, 0x0c, 0x20, 0xbe, 0x53, 0xa0, 0xbc, 0x28, 0xf7, 0x00, 0x31, 0x14, 0xae, 0x2a, 0xdd, 0xc4, 0x8c, 0x8a}},
+    /* the Korean system font, saved on the SD Card only and only when asked for (get_stock_font) */
+    {KR_FONT_TID, 1024, 545280, {0x02, 0x47, 0x22, 0x39, 0x2f, 0x74, 0x72, 0xe1, 0xde, 0x9f, 0x00, 0xe9, 0xfc, 0x6a, 0xff, 0x12, 0xc4, 0xdb, 0x8a, 0x10, 0x62, 0xc6, 0x7e, 0x26, 0x95, 0xc6, 0xd8, 0xef, 0x9c, 0x45, 0x8e, 0x01}},
 };
 #define NEEDS (int)(sizeof NEED / sizeof *NEED)
 
 static int sd_exists(const char *p) { struct stat s; return !stat(p, &s); }
-static int sd_only(int i) { return NEED[i].tid == US_SET_TID; }
+static int g_font; /* the font is wanted, too */
+static int unasked(int i) { return NEED[i].tid == KR_FONT_TID && !g_font; }
+static int sd_only(int i) { return NEED[i].tid == US_SET_TID || NEED[i].tid == KR_FONT_TID; }
 /* 1 = nothing to do for this one */
 static int there(int i) {
+    if (NEED[i].tid == KR_FONT_TID) return sd_exists(KR_FONT_CIA);
     if (sd_only(i)) return sd_exists(US_SET_COPY) || sd_exists(US_SET_CIA);
     return title_version(NEED[i].tid) >= NEED[i].version;
 }
@@ -237,7 +242,8 @@ static int install(int i, u8 *buf, Result *code) {
     u8 h[32];
     Handle cia;
     FS_Archive sd = 0;
-    const char *part = "/3ds/kor-feature-unlock/0004001000021000.part"; /* complete files only get the real name */
+    char part[64], whole[64]; /* complete files only get the real name */
+    snprintf(part, sizeof part, "/3ds/kor-feature-unlock/%016llX.part", tid), snprintf(whole, sizeof whole, "/3ds/kor-feature-unlock/%016llX.cia", tid);
     snprintf(url, sizeof url, "%016llX/tmd.%u", tid, NEED[i].version);
     if (R_FAILED(*code = fetch(url, tmd, sizeof tmd, &nt, 0, 0, 0))) return T_E_NET;
     snprintf(url, sizeof url, "%016llX/cetk", tid);
@@ -265,7 +271,7 @@ static int install(int i, u8 *buf, Result *code) {
 #undef GIVE_UP
     if (sd) {
         FSFILE_Close(cia);
-        *code = FSUSER_RenameFile(sd, fsMakePath(PATH_ASCII, part), sd, fsMakePath(PATH_ASCII, "/3ds/kor-feature-unlock/0004001000021000.cia"));
+        *code = FSUSER_RenameFile(sd, fsMakePath(PATH_ASCII, part), sd, fsMakePath(PATH_ASCII, whole));
         FSUSER_CloseArchive(sd);
         return R_FAILED(*code) ? T_E_INSTALL : 0;
     }
@@ -276,7 +282,7 @@ int titles_missing(int log) {
     int n = 0;
     for (int i = 0; i < NEEDS; i++) {
         int v = title_version(NEED[i].tid);
-        if (there(i)) continue;
+        if (unasked(i) || there(i)) continue;
         n++;
         if (log) note("missing %016llX: %d", NEED[i].tid, v);
     }
@@ -288,6 +294,7 @@ int install_missing(progress p, char *err, size_t cap) {
     u64 nand = 0;
     g_all = g_got = g_speed = 0, g_prog = p;
     for (int i = 0; i < NEEDS; i++) {
+        if (unasked(i)) continue;
         if (sd_only(i)) {
             if (!there(i)) todo[n++] = i, g_all += NEED[i].size;
             continue;
@@ -334,4 +341,19 @@ int install_missing(progress p, char *err, size_t cap) {
     socExit(), free(soc), g_resolved = 0;
     if (g_ac) acExit(), g_ac = 0;
     return rc;
+}
+
+int get_stock_font(progress p, char *err, size_t cap) {
+    g_font = 1;
+    int r = install_missing(p, err, cap);
+    g_font = 0;
+    return r;
+}
+
+int title_renew(u64 tid, progress p, char *err, size_t cap) {
+    int i = 0;
+    while (i < NEEDS && NEED[i].tid != tid) i++;
+    if (i == NEEDS || !sd_only(i) || tid == KR_FONT_TID) return 1; /* a title in the console is never deleted */
+    note("renew %016llX", tid);
+    return install_missing(p, err, cap) ? -1 : 0;
 }

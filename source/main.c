@@ -26,7 +26,8 @@ static C2D_TextBuf tb;
 static status st;
 static int page, sel, want, warned, working, pct;
 static int target, net, off; /* what the chosen button does: the features afterwards, NNID and Miiverse made again, it turns one off */
-static char msg[900], work[320]; /* work: the first line goes above the bar, the rest below it */
+static int luma_set; /* this run turned Luma3DS settings on */
+static char msg[1400], work[320]; /* work: the first line goes above the bar, the rest below it */
 
 /* text that is made narrower when it is wider than max; align 1 = centred in a box of height boxh */
 static void text(float x, float y, float s, float max, u32 c, const char *str, float boxh) {
@@ -132,7 +133,7 @@ static void draw(void) {
             text(16, 136, 0.5f, 372, BAD, T(T_LUMA), 0);
             if (p) text(28, 174, 0.5f, 360, INK, "Enable game patching", 0);
             if (m) text(28, p ? 192 : 174, 0.5f, 360, INK, "Enable loading external FIRMs and modules", 0);
-        }
+        } else if (page == DONE && luma_set) text(16, 150, 0.5f, 372, GOOD, T(T_LUMA_SET), 0);
     }
     C2D_SceneBegin(bot);
     for (int i = 0; i < n; i++) {
@@ -179,7 +180,7 @@ static void ask(int act) {
 }
 
 static void run(void) {
-    char err[600] = "";
+    char err[900] = "";
     static const char *const WHAT[] = {[A_ALL] = "everything", [A_THEME] = "themes", [A_BADGE] = "badges", [A_NET] = "nnid and miiverse", [A_UNDO] = "remove all"};
     working = 1, pct = 0, work[0] = 0;
     aptSetHomeAllowed(false), aptSetSleepAllowed(false);
@@ -196,6 +197,9 @@ static void run(void) {
         return;
     }
     int r = !target ? do_undo(on_progress, err, sizeof err) : do_set(target, net, on_progress, err, sizeof err);
+    /* a folder could not be replaced: everything out, then once more. Not without Nimbus's file, which must come back first */
+    if (r == -2 && target && !do_undo(on_progress, err, sizeof err) && (r = do_set(target, target & F_NET, on_progress, err, sizeof err))) r = -2; /* what was on is off now */
+    luma_set = !r && target && luma_fix(target & F_NET);
     aptSetSleepAllowed(true), aptSetHomeAllowed(true);
     working = 0;
     status_get(&st);
@@ -219,6 +223,7 @@ int main(void) {
     if (on_emunand()) fclose(fopen(EMU_MARK, "w"));
     else remove(EMU_MARK);
     status_get(&st);
+    if (st.korean) script_fix();
     g_lang = lang != CFG_LANGUAGE_KO || !st.korean; /* other consoles have no Korean letters */
     if (bad) st.home = -1, say(FAIL, T_E_KIT);
     while (aptMainLoop()) {

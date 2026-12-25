@@ -154,6 +154,17 @@ So the script `gm9/kor-feature-unlock.gm9` copies about 7 MB to `3ds/kor-feature
 
 A console can have two systems, SysNAND and EmuNAND. The app leaves a small file (`emunand`) if it was started on an EmuNAND. The script looks for it and reads the same system.
 
+## What the app repairs by itself
+
+- **The Korean font of the console is not the original.** The app saves the original title `0004009B00014202` from Nintendo's update server as a file on the SD Card and checks it. An app cannot decrypt it, so the GodMode9 script takes the font out of it. The console's own font is not changed.
+- **A copy in `source/` is damaged.** The app deletes it. It then reads the title itself where the console allows that (titles that only hold data), or saves the US System Settings again. For the others, the script must run again.
+- **Nimbus's `code.ips` is damaged.** The copy the app kept earlier is used.
+- **A folder in `luma/` cannot be replaced.** The app tries three times, then removes everything it made and starts over once.
+- **Luma3DS settings are off.** After turning a feature on, the app changes the needed `0` to `1` in `luma/config.ini`. It leaves *Enable loading external FIRMs and modules* alone if other files would then be loaded too.
+- **The GodMode9 script is missing or from another version.** The app writes its own copy at every start.
+
+Titles in the console's memory are never deleted or overwritten to repair something. These repairs have not been tried on a real console yet.
+
 ## 8. Order of the work
 
 1. Check the versions, the free space and Nimbus.

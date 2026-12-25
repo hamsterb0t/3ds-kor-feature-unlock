@@ -144,5 +144,13 @@ static const char *const S[T_N][2] = {
     B(T_E_SWAP, "SD 카드의 폴더를 바꾸지 못했습니다:\n%s\n\n[모든 패치 삭제]를 한 번 하고 다시 시작하세요.", "A folder on the SD Card could not be replaced:\n%s\n\nUse [Remove all patches] once, then start over."),
     B(T_E_KIT, "앱 파일이 손상되었습니다. 다시 받으세요.", "The app is damaged. Download it again."),
     B(T_SAFE, "SD 카드의 기존 설정은 바뀌지 않았습니다.", "The files in use on the SD Card were not changed."),
+    B(T_FONT_GM9,
+      "본체의 한글 글꼴이 순정이 아니거나 읽을 수 없어서,\n닌텐도 서버에서 순정 글꼴을 SD 카드에 받아 두었습니다.\n본체의 글꼴은 바꾸지 않습니다. 이제 한 번만 하면 됩니다:\n"
+      "1. 전원을 끄고, START를 누른 채 켜서 GodMode9 선택\n2. HOME 버튼 → Scripts... → kor-feature-unlock\n"
+      "3. 끝나면 전원을 끄고, 이 앱에서 같은 버튼 누르기",
+      "The Korean font of this console is not the original or cannot\nbe read. The original one was downloaded to the SD Card.\nThe console's font stays as it is. One step is left:\n"
+      "1. Turn off. Hold START, turn on, choose GodMode9\n2. HOME button > Scripts... > kor-feature-unlock\n"
+      "3. Turn off, start this app, press the same button"),
+    B(T_LUMA_SET, "꺼져 있던 Luma3DS 설정도 켰습니다.", "The Luma3DS settings that were off are now on."),
 };
 const char *T(int id) { return S[id][g_lang & 1]; }

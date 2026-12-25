@@ -35,7 +35,7 @@ If you forget, the app finds the other mod's files and warns you. If you continu
 
 ## 3. Copy the app and set up Luma3DS
 
-1. Download `3ds-kor-feature-unlock-v1.0.zip` from the Releases page and unzip it. Turn the console off, put the SD Card into your PC and copy the folders `3ds` and `gm9` to the root of the SD Card.
+1. Download `3ds-kor-feature-unlock-v1.1.zip` from the Releases page and unzip it. Turn the console off, put the SD Card into your PC and copy the folders `3ds` and `gm9` to the root of the SD Card.
 2. Put the SD Card back. **Hold SELECT** while you turn the console on.
 3. In the Luma3DS menu, turn on **Enable game patching** and **Enable loading external FIRMs and modules**, then press START to save.
 
@@ -106,6 +106,9 @@ A custom HOME Menu was installed as a CIA. Remove it first (see section 2).
 **The app says that a copied file is not the original**  
 Run the GodMode9 script again (section 4). If the message does not go away, a system app on the console was replaced, for example by a custom HOME Menu installed as a CIA. See section 2.
 
+**The app says that it downloaded the original Korean font**  
+The Korean font of the console was replaced or cannot be read. The app saves the original one from Nintendo's server on the SD Card. The font in the console stays as it is. Run the GodMode9 script once more (section 4), then touch the same button in the app again.
+
 **GodMode9 says "Not found in this console"**  
 Start the app and touch **NNID and Miiverse: Turn on** first. This installs the missing system apps. Then run the script again.
 
@@ -120,4 +123,4 @@ Only these real consoles were used for testing:
 |---|---|---|---|
 | Older 3DS (Korea) | 11.16.0-42K | 13.5 | **This app itself**, including the GodMode9 copying step and Turn everything on: themes, badges, NNID settings with an existing ID, and Miiverse with drawing. Also tested: turning each feature on and off with its own button, and Remove all patches. An EmuNAND has not been tried on a real console |
 
-**Nothing else has been tested on a real console.** Other regions, models and versions were only tried in an emulator or a simulation, or not at all. Back up your SD Card first, and please open an issue to tell us how it went.
+**Nothing else has been tested on a real console.** Other regions, models and versions were only tried in an emulator or a simulation, or not at all. Back up your SD Card first, and please open an issue to tell us how it went. The automatic repair added in version 1.1 was only tested on a PC, not on a console.

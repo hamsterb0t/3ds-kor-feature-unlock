@@ -35,7 +35,7 @@ Se te ne dimentichi, l'app trova gli altri file e ti avvisa. Se continui, li spo
 
 ## 3. Copia l'app e imposta Luma3DS
 
-1. Spegni la console e inserisci la scheda SD nel PC. Scarica `3ds-kor-feature-unlock-v1.0.zip` dalla pagina Releases, estrailo e copia le cartelle `3ds` e `gm9` nella cartella principale (root) della scheda SD.
+1. Spegni la console e inserisci la scheda SD nel PC. Scarica `3ds-kor-feature-unlock-v1.1.zip` dalla pagina Releases, estrailo e copia le cartelle `3ds` e `gm9` nella cartella principale (root) della scheda SD.
 2. Rimetti la scheda SD nella console. **Tieni premuto SELECT** mentre la accendi.
 3. Nel menu di Luma3DS attiva **Enable game patching** e **Enable loading external FIRMs and modules**, poi premi START per salvare.
 
@@ -106,6 +106,9 @@ Un menu HOME personalizzato è stato installato come CIA. Rimuovilo prima (vedi 
 **L'app dice che un file copiato non è l'originale**  
 Esegui di nuovo lo script di GodMode9 (sezione 4). Se il messaggio resta, un'app di sistema della console è stata sostituita, per esempio da un menu HOME personalizzato installato come CIA. Vedi la sezione 2.
 
+**L'app dice di aver scaricato il font coreano originale**  
+Il font coreano della console è stato sostituito o non è leggibile. L'app salva quello originale, dal server di Nintendo, sulla scheda SD. Il font della console non viene modificato. Esegui di nuovo lo script di GodMode9 (sezione 4), poi tocca lo stesso pulsante nell'app.
+
 **GodMode9 mostra Not found in this console**  
 Prima avvia l'app e tocca **NNID and Miiverse: Turn on**: installa le app di sistema mancanti. Poi esegui di nuovo lo script.
 
@@ -120,4 +123,4 @@ Per le prove sono state usate solo queste console vere:
 |---|---|---|---|
 | 3DS vecchio modello (Corea) | 11.16.0-42K | 13.5 | **L'app stessa**, passando per la copia con GodMode9 e per Turn everything on: temi, stemmi, impostazioni dell'NNID con un ID esistente, Miiverse con i disegni a mano. Provati anche: l'attivazione e la disattivazione di ogni funzione con il suo pulsante e Remove all patches. La EmuNAND non è stata provata su una console vera |
 
-**Nient'altro è stato provato su una console vera.** Altre regioni, modelli e versioni sono stati provati al massimo in un emulatore o con una simulazione. Fai prima una copia di backup della scheda SD e facci sapere com'è andata aprendo una issue.
+**Nient'altro è stato provato su una console vera.** Altre regioni, modelli e versioni sono stati provati al massimo in un emulatore o con una simulazione. Fai prima una copia di backup della scheda SD e facci sapere com'è andata aprendo una issue. La riparazione automatica aggiunta nella versione 1.1 è stata provata solo su PC, non su una console.

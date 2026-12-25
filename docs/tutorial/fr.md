@@ -35,7 +35,7 @@ Si vous oubliez, l'application détecte les autres fichiers et vous prévient. S
 
 ## 3. Copier l'application et régler Luma3DS
 
-1. Éteignez la console et insérez la carte SD dans votre PC. Téléchargez `3ds-kor-feature-unlock-v1.0.zip` depuis la page Releases, décompressez-le et copiez les dossiers `3ds` et `gm9` à la racine de la carte SD.
+1. Éteignez la console et insérez la carte SD dans votre PC. Téléchargez `3ds-kor-feature-unlock-v1.1.zip` depuis la page Releases, décompressez-le et copiez les dossiers `3ds` et `gm9` à la racine de la carte SD.
 2. Remettez la carte SD dans la console. **Maintenez SELECT** enfoncé en allumant la console.
 3. Dans le menu Luma3DS, activez **Enable game patching** et **Enable loading external FIRMs and modules**, puis appuyez sur START pour enregistrer.
 
@@ -106,6 +106,9 @@ Un menu HOME personnalisé a été installé sous forme de CIA. Retirez-le d'abo
 **L'application indique qu'un fichier copié n'est pas l'original**  
 Relancez le script GodMode9 (section 4). Si le message persiste, une application système de la console a été remplacée, par exemple par un menu HOME personnalisé installé sous forme de CIA. Voir la section 2.
 
+**L'application indique qu'elle a téléchargé la police coréenne d'origine**  
+La police coréenne de la console a été remplacée ou est illisible. L'application enregistre celle d'origine, depuis le serveur de Nintendo, sur la carte SD. La police de la console n'est pas modifiée. Relancez le script GodMode9 (section 4), puis touchez de nouveau le même bouton dans l'application.
+
 **GodMode9 affiche « Not found in this console »**  
 Lancez d'abord l'application et touchez **NNID and Miiverse: Turn on** : elle installe les applications système manquantes. Relancez ensuite le script.
 
@@ -120,4 +123,4 @@ Les essais sur de vraies consoles ont été faits uniquement avec :
 |---|---|---|---|
 | Ancienne 3DS (Corée) | 11.16.0-42K | 13.5 | **Avec cette application elle-même**, en passant par l'étape de copie GodMode9 et Turn everything on : thèmes, badges, paramètres NNID avec un identifiant existant, Miiverse avec le dessin. Également testés : l'activation et la désactivation de chaque fonction avec son propre bouton, et Remove all patches. L'EmuNAND n'a pas été essayée sur une vraie console |
 
-**Rien d'autre n'a été testé sur une vraie console.** Les autres régions, modèles et versions ont au mieux été essayés dans un émulateur ou par simulation. Faites d'abord une sauvegarde de la carte SD, et ouvrez une issue pour nous dire comment cela s'est passé.
+**Rien d'autre n'a été testé sur une vraie console.** Les autres régions, modèles et versions ont au mieux été essayés dans un émulateur ou par simulation. Faites d'abord une sauvegarde de la carte SD, et ouvrez une issue pour nous dire comment cela s'est passé. La réparation automatique ajoutée dans la version 1.1 n'a été testée que sur PC, pas sur une console.

@@ -393,6 +393,16 @@ if exist 0:/3ds/kor-feature-unlock/0004001000021000.cia
 	end
 	imgumount
 end
+# 0004009B00014202: the original font from the file the app saved (only when the console's own is not usable)
+if exist 0:/3ds/kor-feature-unlock/0004009B00014202.cia
+	imgmount 0:/3ds/kor-feature-unlock/0004009B00014202.cia
+	if exist G:/0000.00000001/romfs/cbf_ko-Hang-KR.bcfnt.lz
+		cp -w -n G:/0000.00000001/romfs/cbf_ko-Hang-KR.bcfnt.lz $[OUT]/stock/cbf_ko-Hang-KR.bcfnt.lz
+	end
+	if exist G:/header.bin
+	end
+	imgumount
+end
 
 if chk $[NAND] "4:"
 	fdummy $[OUT]/emunand 1

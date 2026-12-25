@@ -35,7 +35,7 @@ Se te esqueceres, a aplicação deteta os outros ficheiros e avisa-te. Se contin
 
 ## 3. Copia a aplicação e configura o Luma3DS
 
-1. Desliga a consola e põe o cartão SD no PC. Transfere `3ds-kor-feature-unlock-v1.0.zip` da página Releases, extrai-o e copia as pastas `3ds` e `gm9` para a raiz do cartão SD.
+1. Desliga a consola e põe o cartão SD no PC. Transfere `3ds-kor-feature-unlock-v1.1.zip` da página Releases, extrai-o e copia as pastas `3ds` e `gm9` para a raiz do cartão SD.
 2. Volta a pôr o cartão SD na consola. **Mantém SELECT premido** enquanto ligas a consola.
 3. No menu do Luma3DS, ativa **Enable game patching** e **Enable loading external FIRMs and modules** e prime START para guardar.
 
@@ -106,6 +106,9 @@ Foi instalado um Menu HOME personalizado como CIA. Remove-o primeiro (vê a sec�
 **A aplicação diz que um ficheiro copiado não é o original**  
 Volta a executar o script do GodMode9 (secção 4). Se a mensagem se mantiver, foi substituída uma aplicação do sistema da consola, por exemplo por um Menu HOME personalizado instalado como CIA. Vê a secção 2.
 
+**A aplicação diz que transferiu o tipo de letra coreano original**  
+O tipo de letra coreano da consola foi substituído ou não pode ser lido. A aplicação guarda o original, do servidor da Nintendo, no cartão SD. O tipo de letra da consola não é alterado. Executa outra vez o script do GodMode9 (secção 4) e toca de novo no mesmo botão da aplicação.
+
 **O GodMode9 mostra Not found in this console**  
 Abre primeiro a aplicação e toca em **NNID and Miiverse: Turn on**: isto instala as aplicações do sistema em falta. Depois, executa o script outra vez.
 
@@ -120,4 +123,4 @@ Os testes em consolas reais foram feitos apenas com:
 |---|---|---|---|
 | 3DS de modelo antigo (Coreia) | 11.16.0-42K | 13.5 | **Esta aplicação em si**, com o passo de cópia no GodMode9 e Turn everything on: temas, crachás, definições de NNID com um ID existente, Miiverse com desenho. Também foram testados: ligar e desligar cada função com o respetivo botão e Remove all patches. A EmuNAND não foi testada numa consola real |
 
-**Mais nada foi testado numa consola real.** Outras regiões, modelos e versões foram, no máximo, experimentados num emulador ou por simulação. Faz primeiro uma cópia de segurança do cartão SD e, por favor, abre uma issue para nos contares como correu.
+**Mais nada foi testado numa consola real.** Outras regiões, modelos e versões foram, no máximo, experimentados num emulador ou por simulação. Faz primeiro uma cópia de segurança do cartão SD e, por favor, abre uma issue para nos contares como correu. A reparação automática adicionada na versão 1.1 só foi testada num PC, não numa consola.

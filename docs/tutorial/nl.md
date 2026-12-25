@@ -35,7 +35,7 @@ Vergeet je dat, dan ziet de app de andere bestanden en waarschuwt hij je. Ga je 
 
 ## 3. Kopieer de app en stel Luma3DS in
 
-1. Zet het systeem uit en plaats de SD-kaart in je pc. Download `3ds-kor-feature-unlock-v1.0.zip` van de pagina Releases, pak het uit en kopieer de mappen `3ds` en `gm9` naar de hoofdmap van de SD-kaart.
+1. Zet het systeem uit en plaats de SD-kaart in je pc. Download `3ds-kor-feature-unlock-v1.1.zip` van de pagina Releases, pak het uit en kopieer de mappen `3ds` en `gm9` naar de hoofdmap van de SD-kaart.
 2. Plaats de SD-kaart weer in het systeem. **Houd SELECT ingedrukt** terwijl je het systeem aanzet.
 3. Zet in het Luma3DS-menu **Enable game patching** en **Enable loading external FIRMs and modules** aan en druk op START om op te slaan.
 
@@ -106,6 +106,9 @@ Er is een aangepast HOME-menu als CIA geïnstalleerd. Verwijder dat eerst, zie d
 **De app zegt dat een gekopieerd bestand niet het origineel is**  
 Voer het GodMode9-script opnieuw uit (deel 4). Blijft de melding, dan is een systeemapp vervangen, bijvoorbeeld door een aangepast HOME-menu dat als CIA is geïnstalleerd. Zie deel 2.
 
+**De app zegt dat het originele Koreaanse lettertype is gedownload**  
+Het Koreaanse lettertype van de console is vervangen of kan niet worden gelezen. De app bewaart het origineel van Nintendo's server op de SD-kaart. Het lettertype in de console blijft zoals het is. Voer het GodMode9-script nog een keer uit (deel 4) en tik in de app opnieuw op dezelfde knop.
+
 **GodMode9 toont Not found in this console**  
 Start eerst de app en tik op **NNID and Miiverse: Turn on**: die installeert de ontbrekende systeemapps. Voer daarna het script opnieuw uit.
 
@@ -120,4 +123,4 @@ Op echte systemen is alleen hiermee getest:
 |---|---|---|---|
 | Oudere 3DS (Korea) | 11.16.0-42K | 13.5 | **Met deze app zelf** getest, via de kopieerstap in GodMode9 en Turn everything on: thema's, badges, NNID-instellingen met een bestaande ID, Miiverse inclusief tekenen. Ook getest: elke functie apart aan- en uitzetten met de eigen knop, en Remove all patches. Een EmuNAND is niet op een echt systeem geprobeerd |
 
-**Verder is er niets op een echt systeem getest.** Andere regio's, modellen en versies zijn hooguit in een emulator of simulatie geprobeerd. Maak eerst een back-up van de SD-kaart en laat ons in een issue weten hoe het ging.
+**Verder is er niets op een echt systeem getest.** Andere regio's, modellen en versies zijn hooguit in een emulator of simulatie geprobeerd. Maak eerst een back-up van de SD-kaart en laat ons in een issue weten hoe het ging. De automatische reparatie uit versie 1.1 is alleen op een pc getest, niet op een systeem.

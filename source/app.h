@@ -9,6 +9,11 @@
 #define US_SET_TID 0x0004001000021000ULL
 #define US_SET_CIA APP_DIR "/0004001000021000.cia"
 #define US_SET_COPY SRC "0004001000021000/exefs/banner"
+/* The original Korean system font, for a console whose own one was replaced or is gone: saved here only, like the US settings.
+ * The copy has a place of its own, which the script never clears */
+#define KR_FONT_TID 0x0004009B00014202ULL
+#define KR_FONT_CIA APP_DIR "/0004009B00014202.cia"
+#define KR_FONT_COPY SRC "stock/cbf_ko-Hang-KR.bcfnt.lz"
 #define EMU_MARK APP_DIR "/emunand" /* there while the app runs on an EmuNAND: the GodMode9 script then copies from it */
 #define MARK "kor-feature-unlock.txt" /* in every title folder that is ours */
 
@@ -20,7 +25,7 @@ enum {
     T_W_CHECK, T_W_CONNECT, T_W_DOWNLOAD /* %d %d */, T_W_DL_DETAIL /* %s %s %d %s %s %lu %s */, T_W_MIN /* %lu %lu */, T_W_SEC /* %lu */, T_W_ETA, T_W_FILES, T_W_FONT, T_W_SWAP, T_W_UNDO, T_KEEP_ON,
     T_Q_PREP, T_PREP_OK, T_GM9_STEPS, T_GM9_FIRST, T_DONE_ALL, T_DONE_THEME, T_DONE_BADGE, T_DONE_NET, T_DONE_OFF, T_DONE_UNDO, T_PUT_BACK, T_BADGE_OFF, T_LUMA,
     T_E, T_E_NAND, T_E_SD, T_E_NET /* %08lX */, T_E_SERVER, T_E_INSTALL /* %08lX */, T_E_VERSION /* %s %d %d */, T_NEED_GM9 /* %s */, T_E_DUMP /* %s */, T_E_CHANGED /* %s */, T_E_HOME,
-    T_E_MEM, T_E_WRITE /* %s */, T_E_NIMBUS, T_E_NIMBUS2, T_E_FONT, T_E_SWAP /* %s */, T_E_KIT, T_SAFE, T_N
+    T_E_MEM, T_E_WRITE /* %s */, T_E_NIMBUS, T_E_NIMBUS2, T_E_FONT, T_E_SWAP /* %s */, T_E_KIT, T_SAFE, T_FONT_GM9, T_LUMA_SET, T_N
 };
 extern int g_lang; /* 0 Korean, 1 English */
 const char *T(int id);
@@ -43,6 +48,8 @@ typedef struct {
     int missing;           /* system apps for NNID and Miiverse still to install */
 } status;
 void status_get(status *s);
+int luma_fix(int modules); /* turns the Luma3DS settings on that are off. 1 = it changed something */
+void script_fix(void);     /* puts the GodMode9 script of this version on the SD Card if it is missing or another one */
 
 #define HOME_VERSION 15361
 typedef void (*progress)(int percent, const char *what);

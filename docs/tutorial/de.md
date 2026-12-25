@@ -35,7 +35,7 @@ Falls du es vergisst, bemerkt die App die fremden Dateien und warnt dich. Machst
 
 ## 3. App kopieren und Luma3DS einstellen
 
-1. Schalte das System aus und stecke die SD Card in den PC. Lade `3ds-kor-feature-unlock-v1.0.zip` von der Releases-Seite herunter, entpacke es und kopiere die Ordner `3ds` und `gm9` in das Hauptverzeichnis der SD Card.
+1. Schalte das System aus und stecke die SD Card in den PC. Lade `3ds-kor-feature-unlock-v1.1.zip` von der Releases-Seite herunter, entpacke es und kopiere die Ordner `3ds` und `gm9` in das Hauptverzeichnis der SD Card.
 2. Setze die SD Card wieder ein. **Halte SELECT gedrückt**, während du das System einschaltest.
 3. Aktiviere im Luma3DS-Menü **Enable game patching** und **Enable loading external FIRMs and modules** und drücke START zum Speichern.
 
@@ -106,6 +106,9 @@ Ein eigenes HOME-Menü wurde als CIA installiert. Entferne es zuerst (siehe Absc
 **Die App meldet, eine kopierte Datei sei nicht das Original**  
 Führe das GodMode9-Skript noch einmal aus (Abschnitt 4). Bleibt die Meldung, wurde eine System-App ersetzt, zum Beispiel durch ein eigenes HOME-Menü, das als CIA installiert wurde. Siehe Abschnitt 2.
 
+**Die App meldet, sie habe die originale koreanische Schrift heruntergeladen**  
+Die koreanische Schrift der Konsole wurde ersetzt oder ist nicht lesbar. Die App speichert das Original von Nintendos Server auf der SD Card. Die Schrift in der Konsole bleibt, wie sie ist. Führe das GodMode9-Skript noch einmal aus (Abschnitt 4) und tippe in der App wieder auf dieselbe Schaltfläche.
+
 **GodMode9 meldet „Not found in this console“**  
 Starte zuerst die App und tippe auf **NNID and Miiverse: Turn on**. Die App installiert dann die fehlenden System-Apps. Führe danach das Skript noch einmal aus.
 
@@ -120,4 +123,4 @@ Getestet wurde nur auf diesen echten Systemen:
 |---|---|---|---|
 | Älterer 3DS (Korea) | 11.16.0-42K | 13.5 | **Mit der App selbst** getestet, einschließlich des Kopierschritts in GodMode9 und Turn everything on: Designs, Marken, NNID-Einstellungen mit vorhandener ID, Miiverse mit Zeichenfunktion. Ebenfalls getestet: jede Funktion einzeln ein- und ausschalten und Remove all patches. Eine EmuNAND wurde auf keinem echten System ausprobiert |
 
-**Alles andere wurde nicht auf einem echten System getestet.** Andere Regionen, Modelle und Versionen wurden höchstens im Emulator oder in einer Simulation ausprobiert. Sichere zuerst die SD Card und berichte uns in einem Issue, wie es gelaufen ist.
+**Alles andere wurde nicht auf einem echten System getestet.** Andere Regionen, Modelle und Versionen wurden höchstens im Emulator oder in einer Simulation ausprobiert. Sichere zuerst die SD Card und berichte uns in einem Issue, wie es gelaufen ist. Die automatische Reparatur aus Version 1.1 wurde nur am PC getestet, nicht auf einem System.

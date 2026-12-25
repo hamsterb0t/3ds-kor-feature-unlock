@@ -37,7 +37,7 @@ APP_DESCRIPTION	:=	Themes, badges, NNID and Miiverse on a Korean 3DS
 APP_AUTHOR	:=	hamsterbot
 BUILD		:=	build
 SOURCES	:=	source
-DATA	:=	data
+DATA	:=	data gm9
 INCLUDES	:=	source
 GRAPHICS	:=	gfx
 GFXBUILD	:=	$(BUILD)
@@ -207,6 +207,12 @@ $(OUTPUT).elf	:	$(OFILES)
 # you need a rule like this for each extension you use as binary data
 #---------------------------------------------------------------------------------
 %.bin.o	%_bin.h :	%.bin
+#---------------------------------------------------------------------------------
+	@echo $(notdir $<)
+	@$(bin2o)
+
+#---------------------------------------------------------------------------------
+%.gm9.o	%_gm9.h :	%.gm9
 #---------------------------------------------------------------------------------
 	@echo $(notdir $<)
 	@$(bin2o)

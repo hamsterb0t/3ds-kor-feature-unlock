@@ -47,6 +47,11 @@ def extra_sources(console_c: str) -> list[tuple[int, str]]:
 SD_CIA = {0x0004001000021000: "0000.00000051"}   # the US System Settings: only their banner is used
 
 
+# The original Korean font, which the app saves when the console's own is not usable (source/app.h, KR_FONT_*). Its copy has a
+# place of its own and stays when the script runs again.
+STOCK_FONT = ("0004009B00014202", "0000.00000001", "cbf_ko-Hang-KR.bcfnt.lz")
+
+
 def in_image(path: str) -> str:
     """where a file is in a title that GodMode9 has mounted: exefs/... as it is, everything else in the RomFS"""
     return path if path.startswith("exefs/") else "romfs/" + path
@@ -131,6 +136,19 @@ def script(files: list[tuple[int, str]]) -> str:
             L += [f"\tif exist G:/{c}/{p}", f"\t\tcp -k -n G:/{c}/{p} $[OUT]/{tid:016X}/{p}", "\tend"]
         # looking at the root of the CIA turns its content crypto off again (OpenVGameDir in GodMode9's vgame.c)
         L += ["\tif exist G:/header.bin", "\tend", "\timgumount", "end"]
+    tid_, c, name = STOCK_FONT
+    L += [
+        f"# {tid_}: the original font from the file the app saved (only when the console's own is not usable)",
+        f"if exist {APP}/{tid_}.cia",
+        f"\timgmount {APP}/{tid_}.cia",
+        f"\tif exist G:/{c}/romfs/{name}",
+        f"\t\tcp -w -n G:/{c}/romfs/{name} $[OUT]/stock/{name}",
+        "\tend",
+        "\tif exist G:/header.bin",
+        "\tend",
+        "\timgumount",
+        "end",
+    ]
     L += [
         "",
         'if chk $[NAND] "4:"',

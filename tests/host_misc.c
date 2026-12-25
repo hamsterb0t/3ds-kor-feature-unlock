@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../source/kit.h"
+#include "../source/lumacfg.h"
 static uint8_t *rd(const char *p, size_t *n) { FILE *f = fopen(p, "rb"); if (!f) exit(2); fseek(f, 0, 2); *n = ftell(f); rewind(f); uint8_t *b = malloc(*n + 1); if (fread(b, 1, *n, f) != *n) exit(2); fclose(f); return b; }
 static void wr(const char *p, const uint8_t *d, size_t n) { FILE *f = fopen(p, "wb"); fwrite(d, 1, n, f); fclose(f); }
 static int fails;
@@ -27,6 +28,12 @@ static int self(void) {
     OK((o = lz11_unpack(z, 9, &n)) && n == 9 && !memcmp(o, "aaaaaaaaab", 9)), free(o);
     OK(!lz11_unpack(w, 7, &n));
     for (size_t i = 0; i < 8; i++) { uint8_t *t = malloc(i + 1); memcpy(t, z, i); OK(!lz11_unpack(t, i, &n)); free(t); }
+    const char *ini = "[boot]\r\n; enable_game_patching = 0\r\nenable_game_patching = 0\r\nenable_external_firm_and_modules=1\nx_enable = 0\nodd = 01\nlast = 0";
+    long at = luma_off_at(ini, "enable_game_patching");
+    OK(at > 0 && ini[at] == '0' && ini[at + 1] == '\r' && !strncmp(ini + at - 23, "enable_game_patching = 0", 24));
+    OK(!luma_on(ini, "enable_game_patching") && luma_on(ini, "enable_external_firm_and_modules") && luma_off_at(ini, "enable_external_firm_and_modules") == -1);
+    OK(luma_off_at(ini, "odd") == -1 && luma_off_at(ini, "enable") == -1 && luma_off_at(ini, "missing") == -1 && luma_off_at("", "x") == -1);
+    OK(luma_off_at(ini, "last") == (long)strlen(ini) - 1);
     puts(fails ? "host_misc: FAILED" : "host_misc: ok");
     return fails != 0;
 }

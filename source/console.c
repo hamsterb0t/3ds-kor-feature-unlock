@@ -10,6 +10,8 @@
 #include "app.h"
 #include "install.h"
 #include "kit_bin.h"
+#include "kor-feature-unlock_gm9.h"
+#include "lumacfg.h"
 #include "webfont.h"
 
 #define SD "sdmc:/luma/"
@@ -201,20 +203,6 @@ static u8 *nimbus_file(size_t *n, int *replaced) {
     return b;
 }
 
-static int luma_on(const char *ini, const char *key) {
-    size_t k = strlen(key);
-    for (const char *p = ini; p && *p; p = strchr(p, '\n'), p = p ? p + 1 : NULL) {
-        while (*p == ' ' || *p == '\t') p++;
-        if (strncmp(p, key, k)) continue;
-        const char *q = p + k;
-        while (*q == ' ' || *q == '\t') q++;
-        if (*q++ != '=') continue;
-        while (*q == ' ' || *q == '\t') q++;
-        return *q == '1';
-    }
-    return 0;
-}
-
 /* the features of our HOME Menu folder: its code.ips is made for exactly these */
 static int home_features(void) {
     size_t n;
@@ -266,6 +254,7 @@ void status_get(status *s) {
     for (int i = 0; i < UNITS; i++) s->foreign += foreign(UNIT[i]);
     s->foreign_home = foreign(UNIT[0]);
     if (exists(US_SET_COPY)) remove(US_SET_CIA); /* the banner is copied: the file is not needed any more */
+    if (exists(KR_FONT_COPY)) remove(KR_FONT_CIA);
     s->ready = copies_ready();
     s->missing = titles_missing(0);
     char *ini = (char *)load(SD "config.ini", &n);
@@ -274,26 +263,108 @@ void status_get(status *s) {
     free(ini);
 }
 
+/* "Enable loading external FIRMs and modules" also starts what else is there: left alone when that is not only ours */
+static int modules_ours(void) {
+    static const char *const FIRM[] = {"native_firm.bin", "twl_firm.bin", "agb_firm.bin", "safe_firm.bin"};
+    char p[64];
+    for (int i = 0; i < 4; i++) { snprintf(p, sizeof p, SD "%s", FIRM[i]); if (exists(p)) return 0; }
+    DIR *d = opendir(SD "sysmodules");
+    struct dirent *e;
+    int other = 0;
+    while (d && (e = readdir(d))) other |= strcmp(e->d_name, ".") && strcmp(e->d_name, "..") && strcmp(e->d_name, MARK) && strcasecmp(e->d_name, MODULE + 11);
+    if (d) closedir(d);
+    return !other;
+}
+
+/* One character is changed in place, so the file is never half written. */
+int luma_fix(int modules) {
+    static const char *const KEY[] = {"enable_game_patching", "enable_external_firm_and_modules"};
+    size_t n;
+    int done = 0;
+    char *ini = (char *)load(SD "config.ini", &n);
+    for (int i = 0; ini && i < (modules && modules_ours() ? 2 : 1); i++) {
+        long at = luma_off_at(ini, KEY[i]);
+        FILE *f = at >= 0 ? fopen(SD "config.ini", "r+b") : NULL;
+        if (!f) continue;
+        int ok = !fseek(f, at, SEEK_SET) && fputc('1', f) == '1';
+        done |= !fclose(f) && ok;
+    }
+    free(ini);
+    return done;
+}
+
+void script_fix(void) {
+    static const char *const P = "sdmc:/gm9/scripts/kor-feature-unlock.gm9";
+    size_t n = 0;
+    u8 *b = load(P, &n);
+    if (!b || n != kor_feature_unlock_gm9_size || memcmp(b, kor_feature_unlock_gm9, n)) store(P, kor_feature_unlock_gm9, kor_feature_unlock_gm9_size);
+    free(b);
+}
+
 /* ---------------------------------------------------------------- web font */
+/* a file of the console could not be read: how to copy them with GodMode9, and what the system answered */
+static void need_gm9(char *err, size_t cap) {
+    char code[32];
+    snprintf(code, sizeof code, "%016llX%s%s", g_unread, g_why[0] ? " " : "", g_why);
+    snprintf(err, cap, T(T_NEED_GM9), code);
+}
+
 static progress g_fprog;
-static void font_step(int a, int b) { g_fprog(60 + a * 35 / (b ? b : 1), T(T_W_FONT)); }
-static int make_font(progress p) {
-    size_t n, m = 0, nb, nw;
-    u8 h[32], *lz = console_file(0x0004009B00014202ULL, "cbf_ko-Hang-KR.bcfnt.lz", &n), *font = lz ? lz11_unpack(lz, n, &m) : NULL, *base = NULL, *web = NULL;
-    int rc = lz ? -1 : -3, sd = g_sd;
+static void font_step(int a, int b) { g_fprog(a * 35 / (b ? b : 1), T(T_W_FONT)); }
+static u8 *font_of(u8 *lz, size_t n, size_t *m) { /* unpacked if it is the original; frees lz */
+    u8 h[32], *f = lz11_unpack(lz, n, m);
     free(lz);
-    if (!font) goto end;
-    sha256(font, m, h);
-    if (memcmp(h, SYSFONT_SHA, 4)) { rc = sd ? -4 : -1; goto end; }
-    if (!(base = console_file(0x0004001B00018202ULL, "font/nintendo.ttf", &nb))) { rc = -3; goto end; }
+    if (f) sha256(f, *m, h);
+    if (f && memcmp(h, SYSFONT_SHA, 4)) free(f), f = NULL;
+    return f;
+}
+
+/* The console's Korean font: the original one got from the server, the copy of the GodMode9 script, or the title itself (it only
+ * holds data, so the console lets us read it). A copy that is not the original is of no use and goes. */
+static u8 *stock_font(size_t *m) {
+    size_t n;
+    u8 *f, *lz = load(KR_FONT_COPY, &n);
+    if (lz && (f = font_of(lz, n, m))) return f;
+    if (lz) remove(KR_FONT_COPY);
+    for (;;) {
+        if (!(lz = console_file(0x0004009B00014202ULL, "cbf_ko-Hang-KR.bcfnt.lz", &n))) return NULL;
+        int sd = g_sd;
+        if ((f = font_of(lz, n, m))) return f;
+        if (!sd || remove(SRC "0004009B00014202/cbf_ko-Hang-KR.bcfnt.lz")) return NULL;
+    }
+}
+
+/* 0, or -1 and a message */
+static int make_font(progress p, char *err, size_t cap) {
+    size_t m = 0, nb, nw;
+    u8 h[32], *font, *web = NULL;
+    void *room = malloc(0xC00000); /* so that a failure below is not for want of memory */
+    free(room);
+    if (!room) { snprintf(err, cap, "%s", T(T_E_MEM)); return -1; }
+    if (!(font = stock_font(&m))) {
+        unmount();
+        if (!get_stock_font(p, err, cap)) snprintf(err, cap, "%s", T(T_FONT_GM9));
+        return -1;
+    }
     g_fprog = p;
-    if (!(web = webfont_make(font, m, base, nb, &nw, font_step))) goto end;
-    sha256(web, nw, h);
-    if (memcmp(h, WEBFONT_SHA, 4)) goto end;
-    rc = store(NEW "titles/000400100002C000/romfs/font/nintendo.ttf", web, nw) || store(NEW MVS "/romfs/font/nintendo.ttf", web, nw) ? -2 : 0;
-end:
-    free(font), free(base), free(web);
-    return rc;
+    while (!web) {
+        u8 *base = console_file(0x0004001B00018202ULL, "font/nintendo.ttf", &nb);
+        int sd = g_sd;
+        if (!base) { free(font), need_gm9(err, cap); return -1; }
+        web = webfont_make(font, m, base, nb, &nw, font_step);
+        free(base);
+        if (web) sha256(web, nw, h);
+        if (web && !memcmp(h, WEBFONT_SHA, 4)) break;
+        free(web), web = NULL; /* the Western font is not the original: once more without the copy on the SD Card */
+        if (sd && !remove(SRC "0004001B00018202/font/nintendo.ttf")) continue;
+        snprintf(err, cap, "%s", T(T_E_FONT));
+        free(font);
+        return -1;
+    }
+    int bad = store(NEW "titles/000400100002C000/romfs/font/nintendo.ttf", web, nw) || store(NEW MVS "/romfs/font/nintendo.ttf", web, nw);
+    if (bad) snprintf(err, cap, T(T_E_WRITE), "nintendo.ttf");
+    free(font), free(web);
+    return bad ? -1 : 0;
 }
 
 /* ---------------------------------------------------------------- putting things in place */
@@ -348,13 +419,6 @@ static int put_in(const char *unit) {
     return -1;
 }
 
-/* a file of the console could not be read: how to copy them with GodMode9, and what the system answered */
-static void need_gm9(char *err, size_t cap) {
-    char code[32];
-    snprintf(code, sizeof code, "%016llX%s%s", g_unread, g_why[0] ? " " : "", g_why);
-    snprintf(err, cap, T(T_NEED_GM9), code);
-}
-
 /* 1 = output o goes on the SD Card when these features are on. The folders of NNID and Miiverse are made only when net. */
 static int wanted(const kit_out *o, int features, int net) {
     size_t k = strlen(UNIT[0]);
@@ -362,24 +426,60 @@ static int wanted(const kit_out *o, int features, int net) {
     return net && o->group & F_NET;
 }
 
+/* kit_build(), and what can be put right when it fails: a copy on the SD Card that is not the original goes (then the title itself
+ * is read, where the console allows it), and an app that is only saved on the SD Card is fetched again. *own = such a copy was
+ * of an app of the Korean system. 1 = the message is in err already */
+static int build_one(int i, u8 **d, size_t *m, const kit_src **bad, const kit_src **own, progress p, char *err, size_t cap) {
+    static u64 renewed[8];
+    static int nr;
+    char path[320];
+    int mem = 0, r;
+    *own = NULL;
+    for (;;) {
+        *bad = NULL;
+        r = kit_build(&K, i, console_file, d, m, bad);
+        if (r == KIT_MEM && !mem++) { kit_forget(); continue; }
+        if (r != KIT_CHANGED || !*bad) return r;
+        u64 tid = (*bad)->tid;
+        int sd = g_sd, k = 0;
+        if (sd) {
+            snprintf(path, sizeof path, SRC "%016llX/%.*s", tid, (*bad)->npath, (*bad)->path);
+            if (remove(path)) return r;
+            if (((tid >> 32) & 3) == 3) continue; /* only data: the title itself comes next */
+        }
+        while (k < nr && renewed[k] != tid) k++;
+        if (k == nr && nr < 8) {
+            unmount();
+            int x = title_renew(tid, p, err, cap);
+            if (x < 0) return 1;
+            if (!x) { renewed[nr++] = tid; continue; }
+        }
+        if (!sd) return r;
+        *own = *bad;
+    }
+}
+
 /* -1 = the message is in err */
 static int build_files(int features, int net, const u8 *nim, size_t nnim, progress p, char *err, size_t cap) {
     int n = 0, done = 0;
     char path[320], why[200];
+    if (net && make_font(p, err, cap)) return -1; /* first: it is the most likely to need something from the user */
     for (int i = 0; i < K.nout; i++) n += wanted(&K.out[i], features, net);
     for (int i = 0; i < K.nout; i++) {
         const kit_out *o = &K.out[i];
         if (!wanted(o, features, net)) continue;
         u8 *d;
         size_t m;
-        const kit_src *bad = NULL;
-        if (!(done & 3)) p(done * (net ? 60 : 95) / n, T(T_W_FILES));
+        const kit_src *bad, *own;
+        if (!(done & 3)) p(net ? 35 + done * 60 / n : done * 95 / n, T(T_W_FILES));
         done++;
-        int r = kit_build(&K, i, console_file, &d, &m, &bad);
+        int r = build_one(i, &d, &m, &bad, &own, p, err, cap);
+        if (r > 0) return -1;
         if (r) {
+            if (own) bad = own;
             if (bad) snprintf(why, sizeof why, "%016llX %.*s", bad->tid, bad->npath, bad->path);
-            if (r == KIT_NOREAD && bad) need_gm9(err, cap);
-            else if (r == KIT_CHANGED && bad && g_sd) snprintf(err, cap, T(T_E_DUMP), why);
+            if (r == KIT_NOREAD && bad && !own) need_gm9(err, cap);
+            else if (own || (r == KIT_CHANGED && bad && g_sd)) snprintf(err, cap, T(T_E_DUMP), why);
             else if (r == KIT_CHANGED && bad && bad->tid == HOME_TID) snprintf(err, cap, "%s", T(T_E_HOME));
             else if (bad && r != KIT_MEM) snprintf(err, cap, T(T_E_CHANGED), why);
             else snprintf(err, cap, "%s", T(r == KIT_MEM ? T_E_MEM : T_E_KIT));
@@ -389,22 +489,16 @@ static int build_files(int features, int net, const u8 *nim, size_t nnim, progre
         int x;
         if (o->group & G_JOIN) { /* Luma3DS reads one code.ips for each title: Nimbus's and ours become one */
             u8 *j;
-            size_t nj;
+            size_t nj, nkept;
             x = ips_join(d, m, nim, nnim, &j, &nj);
+            u8 *kept = x == -1 ? load(SD MVS "/nimbus_original.ips", &nkept) : NULL; /* Nimbus's file is damaged: the one we kept */
+            if (kept && !(x = ips_join(d, m, kept, nkept, &j, &nj))) nim = kept, nnim = nkept;
             free(d);
-            if (x) { snprintf(err, cap, "%s", T(x == -3 ? T_E_MEM : x == -1 ? T_E_NIMBUS : T_E_NIMBUS2)); return -1; }
+            if (x) { free(kept), snprintf(err, cap, "%s", T(x == -3 ? T_E_MEM : x == -1 ? T_E_NIMBUS : T_E_NIMBUS2)); return -1; }
             x = store(NEW MVS "/code.ips", j, nj) || store(NEW MVS "/nimbus_original.ips", nim, nnim);
-            free(j);
+            free(j), free(kept);
         } else x = store(path, d, m), free(d);
         if (x) { snprintf(err, cap, T(T_E_WRITE), path); return -1; }
-    }
-    if (net) {
-        int x = make_font(p);
-        if (x == -2) snprintf(err, cap, T(T_E_WRITE), "nintendo.ttf");
-        else if (x == -3) need_gm9(err, cap);
-        else if (x == -4) snprintf(err, cap, T(T_E_DUMP), "0004009B00014202 cbf_ko-Hang-KR.bcfnt.lz");
-        else if (x) snprintf(err, cap, "%s", T(T_E_FONT));
-        if (x) return -1;
     }
     for (int i = 0; i < (net ? UNITS : 1); i++) {
         snprintf(path, sizeof path, NEW "%s", UNIT[i]);
@@ -423,19 +517,25 @@ int do_set(int features, int net, progress p, char *err, size_t cap) {
         int v = title_version(HAVE[i].tid);
         if (v != HAVE[i].version) { char t[24]; snprintf(t, sizeof t, "%016llX", HAVE[i].tid); snprintf(err, cap, T(T_E_VERSION), t, v, HAVE[i].version); return -1; }
     }
+    if (exists(APP_DIR "/new")) erase(APP_DIR "/new"); /* left by a run that was cut off */
+    remove(APP_DIR "/0004001000021000.part"), remove(APP_DIR "/0004009B00014202.part");
     FS_ArchiveResource res;
     if (R_SUCCEEDED(FSUSER_GetArchiveResource(&res, SYSTEM_MEDIATYPE_SD)) && (u64)res.freeClusters * res.clusterSize < 0x1000000) { snprintf(err, cap, "%s", T(T_E_SD)); return -1; }
     if (net) {
         if (!(nim = nimbus_file(&nnim, NULL))) { snprintf(err, cap, "%s", T(T_NEED_NIMBUS)); return -1; }
         if (install_missing(p, err, cap)) goto end;
     }
-    if (exists(APP_DIR "/new")) erase(APP_DIR "/new");
     if (build_files(features, net, nim, nnim, p, err, cap)) goto end;
     rc = 0;
     for (int i = 0; i < UNITS && !rc; i++) {
         p(96 + i / 2, T(T_W_SWAP));
         if (i && !net && features & F_NET) continue; /* NNID and Miiverse stay as they are */
-        if (net || !i ? put_in(UNIT[i]) : take_out(UNIT[i])) {
+        int bad = 1;
+        for (int t = 0; t < 3 && bad; t++) {
+            if (t) svcSleepThread(300000000LL);
+            bad = net || !i ? put_in(UNIT[i]) : take_out(UNIT[i]);
+        }
+        if (bad) {
             for (int k = 0; k < i; k++) take_out(UNIT[k]); /* half of it would not work */
             snprintf(err, cap, T(T_E_SWAP), UNIT[i]);
             rc = -2;
