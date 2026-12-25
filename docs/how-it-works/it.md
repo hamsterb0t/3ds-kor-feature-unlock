@@ -84,11 +84,12 @@ A una console coreana mancano sette titoli di sistema. L'app scarica quelli amer
 
 ### 5.2 Menu HOME: il pulsante di Miiverse
 
-Con tutte le funzioni attive, la patch del menu HOME ha 195 record da 4 byte: 4 per i temi, 1 per gli stemmi e 190 per Miiverse. Ne servono così tanti perché non si tratta solo di un controllo: per la Corea mancano anche piccoli pezzi di codice.
+Con tutte le funzioni attive, la patch del menu HOME ha 233 record da 4 byte: 4 per i temi, 1 per gli stemmi e 228 per Miiverse. Ne servono così tanti perché non si tratta solo di un controllo: per la Corea mancano anche piccoli pezzi di codice.
 
 - Il pulsante in basso e quello corrispondente nella finestra sopra un gioco in pausa sono nascosti. Questi controlli vengono invertiti.
 - Due tabelle dicono quale programma corrisponde a quale pulsante (`0x002254CC` e `0x0021E0CC`). La colonna coreana riceve i numeri dei programmi americani per Miiverse, pubblicazione e impostazioni dell'NNID.
 - Mancava il codice per toccare il pulsante, per premere A quando è selezionato, per raggiungerlo con la croce direzionale e per l'immagine sullo schermo superiore. L'app mette brevi pezzi di codice nuovo al posto di funzioni che nel menu HOME coreano non vengono mai chiamate (tra `0x00221F34` e `0x002222F0`). Lo spazio libero alla fine del programma non si può usare: Luma3DS ci mette il proprio codice.
+- Il menu HOME tiene un numero che indica che cosa sta aprendo. Il numero usato per Miiverse (`0xD8`) è usato anche dal collegamento alle **impostazioni della console** nelle impostazioni del menu HOME. Per questo il pulsante Miiverse lascia un segno in memoria, e il codice nuovo viene eseguito solo se il segno è presente. Altrimenti viene eseguito il codice originale, invariato.
 
 ### 5.3 Impostazioni della console: il quinto pulsante
 

@@ -84,11 +84,12 @@ A una consola coreana le faltan siete títulos del sistema. La aplicación obtie
 
 ### 5.2 Menú HOME: el botón de Miiverse
 
-Con todas las funciones activadas, el parche del menú HOME tiene 195 registros de 4 bytes: 4 para los temas, 1 para las insignias y 190 para Miiverse. Hacen falta tantos porque, para Corea, no solo hay una comprobación, sino que también faltan pequeños fragmentos de código:
+Con todas las funciones activadas, el parche del menú HOME tiene 233 registros de 4 bytes: 4 para los temas, 1 para las insignias y 228 para Miiverse. Hacen falta tantos porque, para Corea, no solo hay una comprobación, sino que también faltan pequeños fragmentos de código:
 
 - El botón de la parte inferior y su equivalente en la ventana que aparece sobre un juego en pausa están ocultos. Se invierten estas comprobaciones.
 - Dos tablas indican qué programa corresponde a cada botón (`0x002254CC` y `0x0021E0CC`). En la columna de Corea se ponen los números de los programas de EE. UU. para Miiverse, las publicaciones y los ajustes del NNID.
 - No había código para tocar el botón, pulsar A sobre él, llegar a él con la cruceta ni mostrar la imagen de la pantalla superior. La aplicación pone fragmentos cortos de código nuevo encima de funciones que nunca se llaman en el menú HOME coreano (entre `0x00221F34` y `0x002222F0`). El espacio libre del final del programa no se puede usar: Luma3DS pone ahí su propio código.
+- El menú HOME guarda un número que indica qué está abriendo. El número usado para Miiverse (`0xD8`) también lo usa el acceso directo a la **configuración de la consola** de los ajustes del menú HOME. Por eso el botón de Miiverse deja una marca en la memoria, y el código nuevo solo se ejecuta si está esa marca. Sin ella, se ejecuta el código original sin cambios.
 
 ### 5.3 Configuración de la consola: el quinto botón
 

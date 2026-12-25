@@ -84,11 +84,12 @@ Il manque sept titres système à une console coréenne. L'application récupèr
 
 ### 5.2 Menu HOME : le bouton Miiverse
 
-Quand toutes les fonctions sont activées, le patch du menu HOME compte 195 enregistrements de 4 octets : 4 pour les thèmes, 1 pour les badges et 190 pour Miiverse. Il en faut autant parce qu'il n'y a pas seulement une vérification à changer : de petits morceaux de code manquent aussi pour la Corée.
+Quand toutes les fonctions sont activées, le patch du menu HOME compte 233 enregistrements de 4 octets : 4 pour les thèmes, 1 pour les badges et 228 pour Miiverse. Il en faut autant parce qu'il n'y a pas seulement une vérification à changer : de petits morceaux de code manquent aussi pour la Corée.
 
 - Le bouton du bas et son équivalent dans la fenêtre qui s'affiche par-dessus un jeu en pause sont masqués. Ces vérifications sont inversées.
 - Deux tables indiquent quel programme correspond à quel bouton (`0x002254CC` et `0x0021E0CC`). La colonne coréenne reçoit les numéros des programmes américains pour Miiverse, la publication et les paramètres NNID.
 - Il n'y avait pas de code pour toucher le bouton, appuyer sur A quand il est sélectionné, s'y déplacer avec la croix directionnelle ou afficher l'image sur l'écran supérieur. L'application place de courts morceaux de nouveau code par-dessus des fonctions qui ne sont jamais appelées dans le menu HOME coréen (entre `0x00221F34` et `0x002222F0`). L'espace libre à la fin du programme n'est pas utilisable : Luma3DS y met son propre code.
+- Le menu HOME garde un numéro qui indique ce qu'il est en train d'ouvrir. Le numéro utilisé pour Miiverse (`0xD8`) sert aussi au raccourci vers les **paramètres de la console** dans les paramètres du menu HOME. Le bouton Miiverse laisse donc une marque en mémoire, et le nouveau code ne s'exécute que si elle est présente. Sinon, le code d'origine s'exécute sans changement.
 
 ### 5.3 Paramètres de la console : le cinquième bouton
 

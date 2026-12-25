@@ -84,11 +84,12 @@ Een Koreaans systeem mist zeven systeemtitels. De app haalt de Amerikaanse versi
 
 ### 5.2 HOME-menu: de Miiverse-knop
 
-Staan alle functies aan, dan heeft de patch van het HOME-menu 195 records van 4 bytes: 4 voor thema's, 1 voor badges en 190 voor Miiverse. Het zijn er zo veel omdat er voor Korea niet alleen een controle in de weg zit, maar ook kleine stukjes code ontbreken:
+Staan alle functies aan, dan heeft de patch van het HOME-menu 233 records van 4 bytes: 4 voor thema's, 1 voor badges en 228 voor Miiverse. Het zijn er zo veel omdat er voor Korea niet alleen een controle in de weg zit, maar ook kleine stukjes code ontbreken:
 
 - De knop onderaan en zijn tegenhanger in het venster over een gepauzeerd spel zijn verborgen. Deze controles worden omgedraaid.
 - Twee tabellen geven aan welk programma bij welke knop hoort (`0x002254CC` en `0x0021E0CC`). In de Koreaanse kolom komen de nummers van de Amerikaanse programma's voor Miiverse, voor berichten plaatsen en voor de NNID-instellingen.
 - Er was geen code voor het aantikken van de knop, voor het drukken op A, voor het verplaatsen naar de knop met het kruis en voor de afbeelding op het bovenste scherm. De app zet korte stukjes nieuwe code over functies heen die in het Koreaanse HOME-menu nooit worden aangeroepen (tussen `0x00221F34` en `0x002222F0`). De vrije ruimte aan het einde van het programma is niet bruikbaar: daar zet Luma3DS zijn eigen code neer.
+- Het HOME-menu onthoudt met een nummer wat het aan het openen is. Het nummer voor Miiverse (`0xD8`) wordt ook gebruikt door de snelkoppeling naar de **systeeminstellingen** in de instellingen van het HOME-menu. Daarom laat de Miiverse-knop een markering in het geheugen achter en wordt de nieuwe code alleen uitgevoerd als die er is. Zonder markering wordt de originele code ongewijzigd uitgevoerd.
 
 ### 5.3 Systeeminstellingen: de vijfde knop
 

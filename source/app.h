@@ -39,7 +39,7 @@ typedef struct {
     int korean;            /* Korean region and the Korean HOME Menu: the Korean firmware */
     int home;              /* version of the HOME Menu, -1 = not there */
     int on;                /* features that are on */
-    int again;             /* NNID and Miiverse must be turned on again: Nimbus has replaced its Miiverse file, or half of it is there */
+    int again;             /* NNID and Miiverse must be turned on again: Nimbus has replaced its Miiverse file, half of it is there, or an older version of this app made it */
     int any;               /* something of ours is on the SD Card */
     int nimbus;            /* its Miiverse file is there */
     int patching, modules; /* Luma3DS settings, -1 = no settings file on the SD Card */

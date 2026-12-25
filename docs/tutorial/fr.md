@@ -81,6 +81,8 @@ La boutique de thèmes de Nintendo a fermé. Ajoutez vos propres thèmes avec [A
 6. Ouvrez les Paramètres de la console, touchez le bouton de l'identifiant Nintendo Network, choisissez `만들어 둔 ID 등록` (associer un identifiant existant) et saisissez les informations de votre compte.
 7. Ouvrez Miiverse avec son icône verte dans le menu HOME.
 
+**Si l'erreur 022-5432 apparaît quand vous associez le compte ou ouvrez Miiverse,** essayez ceci : passez sur **Nintendo** dans Nimbus et ouvrez une fois le Nintendo eShop. Une erreur dans l'eShop n'a pas d'importance. Revenez ensuite sur **Pretendo** dans Nimbus et reconnectez-vous. Cela a réglé le problème pour un utilisateur.
+
 Le contrat d'utilisation affiché pendant la configuration vient du serveur Pretendo. Il est proposé en English, Español et Français, mais pas encore en coréen. Après une mise à jour de Nimbus, l'application peut indiquer qu'il faut réactiver NNID et Miiverse : touchez alors encore une fois **Turn everything on**. Pour n'activer que NNID et Miiverse, touchez **NNID and Miiverse: Turn on** au lieu de **Turn everything on**.
 
 ## 7. Désactiver des fonctions ou supprimer tous les patchs

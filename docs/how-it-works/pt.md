@@ -84,11 +84,12 @@ Faltam sete títulos do sistema numa consola coreana. A aplicação obtém os do
 
 ### 5.2 Menu HOME: o botão do Miiverse
 
-Com todas as funções ligadas, o patch do Menu HOME tem 195 registos de 4 bytes: 4 para os temas, 1 para os crachás e 190 para o Miiverse. São precisos tantos porque não se trata só de contornar uma verificação: para a Coreia também faltam pequenos pedaços de código:
+Com todas as funções ligadas, o patch do Menu HOME tem 233 registos de 4 bytes: 4 para os temas, 1 para os crachás e 228 para o Miiverse. São precisos tantos porque não se trata só de contornar uma verificação: para a Coreia também faltam pequenos pedaços de código:
 
 - O botão na parte de baixo e o seu equivalente na janela por cima de um jogo em pausa estão escondidos. Estas verificações são invertidas.
 - Duas tabelas dizem que programa pertence a que botão (`0x002254CC` e `0x0021E0CC`). A coluna da Coreia recebe os números dos programas dos EUA para o Miiverse, as publicações e as definições do NNID.
 - Não havia código para tocar no botão, premir A sobre ele, chegar a ele com o botão direcional nem mostrar a imagem no ecrã superior. A aplicação põe pequenos pedaços de código novo por cima de funções que nunca são chamadas no Menu HOME coreano (entre `0x00221F34` e `0x002222F0`). O espaço livre no fim do programa não pode ser usado: o Luma3DS põe lá o seu próprio código.
+- O Menu HOME guarda um número que indica o que está a abrir. O número usado para o Miiverse (`0xD8`) também é usado pelo atalho para as **definições da consola** nas definições do Menu HOME. Por isso, o botão do Miiverse deixa uma marca na memória, e o código novo só é executado se a marca lá estiver. Sem ela, é executado o código original, sem alterações.
 
 ### 5.3 Definições da Consola: o quinto botão
 

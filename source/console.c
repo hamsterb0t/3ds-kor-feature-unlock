@@ -251,6 +251,8 @@ void status_get(status *s) {
     s->on = home & (F_THEME | F_BADGE);
     if (net && home & F_NET) s->on |= F_NET, s->again = again;
     else s->again = net || home & F_NET; /* only half of it is there */
+    /* the HOME Menu's file of an older version of this app: the new one is made when the feature is turned on again */
+    if (home & F_NET && !made_by_kit(SD "titles/000400300000A902/code.ips", "titles/000400300000A902/code.ips")) s->again = 1;
     for (int i = 0; i < UNITS; i++) s->foreign += foreign(UNIT[i]);
     s->foreign_home = foreign(UNIT[0]);
     if (exists(US_SET_COPY)) remove(US_SET_CIA); /* the banner is copied: the file is not needed any more */

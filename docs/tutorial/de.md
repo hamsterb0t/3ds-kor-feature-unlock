@@ -81,6 +81,8 @@ Der Design-Shop von Nintendo ist geschlossen. Eigene Designs bringst du mit [Ane
 6. Öffne die Systemeinstellungen, tippe auf die Schaltfläche für die Nintendo Network ID, wähle `만들어 둔 ID 등록` (vorhandene ID verknüpfen) und gib deine Kontodaten ein.
 7. Öffne Miiverse über das grüne Symbol im HOME-Menü.
 
+**Wenn beim Verknüpfen des Kontos oder beim Öffnen von Miiverse der Fehler 022-5432 erscheint,** versuche Folgendes: Wechsle in Nimbus zu **Nintendo** und öffne einmal den Nintendo eShop. Eine Fehlermeldung im eShop spielt keine Rolle. Wechsle dann in Nimbus zurück zu **Pretendo** und melde dich erneut an. Bei einem Nutzer hat das geholfen.
+
 Die Nutzungsvereinbarung, die bei der Einrichtung erscheint, kommt vom Pretendo-Server. Es gibt sie in den Sprachen English, Español und Français, aber noch nicht auf Koreanisch. Nach einem Update von Nimbus meldet die App möglicherweise, dass NNID und Miiverse neu eingeschaltet werden müssen: Tippe dann noch einmal auf **Turn everything on**. Um nur NNID und Miiverse einzuschalten, tippe statt auf **Turn everything on** auf **NNID and Miiverse: Turn on**.
 
 ## 7. Funktionen ausschalten oder alle Patches entfernen

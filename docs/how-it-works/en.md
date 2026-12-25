@@ -84,11 +84,12 @@ A Korean console lacks seven system titles. The app gets the US ones from Ninten
 
 ### 5.2 HOME Menu: the Miiverse button
 
-With all features on, the patch of the HOME Menu has 195 records of 4 bytes: 4 for themes, 1 for badges and 190 for Miiverse. It takes so many because not only a check, but also small pieces of code are missing for Korea:
+With all features on, the patch of the HOME Menu has 233 records of 4 bytes: 4 for themes, 1 for badges and 228 for Miiverse. It takes so many because not only a check, but also small pieces of code are missing for Korea:
 
 - The button at the bottom and its counterpart in the window over a paused game are hidden. These checks are turned around.
 - Two tables say which program belongs to which button (`0x002254CC` and `0x0021E0CC`). The Korean column gets the numbers of the US programs for Miiverse, posting and NNID settings.
 - Touching the button, pressing A on it, moving to it with the +Control Pad and the picture on the top screen had no code. The app puts short pieces of new code over functions that are never called in the Korean HOME Menu (between `0x00221F34` and `0x002222F0`). The free space at the end of the program cannot be used: Luma3DS puts its own code there.
+- The HOME Menu keeps a number for what it is opening. The number used for Miiverse (`0xD8`) is also used by the **System Settings** shortcut in the HOME Menu settings. So the Miiverse button leaves a mark in memory, and the new code runs only when the mark is there. Without it, the original code runs unchanged.
 
 ### 5.3 System Settings: the fifth button
 

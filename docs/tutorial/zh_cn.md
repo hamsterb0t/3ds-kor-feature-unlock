@@ -81,6 +81,8 @@
 6. 打开主机设置，轻触 Nintendo Network ID 按钮，选择 `만들어 둔 ID 등록`（绑定已有的 ID），然后输入你的账号。
 7. 用 HOME 菜单中的绿色 Miiverse 图标打开 Miiverse。
 
+**如果在绑定账号或打开 Miiverse 时出现 022-5432 错误，**请试试这个方法：在 Nimbus 中切换到 **Nintendo**，打开一次任天堂 eShop。eShop 出现错误也没关系。然后在 Nimbus 中切换回 **Pretendo**，重新登录。有一位用户这样解决了问题。
+
 设置过程中显示的用户协议来自 Pretendo 服务器，只有 English、Español 和 Français 版本，还没有韩语版。更新 Nimbus 后，如果应用提示需要重新开启 NNID 和 Miiverse，请再轻触一次 **Turn everything on**。只想开启 NNID 和 Miiverse 时，请轻触 **NNID and Miiverse: Turn on**，而不是 **Turn everything on**。
 
 ## 7. 关闭功能或删除全部补丁

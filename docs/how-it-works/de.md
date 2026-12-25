@@ -84,11 +84,12 @@ Einem koreanischen System fehlen sieben Systemtitel. Die App holt die US-Version
 
 ### 5.2 HOME-Menü: die Miiverse-Schaltfläche
 
-Sind alle Funktionen eingeschaltet, hat der Patch für das HOME-Menü 195 Einträge zu je 4 Byte: 4 für Designs, 1 für Marken und 190 für Miiverse. Es sind so viele, weil für Korea nicht nur eine Prüfung im Weg steht, sondern auch kleine Stücke Code fehlen:
+Sind alle Funktionen eingeschaltet, hat der Patch für das HOME-Menü 233 Einträge zu je 4 Byte: 4 für Designs, 1 für Marken und 228 für Miiverse. Es sind so viele, weil für Korea nicht nur eine Prüfung im Weg steht, sondern auch kleine Stücke Code fehlen:
 
 - Die Schaltfläche am unteren Rand und ihr Gegenstück im Fenster über einem angehaltenen Spiel sind ausgeblendet. Diese Prüfungen werden umgedreht.
 - Zwei Tabellen legen fest, welches Programm zu welcher Schaltfläche gehört (`0x002254CC` und `0x0021E0CC`). In die koreanische Spalte kommen die Nummern der US-Programme für Miiverse, für Beiträge und für die NNID-Einstellungen.
 - Für das Antippen der Schaltfläche, das Drücken von A, das Ansteuern mit dem Steuerkreuz und das Bild auf dem oberen Bildschirm gab es keinen Code. Die App schreibt kurze neue Codestücke über Funktionen, die im koreanischen HOME-Menü nie aufgerufen werden (zwischen `0x00221F34` und `0x002222F0`). Der freie Platz am Ende des Programms lässt sich nicht nutzen: Dort legt Luma3DS seinen eigenen Code ab.
+- Das HOME-Menü merkt sich mit einer Nummer, was es gerade öffnet. Die Nummer für Miiverse (`0xD8`) wird auch von der Verknüpfung zu den **Systemeinstellungen** in den Einstellungen des HOME-Menüs verwendet. Deshalb hinterlässt die Miiverse-Schaltfläche eine Markierung im Speicher, und der neue Code läuft nur, wenn sie vorhanden ist. Ohne Markierung läuft der Originalcode unverändert.
 
 ### 5.3 Systemeinstellungen: die fünfte Schaltfläche
 
