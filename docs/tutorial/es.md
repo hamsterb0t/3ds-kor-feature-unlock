@@ -106,6 +106,9 @@ Se instaló un menú HOME personalizado como CIA. Quítalo primero (consulta la 
 **La aplicación dice que un archivo copiado no es el original**  
 Vuelve a ejecutar el script de GodMode9 (sección 4). Si el mensaje persiste, es que se ha sustituido una aplicación del sistema de la consola, por ejemplo por un menú HOME personalizado instalado como CIA. Consulta la sección 2.
 
+**La aplicación dice que la fuente coreana no es la original**  
+Se instaló otra fuente encima de la fuente coreana de la consola, por ejemplo una combinada de coreano y japonés. **Keep the current font** crea las letras para las páginas web con la fuente que hay y no toca la memoria de la consola. **Restore the original font** descarga la fuente de Nintendo de su servidor de actualizaciones y la instala en su lugar (requiere Wi-Fi, función de prueba). Antes haz una copia de la NAND y carga la consola; después, reiníciala. Si la aplicación dice que no se debe apagar, deja la consola encendida y pulsa el botón para instalar la fuente otra vez.
+
 **La aplicación dice que ha descargado la fuente coreana original**  
 La fuente coreana de la consola fue sustituida o no se puede leer. La aplicación guarda la original, del servidor de Nintendo, en la tarjeta SD. La fuente de la consola no se cambia. Ejecuta otra vez el script de GodMode9 (sección 4) y vuelve a tocar el mismo botón en la aplicación.
 

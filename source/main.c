@@ -18,14 +18,15 @@
 #define PAPER RGB(247, 247, 243)
 #define WHITE RGB(255, 255, 255)
 
-enum { MAIN, ASK, INFO, DONE, FAIL };
-enum { A_NONE, A_ALL, A_THEME, A_BADGE, A_NET, A_UNDO, A_LANG, A_EXIT, A_GO, A_BACK, A_REBOOT, A_PREP, A_GM9 };
+enum { MAIN, ASK, INFO, DONE, FAIL, FONT, LOST };
+enum { A_NONE, A_ALL, A_THEME, A_BADGE, A_NET, A_UNDO, A_LANG, A_EXIT, A_GO, A_BACK, A_REBOOT, A_PREP, A_GM9, A_KEEP, A_RESTORE };
 static const int FEAT[] = {[A_ALL] = F_ALL, [A_THEME] = F_THEME, [A_BADGE] = F_BADGE, [A_NET] = F_NET}, NAME[] = {[A_THEME] = T_THEME, [A_BADGE] = T_BADGE, [A_NET] = T_NNID};
 static C3D_RenderTarget *top, *bot;
 static C2D_TextBuf tb;
 static status st;
 static int page, sel, want, warned, working, pct;
 static int target, net, off; /* what the chosen button does: the features afterwards, NNID and Miiverse made again, it turns one off */
+static int restored; /* the original Korean font was put back: a restart is needed */
 static int luma_set; /* this run turned Luma3DS settings on */
 static char msg[1400], work[320]; /* work: the first line goes above the bar, the rest below it */
 
@@ -68,6 +69,10 @@ static int buttons(btn *b) {
         b[n++] = korean ? (btn){A_EXIT, 163, 166, 141, 34, T(T_B_EXIT), SLATE} : (btn){A_EXIT, 16, 200, 288, 32, T(T_B_EXIT), SLATE};
     } else if (page == ASK) b[n++] = (btn){A_GO, 16, 56, 288, 56, T(T_B_GO), GOOD}, b[n++] = (btn){A_BACK, 16, 128, 288, 56, T(T_B_CANCEL), SLATE};
     else if (page == DONE) b[n++] = (btn){A_REBOOT, 16, 56, 288, 56, T(T_B_REBOOT), GOOD}, b[n++] = (btn){A_BACK, 16, 128, 288, 56, T(T_B_OK), SLATE};
+    else if (page == FONT) {
+        b[n++] = (btn){A_KEEP, 16, 24, 288, 56, T(T_B_KEEP), GOOD}, b[n++] = (btn){A_RESTORE, 16, 92, 288, 56, T(T_B_RESTORE), BLUE};
+        b[n++] = (btn){A_BACK, 16, 160, 288, 56, T(T_B_CANCEL), SLATE};
+    } else if (page == LOST) b[n++] = (btn){A_RESTORE, 16, 92, 288, 56, T(T_B_AGAIN), GOOD}; /* nothing else until the console has its font again */
     else b[n++] = (btn){A_BACK, 16, 92, 288, 56, T(T_B_OK), BLUE};
     return n;
 }
@@ -127,7 +132,8 @@ static void draw(void) {
     } else if (page == MAIN) draw_main();
     else {
         if (page == FAIL) text(16, 48, 0.65f, 368, BAD, T(T_E), 0);
-        text(16, page == FAIL ? 78 : 52, 0.5f, 372, INK, msg, 0);
+        text(16, page == FAIL ? 78 : 52, 0.5f, 372, page == LOST ? BAD : INK, msg, 0);
+        if (restored && (page == DONE || page == FAIL)) text(16, 218, 0.5f, 372, GOOD, T(T_RESTORED), 0);
         int p = !st.patching, m = target & F_NET && !st.modules; /* off, not merely unknown */
         if (page == DONE && target && (p || m)) {
             text(16, 136, 0.5f, 372, BAD, T(T_LUMA), 0);
@@ -196,9 +202,18 @@ static void run(void) {
         if (f) fprintf(f, "prepare: %s %s\n", r ? "failed" : "ok", err), fclose(f);
         return;
     }
+    if (target && net && font_replaced(on_progress)) { /* asked once; both answers come back here */
+        aptSetSleepAllowed(true), aptSetHomeAllowed(true);
+        working = 0;
+        say(FONT, T_Q_FONT);
+        return;
+    }
     int r = !target ? do_undo(on_progress, err, sizeof err) : do_set(target, net, on_progress, err, sizeof err);
     /* a folder could not be replaced: everything out, then once more. Not without Nimbus's file, which must come back first */
-    if (r == -2 && target && !do_undo(on_progress, err, sizeof err) && (r = do_set(target, target & F_NET, on_progress, err, sizeof err))) r = -2; /* what was on is off now */
+    if (r == -2 && target && !do_undo(on_progress, err, sizeof err)) {
+        if (target & F_NET && !net && font_replaced(on_progress)) font_keep(); /* not asked before: the answer that changes nothing in the console */
+        if ((r = do_set(target, target & F_NET, on_progress, err, sizeof err))) r = -2; /* what was on is off now */
+    }
     luma_set = !r && target && luma_fix(target & F_NET);
     aptSetSleepAllowed(true), aptSetHomeAllowed(true);
     working = 0;
@@ -208,6 +223,22 @@ static void run(void) {
     else snprintf(msg, sizeof msg, "%s%s%s", err, r == -1 ? "\n\n" : "", r == -1 ? T(T_SAFE) : ""), go(FAIL);
     FILE *f = fopen(APP_DIR "/log.txt", "a");
     if (f) fprintf(f, "%s%s: %s %s\n", WHAT[want], off && want != A_UNDO ? " off" : "", r ? "failed" : "ok", err), fclose(f);
+}
+
+/* the original font first, then what was asked for */
+static void restore(void) {
+    char err[900] = "";
+    working = 1, pct = 0, work[0] = 0;
+    aptSetHomeAllowed(false), aptSetSleepAllowed(false);
+    int r = do_restore(on_progress, err, sizeof err);
+    working = 0;
+    if (r == -2) { snprintf(msg, sizeof msg, "%s", err), go(LOST); return; } /* HOME and sleep stay off */
+    aptSetSleepAllowed(true), aptSetHomeAllowed(true);
+    FILE *f = fopen(APP_DIR "/log.txt", "a");
+    if (f) fprintf(f, "restore the font: %s %s\n", r ? "failed" : "ok", err), fclose(f);
+    if (r) { snprintf(msg, sizeof msg, "%s\n\n%s", err, T(T_SAFE)), go(FAIL); return; }
+    restored = 1;
+    run();
 }
 
 int main(void) {
@@ -231,13 +262,13 @@ int main(void) {
         u32 k = hidKeysDown();
         btn b[8];
         int n = buttons(b), act = A_NONE;
-        if (k & KEY_START) break;
+        if (k & KEY_START && page != LOST) break;
         if (k & KEY_DDOWN) sel = step(b, n, 0, 1);
         if (k & KEY_DUP) sel = step(b, n, 0, -1);
         if (k & KEY_DRIGHT) sel = step(b, n, 1, 0);
         if (k & KEY_DLEFT) sel = step(b, n, -1, 0);
         if (k & KEY_A) act = b[sel].act;
-        if (k & KEY_B && page != MAIN) act = A_BACK;
+        if (k & KEY_B && page != MAIN && page != LOST) act = A_BACK;
         if (k & KEY_TOUCH) {
             touchPosition t;
             hidTouchRead(&t);
@@ -247,6 +278,8 @@ int main(void) {
         if (act == A_LANG) g_lang ^= 1;
         if ((act >= A_ALL && act <= A_UNDO) || act == A_PREP || act == A_GM9) warned = 0, ask(act);
         if (act == A_GO) { if (warned == 1) ask(want); else run(); }
+        if (act == A_KEEP) font_keep(), run();
+        if (act == A_RESTORE) restore();
         if (act == A_BACK) go(MAIN);
         if (act == A_REBOOT) { APT_HardwareResetAsync(); break; }
         draw();

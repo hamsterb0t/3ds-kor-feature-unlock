@@ -151,6 +151,23 @@ static const char *const S[T_N][2] = {
       "The Korean font of this console is not the original or cannot\nbe read. The original one was downloaded to the SD Card.\nThe console's font stays as it is. One step is left:\n"
       "1. Turn off. Hold START, turn on, choose GodMode9\n2. HOME button > Scripts... > kor-feature-unlock\n"
       "3. Turn off, start this app, press the same button"),
+    B(T_Q_FONT,
+      "본체의 한글 글꼴이 순정이 아닙니다.\n(예: 한일 통합 글꼴을 설치한 본체)\n\n"
+      "지금 글꼴 그대로: 지금 글꼴로 NNID · Miiverse용 글꼴을\n만듭니다. 본체의 글꼴은 바꾸지 않습니다.\n\n"
+      "순정으로 되돌리기 (시험 기능): 닌텐도 서버에서 순정\n글꼴을 받아 본체에 설치합니다 (Wi-Fi 필요).\n먼저 NAND를 백업하고 충전해 주세요.",
+      "The Korean font of this console is not the original one,\nfor example a Korean and Japanese font was installed.\n\n"
+      "Keep: makes the font for NNID and Miiverse from it.\nThe console's font is not changed.\n\n"
+      "Restore (experimental): downloads Nintendo's own font and\ninstalls it on the console (Wi-Fi needed).\nBack up the NAND and charge the console first."),
+    B(T_B_KEEP, "지금 글꼴 그대로", "Keep the current font"),
+    B(T_B_RESTORE, "순정 글꼴로 되돌리기", "Restore the original font"),
+    B(T_W_RESTORE, "순정 글꼴로 되돌리는 중", "Restoring the original font"),
+    B(T_E_RESTORE, "순정 글꼴로 되돌리지 못했습니다. (%08lX)", "The original font could not be restored. (%08lX)"),
+    B(T_E_POWER, "배터리가 부족합니다. 충전기를 연결하고 다시 하세요.", "The battery is low. Connect the charger and try again."),
+    B(T_E_NAND2, "본체 저장 공간이 부족합니다 (약 5MB 필요).", "Not enough free space in the console (about 5 MB needed)."),
+    B(T_RESTORED, "한글 글꼴을 순정으로 되돌렸습니다. (다시 시작하면 적용)", "The original Korean font is back (after a restart)."),
+    B(T_LOST, "전원을 끄지 마세요!\n\n본체의 한글 글꼴이 지금 없거나 깨졌습니다. (%08lX)\n글꼴은 이미 받아 두었으니 Wi-Fi는 필요 없습니다.\n아래 버튼을 눌러 다시 설치하세요.",
+      "Do NOT turn the power off!\n\nThe Korean font is missing or damaged now. (%08lX)\nThe font is downloaded already: Wi-Fi is not needed.\nPress the button below to install it again."),
+    B(T_B_AGAIN, "다시 설치", "Install again"),
     B(T_LUMA_SET, "꺼져 있던 Luma3DS 설정도 켰습니다.", "The Luma3DS settings that were off are now on."),
 };
 const char *T(int id) { return S[id][g_lang & 1]; }

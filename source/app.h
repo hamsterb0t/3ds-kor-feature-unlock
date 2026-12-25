@@ -25,7 +25,8 @@ enum {
     T_W_CHECK, T_W_CONNECT, T_W_DOWNLOAD /* %d %d */, T_W_DL_DETAIL /* %s %s %d %s %s %lu %s */, T_W_MIN /* %lu %lu */, T_W_SEC /* %lu */, T_W_ETA, T_W_FILES, T_W_FONT, T_W_SWAP, T_W_UNDO, T_KEEP_ON,
     T_Q_PREP, T_PREP_OK, T_GM9_STEPS, T_GM9_FIRST, T_DONE_ALL, T_DONE_THEME, T_DONE_BADGE, T_DONE_NET, T_DONE_OFF, T_DONE_UNDO, T_PUT_BACK, T_BADGE_OFF, T_LUMA,
     T_E, T_E_NAND, T_E_SD, T_E_NET /* %08lX */, T_E_SERVER, T_E_INSTALL /* %08lX */, T_E_VERSION /* %s %d %d */, T_NEED_GM9 /* %s */, T_E_DUMP /* %s */, T_E_CHANGED /* %s */, T_E_HOME,
-    T_E_MEM, T_E_WRITE /* %s */, T_E_NIMBUS, T_E_NIMBUS2, T_E_FONT, T_E_SWAP /* %s */, T_E_KIT, T_SAFE, T_FONT_GM9, T_LUMA_SET, T_N
+    T_E_MEM, T_E_WRITE /* %s */, T_E_NIMBUS, T_E_NIMBUS2, T_E_FONT, T_E_SWAP /* %s */, T_E_KIT, T_SAFE, T_FONT_GM9, T_LUMA_SET,
+    T_Q_FONT, T_B_KEEP, T_B_RESTORE, T_W_RESTORE, T_E_RESTORE, T_E_POWER, T_E_NAND2, T_RESTORED, T_LOST, T_B_AGAIN, T_N
 };
 extern int g_lang; /* 0 Korean, 1 English */
 const char *T(int id);
@@ -57,6 +58,13 @@ typedef void (*progress)(int percent, const char *what);
 /* Puts the files of these features on the SD Card and takes the others out. net = make the NNID and Miiverse files again
  * (installs what is missing); without it they stay as they are. */
 int do_set(int features, int net, progress p, char *err, size_t cap);
+/* The Korean font that the NNID and Miiverse files are made from: 1 = the console has another one than Nintendo's (a Korean and
+ * Japanese font installed over it), and there is no copy of the original on the SD Card. Then the user chooses: */
+int font_replaced(progress p);
+void font_keep(void);      /* do_set() makes them from the font that is there */
+/* puts Nintendo's own font back into the console. 0 = done, -1 = the message is in err, -2 = the console has no Korean font now:
+ * it must stay on and this be called again (nothing is downloaded then) */
+int do_restore(progress p, char *err, size_t cap);
 int do_undo(progress p, char *err, size_t cap);
 int do_prepare(progress p, char *err, size_t cap); /* step 1 of the first time: only installs the system apps */
 int kit_start(void);

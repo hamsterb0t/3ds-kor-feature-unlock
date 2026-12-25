@@ -106,6 +106,9 @@ Un menu HOME personnalisé a été installé sous forme de CIA. Retirez-le d'abo
 **L'application indique qu'un fichier copié n'est pas l'original**  
 Relancez le script GodMode9 (section 4). Si le message persiste, une application système de la console a été remplacée, par exemple par un menu HOME personnalisé installé sous forme de CIA. Voir la section 2.
 
+**L'application indique que la police coréenne n'est pas celle d'origine**  
+Une autre police a été installée par-dessus la police coréenne de la console, par exemple une police coréenne et japonaise combinée. **Keep the current font** crée les lettres des pages web à partir de la police présente et ne touche pas à la mémoire de la console. **Restore the original font** télécharge la police de Nintendo depuis son serveur de mise à jour et l'installe à la place (Wi-Fi requis, fonction en test). Avant cela, sauvegardez la NAND et chargez la console ; ensuite, redémarrez-la. Si l'application demande de ne pas éteindre la console, laissez-la allumée et appuyez sur le bouton pour réinstaller la police.
+
 **L'application indique qu'elle a téléchargé la police coréenne d'origine**  
 La police coréenne de la console a été remplacée ou est illisible. L'application enregistre celle d'origine, depuis le serveur de Nintendo, sur la carte SD. La police de la console n'est pas modifiée. Relancez le script GodMode9 (section 4), puis touchez de nouveau le même bouton dans l'application.
 

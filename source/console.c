@@ -32,7 +32,7 @@ static const char *const UNIT[] = {"titles/000400300000A902", MVS, "titles/00040
 /* titles of the Korean console whose program we change: only these versions */
 static const struct { u64 tid; u16 version; } HAVE[] = {{HOME_TID, HOME_VERSION}, {0x0004001000027000ULL, 7168}, {0x000400300000E302ULL, 22530}, {0x0004013000008002ULL, 23553}};
 
-static const u8 SYSFONT_SHA[4] = {0x8e, 0x45, 0xf1, 0x95}, WEBFONT_SHA[4] = {0xeb, 0x52, 0x23, 0xf2}; /* start of the SHA-256 */
+static const u8 SYSFONT_SHA[4] = {0x8e, 0x45, 0xf1, 0x95}; /* start of the SHA-256 */
 
 /* ---------------------------------------------------------------- files */
 static u8 *load(const char *path, size_t *n) {
@@ -311,59 +311,107 @@ static void need_gm9(char *err, size_t cap) {
 
 static progress g_fprog;
 static void font_step(int a, int b) { g_fprog(a * 35 / (b ? b : 1), T(T_W_FONT)); }
+
+/* A font that is not the original one, but can be used: Nintendo's of the older title version, or one that somebody installed. */
+#define SYSFONT_SIZE 1400192
+static u8 *g_other;
+static size_t g_nother;
+static int g_wrong; /* the title itself, not only a copy, was read and is not the original */
+static int g_keep; /* the user keeps that one */
+
 static u8 *font_of(u8 *lz, size_t n, size_t *m) { /* unpacked if it is the original; frees lz */
-    u8 h[32], *f = lz11_unpack(lz, n, m);
-    free(lz);
-    if (f) sha256(f, *m, h);
-    if (f && memcmp(h, SYSFONT_SHA, 4)) free(f), f = NULL;
-    return f;
+    u8 h[32], *f = n > 0x80 && !memcmp(lz, "CFNT", 4) ? lz : lz11_unpack(lz, n, m); /* some put it there as it is */
+    if (f == lz) *m = n;
+    else free(lz);
+    if (!f) return NULL;
+    sha256(f, *m, h);
+    if (!memcmp(h, SYSFONT_SHA, 4)) return f;
+    if (*m > 0x80 && !memcmp(f, "CFNT", 4)) free(g_other), g_other = f, g_nother = *m;
+    else free(f);
+    return NULL;
 }
+static void drop_other(void) { free(g_other), g_other = NULL, g_nother = 0; }
 
 /* The console's Korean font: the original one got from the server, the copy of the GodMode9 script, or the title itself (it only
- * holds data, so the console lets us read it). A copy that is not the original is of no use and goes. */
+ * holds data, so the console lets us read it). A copy that is not the original is of no use and goes; g_other has it then. */
 static u8 *stock_font(size_t *m) {
     size_t n;
     u8 *f, *lz = load(KR_FONT_COPY, &n);
+    drop_other(), g_wrong = 0;
     if (lz && (f = font_of(lz, n, m))) return f;
-    if (lz) remove(KR_FONT_COPY);
+    if (lz) remove(KR_FONT_COPY), drop_other();
     for (;;) {
         if (!(lz = console_file(0x0004009B00014202ULL, "cbf_ko-Hang-KR.bcfnt.lz", &n))) return NULL;
         int sd = g_sd;
-        if ((f = font_of(lz, n, m))) return f;
+        if ((f = font_of(lz, n, m))) { drop_other(); return f; }
+        g_wrong = !sd;
         if (!sd || remove(SRC "0004009B00014202/cbf_ko-Hang-KR.bcfnt.lz")) return NULL;
     }
 }
 
+static void font_note(const char *what) {
+    FILE *f = fopen(APP_DIR "/log.txt", "a");
+    if (f) fprintf(f, "  font: %s, %lu bytes\n", what, (u32)g_nother), fclose(f);
+}
+
+int font_replaced(progress p) {
+    size_t m;
+    p(0, T(T_W_CHECK));
+    if (g_keep) return 0;
+    void *room = malloc(0xC00000); /* else the original one could look like another, for want of memory */
+    free(room);
+    if (!room) return 0;
+    u8 *f = stock_font(&m);
+    int other = !f && (g_other || g_wrong);
+    if (other && g_nother == SYSFONT_SIZE) other = 0, g_keep = 1; /* the older version of the original: nothing to ask */
+    if (!f) font_note(other ? "not the original" : g_keep ? "original size" : "not read");
+    free(f), drop_other();
+    unmount();
+    return other;
+}
+void font_keep(void) { g_keep = 1; }
+
+/* the title itself, not a copy on the SD Card: 2 = the original, 1 = another font, whole, 0 = none, or it cannot be read */
+static int font_back(void) {
+    size_t n, m;
+    u8 *f = NULL, *lz = NULL;
+    unmount();
+    if (!mount(KR_FONT_TID) && (lz = load("ksrc:/cbf_ko-Hang-KR.bcfnt.lz", &n))) f = font_of(lz, n, &m); /* frees lz */
+    int out = f ? 2 : lz != NULL;
+    free(f), drop_other(), unmount();
+    return out;
+}
+int do_restore(progress p, char *err, size_t cap) {
+    unmount(), drop_other();
+    return restore_font(p, font_back, err, cap);
+}
+
 /* 0, or -1 and a message */
 static int make_font(progress p, char *err, size_t cap) {
-    size_t m = 0, nb, nw;
-    u8 h[32], *font, *web = NULL;
+    size_t m = 0, nb, nw = 0;
+    u8 *font, *base, *web = NULL;
     void *room = malloc(0xC00000); /* so that a failure below is not for want of memory */
     free(room);
     if (!room) { snprintf(err, cap, "%s", T(T_E_MEM)); return -1; }
-    if (!(font = stock_font(&m))) {
+    g_fprog = p;
+    font = stock_font(&m);
+    int original = font != NULL;
+    if (!font && g_keep && g_other) font = g_other, m = g_nother, g_other = NULL;
+    drop_other();
+    if (font) {
+        if (!(base = console_file(0x0004001B00018202ULL, "font/nintendo.ttf", &nb))) { free(font), need_gm9(err, cap); return -1; }
+        web = webfont_make(font, m, base, nb, &nw, font_step, original); /* of the Western font it needs the names only: it may be another one */
+        free(base), free(font);
+        if (!web && original) { snprintf(err, cap, "%s", T(T_E_FONT)); return -1; }
+    }
+    if (!web) { /* cannot be read or used: the original one from the server, through the GodMode9 script */
         unmount();
         if (!get_stock_font(p, err, cap)) snprintf(err, cap, "%s", T(T_FONT_GM9));
         return -1;
     }
-    g_fprog = p;
-    while (!web) {
-        u8 *base = console_file(0x0004001B00018202ULL, "font/nintendo.ttf", &nb);
-        int sd = g_sd;
-        if (!base) { free(font), need_gm9(err, cap); return -1; }
-        web = webfont_make(font, m, base, nb, &nw, font_step);
-        free(base);
-        if (web) sha256(web, nw, h);
-        if (web && !memcmp(h, WEBFONT_SHA, 4)) break;
-        free(web), web = NULL; /* the Western font is not the original: once more without the copy on the SD Card */
-        if (sd && !remove(SRC "0004001B00018202/font/nintendo.ttf")) continue;
-        snprintf(err, cap, "%s", T(T_E_FONT));
-        free(font);
-        return -1;
-    }
     int bad = store(NEW "titles/000400100002C000/romfs/font/nintendo.ttf", web, nw) || store(NEW MVS "/romfs/font/nintendo.ttf", web, nw);
     if (bad) snprintf(err, cap, T(T_E_WRITE), "nintendo.ttf");
-    free(font), free(web);
+    free(web);
     return bad ? -1 : 0;
 }
 

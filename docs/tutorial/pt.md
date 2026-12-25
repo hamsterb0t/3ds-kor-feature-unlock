@@ -106,6 +106,9 @@ Foi instalado um Menu HOME personalizado como CIA. Remove-o primeiro (vê a sec�
 **A aplicação diz que um ficheiro copiado não é o original**  
 Volta a executar o script do GodMode9 (secção 4). Se a mensagem se mantiver, foi substituída uma aplicação do sistema da consola, por exemplo por um Menu HOME personalizado instalado como CIA. Vê a secção 2.
 
+**A aplicação diz que o tipo de letra coreano não é o original**  
+Foi instalado outro tipo de letra por cima do coreano da consola, por exemplo um combinado de coreano e japonês. **Keep the current font** cria as letras para as páginas web a partir do tipo de letra existente e não mexe na memória da consola. **Restore the original font** transfere o da Nintendo do servidor de atualizações e instala-o no lugar do outro (requer Wi-Fi, função de teste). Antes, faz uma cópia da NAND e carrega a consola; depois, reinicia-a. Se a aplicação disser para não desligar, deixa a consola ligada e carrega no botão para voltar a instalar o tipo de letra.
+
 **A aplicação diz que transferiu o tipo de letra coreano original**  
 O tipo de letra coreano da consola foi substituído ou não pode ser lido. A aplicação guarda o original, do servidor da Nintendo, no cartão SD. O tipo de letra da consola não é alterado. Executa outra vez o script do GodMode9 (secção 4) e toca de novo no mesmo botão da aplicação.
 

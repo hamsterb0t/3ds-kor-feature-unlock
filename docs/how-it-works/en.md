@@ -156,7 +156,8 @@ A console can have two systems, SysNAND and EmuNAND. The app leaves a small file
 
 ## What the app repairs by itself
 
-- **The Korean font of the console is not the original.** The app saves the original title `0004009B00014202` from Nintendo's update server as a file on the SD Card and checks it. An app cannot decrypt it, so the GodMode9 script takes the font out of it. The console's own font is not changed.
+- **The Korean font of the console is not the original.** The app asks. *Keep* makes the web font from the font that is there: any uncompressed picture format, letters of any size (large ones are made smaller), and if there are more letters than fit into 2.6 MB, Chinese characters and then rare Hangul are left out. *Restore* downloads the original title from Nintendo's update server into memory, checks every part against fixed SHA-256 values, and only then lets the system install it over the other one. The app never deletes the title itself. Restoring has not been tried on a real console.
+- **The Korean font cannot be read, or no web font can be made from it.** The app saves the original title `0004009B00014202` from Nintendo's update server as a file on the SD Card and checks it. An app cannot decrypt it, so the GodMode9 script takes the font out of it. The console's own font is not changed.
 - **A copy in `source/` is damaged.** The app deletes it. It then reads the title itself where the console allows that (titles that only hold data), or saves the US System Settings again. For the others, the script must run again.
 - **Nimbus's `code.ips` is damaged.** The copy the app kept earlier is used.
 - **A folder in `luma/` cannot be replaced.** The app tries three times, then removes everything it made and starts over once.

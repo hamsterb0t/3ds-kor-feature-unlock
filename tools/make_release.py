@@ -1,6 +1,6 @@
 """Put the files for the SD card together (after building with make):
 
-  python -I tools/make_release.py --version 1.1
+  python -I tools/make_release.py --version 1.2
 
 -> dist/sd/ (copy its contents to the root of the SD card) and dist/3ds-kor-feature-unlock-v<version>.zip
 """

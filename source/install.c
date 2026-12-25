@@ -132,6 +132,7 @@ static Result take(dl *d, const u8 *p, u32 n) {
     if (!d->sink) {
         if (p != d->buf + d->total) memmove(d->buf + d->total, p, n);
         d->total += n;
+        if (d->want && d->total <= d->want) g_got += n, show(d);
         return 0;
     }
     while (n) {
@@ -231,6 +232,28 @@ static void online(void) {
     note("connect %08lX, wait %08lX, status %lu, last error %lu", c, w, st, last);
 }
 
+/* the socket service for the downloads */
+static u32 *g_soc;
+static Result net_open(progress p) {
+    p(0, T(T_W_CONNECT));
+    online();
+    g_soc = memalign(0x1000, SOC_SIZE);
+    Result r = g_soc ? socInit(g_soc, SOC_SIZE) : -1;
+    if (R_SUCCEEDED(r)) return 0;
+    note("soc %08lX", r), free(g_soc);
+    if (g_ac) acExit(), g_ac = 0;
+    return r;
+}
+static void net_close(void) {
+    socExit(), free(g_soc), g_resolved = 0;
+    if (g_ac) acExit(), g_ac = 0;
+}
+
+static int nand_full(u64 need) {
+    FS_ArchiveResource res;
+    return R_SUCCEEDED(FSUSER_GetArchiveResource(&res, SYSTEM_MEDIATYPE_CTR_NAND)) && (u64)res.freeClusters * res.clusterSize < need + 0x400000ULL;
+}
+
 /* 0, or the id of a message; *code goes with it */
 static int install(int i, u8 *buf, Result *code) {
     static u8 tmd[0x2000], cetk[0x1000], head[CIA_HEAD];
@@ -310,17 +333,9 @@ int install_missing(progress p, char *err, size_t cap) {
         todo[n++] = i, g_all += NEED[i].size, nand += NEED[i].size;
     }
     if (!n) return 0;
-    FS_ArchiveResource res;
-    if (R_SUCCEEDED(FSUSER_GetArchiveResource(&res, SYSTEM_MEDIATYPE_CTR_NAND)) && (u64)res.freeClusters * res.clusterSize < nand + 0x400000ULL) {
-        snprintf(err, cap, "%s", T(T_E_NAND));
-        return -1;
-    }
-    p(0, T(T_W_CONNECT));
-    online();
-    u32 *soc = memalign(0x1000, SOC_SIZE);
-    Result r = soc ? socInit(soc, SOC_SIZE) : -1;
-    if (R_FAILED(r)) note("soc %08lX", r), free(soc);
-    if (R_FAILED(r)) { if (g_ac) acExit(), g_ac = 0; snprintf(err, cap, T(T_E_NET), r); return -1; }
+    if (nand && nand_full(nand)) { snprintf(err, cap, "%s", T(T_E_NAND)); return -1; }
+    Result r = net_open(p);
+    if (R_FAILED(r)) { snprintf(err, cap, T(T_E_NET), r); return -1; }
     u8 *buf = malloc(CHUNK);
     if (!buf) snprintf(err, cap, "%s", T(T_E_MEM)), rc = -1;
     for (int k = 0; k < n && !rc; k++) {
@@ -338,8 +353,7 @@ int install_missing(progress p, char *err, size_t cap) {
         if (m) snprintf(err, cap, T(m), code), rc = -1;
     }
     free(buf);
-    socExit(), free(soc), g_resolved = 0;
-    if (g_ac) acExit(), g_ac = 0;
+    net_close();
     return rc;
 }
 
@@ -356,4 +370,130 @@ int title_renew(u64 tid, progress p, char *err, size_t cap) {
     if (i == NEEDS || !sd_only(i) || tid == KR_FONT_TID) return 1; /* a title in the console is never deleted */
     note("renew %016llX", tid);
     return install_missing(p, err, cap) ? -1 : 0;
+}
+
+/* ---------------------------------------------------------------- the original Korean font over another one */
+static const u8 KR_TICKET_SHA[32] = {0xd2, 0x2b, 0xf1, 0xb3, 0x32, 0x48, 0x0c, 0xc9, 0xc8, 0x6e, 0x74, 0xbf, 0xe9, 0x40, 0x65, 0xe7, 0xf5, 0xe2, 0x83, 0xf0, 0xdb, 0xe4, 0x13, 0xb9, 0xb9, 0x65, 0x75, 0xbd, 0x9d, 0xc4, 0x59, 0xbe};
+static const u8 KR_CONTENT_SHA[32] = {0x8b, 0xf8, 0x11, 0xaa, 0x0a, 0xc9, 0x34, 0x9b, 0xb2, 0x64, 0x8f, 0x22, 0x6e, 0xa4, 0x65, 0x71, 0x94, 0xdd, 0xdb, 0x19, 0xce, 0xf6, 0x48, 0xb0, 0xa0, 0xab, 0x71, 0xd0, 0xd6, 0x35, 0x00, 0x13}; /* the content as the server sends it */
+
+/* 1 = the console surely lacks it. From the whole list, so that a console that does not answer never looks like that. */
+static int font_absent(void) {
+    u32 n = 0, got = 0;
+    if (R_FAILED(AM_GetTitleCount(MEDIATYPE_NAND, &n)) || !n || n > 4096) return 0;
+    u64 *t = malloc(n * sizeof *t);
+    int out = t && R_SUCCEEDED(AM_GetTitleList(&got, MEDIATYPE_NAND, n, t)) && got == n;
+    for (u32 i = 0; out && i < got; i++) if (t[i] == KR_FONT_TID) out = 0;
+    free(t);
+    return out;
+}
+
+static int power_low(void) {
+    u8 level = 5, charging = 0;
+    bool plug = false;
+    if (R_FAILED(ptmuInit())) return 0; /* unknown */
+    Result r = PTMU_GetBatteryLevel(&level);
+    PTMU_GetBatteryChargeState(&charging), PTMU_GetAdapterState(&plug);
+    ptmuExit();
+    return R_SUCCEEDED(r) && level < 2 && !charging && !plug;
+}
+
+/* downloaded and checked. Kept while the console is without the font: no Wi-Fi is needed to try again. */
+static u8 *g_kr, g_krhead[CIA_HEAD];
+static size_t g_krnh; /* 0 = not there yet */
+static u32 g_krsize;
+static int g_seen; /* the font could be read before. If not, that it cannot be read now says nothing */
+
+/* 0, or the id of a message */
+static int kr_get(int i, Result *code) {
+    static u8 tmd[0x2000], cetk[0x1000];
+    char url[80];
+    u8 h[32], k[32];
+    u32 nt = 0, nk = 0, n = 0, ids[CIA_MAX];
+    u64 sizes[CIA_MAX];
+    int nc = 0;
+    size_t nh;
+    snprintf(url, sizeof url, "%016llX/tmd.%u", KR_FONT_TID, NEED[i].version);
+    if (R_FAILED(*code = fetch(url, tmd, sizeof tmd, &nt, 0, 0, 0))) return T_E_NET;
+    snprintf(url, sizeof url, "%016llX/cetk", KR_FONT_TID);
+    if (R_FAILED(*code = fetch(url, cetk, sizeof cetk, &nk, 0, 0, 0))) return T_E_NET;
+    sha256(tmd, nt, h), sha256(cetk, nk, k);
+    if (memcmp(h, NEED[i].sha, 32) || memcmp(k, KR_TICKET_SHA, 32) || !(nh = cia_head(g_krhead, tmd, nt, cetk, nk, KR_FONT_TID, NEED[i].version, ids, sizes, &nc)) ||
+        nc != 1 || sizes[0] != g_krsize) return T_E_SERVER;
+    snprintf(url, sizeof url, "%016llX/%08lX", KR_FONT_TID, ids[0]);
+    g_tlast = osGetTime(), g_glast = g_got;
+    if (R_FAILED(*code = fetch(url, g_kr, g_krsize, &n, 0, 0, g_krsize))) return T_E_NET;
+    if (n != g_krsize) { *code = (Result)0xE1050000u; return T_E_NET; }
+    sha256(g_kr, g_krsize, h);
+    if (memcmp(h, KR_CONTENT_SHA, 32)) { *code = (Result)0xE1080000u; return T_E_NET; } /* damaged on the way */
+    g_krnh = nh;
+    return 0;
+}
+
+/* Gives it to the system. over: with the call that replaces a title. */
+static Result kr_put(int over) {
+    Handle cia;
+    u32 w = 0;
+    Result r = over ? AM_StartCiaInstallOverwrite(&cia, MEDIATYPE_NAND) : AM_StartCiaInstall(MEDIATYPE_NAND, &cia);
+    if (R_FAILED(r)) return r;
+    r = FSFILE_Write(cia, &w, 0, g_krhead, g_krnh, 0);
+    if (R_SUCCEEDED(r) && w != g_krnh) r = -3;
+    for (u32 at = 0; R_SUCCEEDED(r) && at < g_krsize; at += CHUNK) {
+        u32 k = g_krsize - at < CHUNK ? g_krsize - at : CHUNK;
+        r = FSFILE_Write(cia, &w, g_krnh + at, g_kr + at, k, 0);
+        if (R_SUCCEEDED(r) && w != k) r = -3;
+    }
+    if (R_FAILED(r)) { AM_CancelCIAInstall(cia); return r; }
+    return AM_FinishCiaInstall(cia);
+}
+
+/* what the console has now. A list of titles alone does not say it: a title can be there and be damaged, or be listed late */
+static int font_now(int (*look)(void)) {
+    int s = look();
+    for (int k = 0; !s && k < 2; k++) svcSleepThread(300000000LL), s = look();
+    return s;
+}
+
+int restore_font(progress p, int (*look)(void), char *err, size_t cap) {
+    int i = 0, m = 0, now;
+    Result r = -1;
+    while (NEED[i].tid != KR_FONT_TID) i++;
+    if (!g_krnh) { /* not while the console is without the font: then only installing helps */
+        if (power_low()) { snprintf(err, cap, "%s", T(T_E_POWER)); return -1; }
+        void *room = malloc(0xC00000); /* so that a font that cannot be read below is not for want of memory */
+        free(room);
+        if (!room) { snprintf(err, cap, "%s", T(T_E_MEM)); return -1; }
+        g_seen = font_now(look) != 0;
+        g_krsize = NEED[i].size;
+        if (nand_full(g_krsize)) { snprintf(err, cap, "%s", T(T_E_NAND2)); return -1; }
+        if (!(g_kr = malloc(g_krsize))) { snprintf(err, cap, "%s", T(T_E_MEM)); return -1; }
+        g_all = g_krsize, g_speed = 0, g_prog = p;
+        snprintf(g_what, sizeof g_what, "%s", T(T_W_RESTORE));
+        if (R_FAILED(r = net_open(p))) m = T_E_NET;
+        else {
+            for (int again = 0; again < 3; again++) { /* a weak connection: once more */
+                if (again) svcSleepThread(1000000000LL);
+                g_got = 0;
+                p(0, g_what);
+                m = kr_get(i, &r);
+                if (!m || m == T_E_SERVER) break;
+            }
+            net_close();
+        }
+        if (m) { free(g_kr), g_kr = NULL, note("restore: %08lX", r), snprintf(err, cap, T(m), r); return -1; }
+    }
+    p(100, T(T_W_RESTORE));
+    r = -1;
+    now = 1;
+    for (int k = 0; k < 5 && now != 2; k++) {
+        if (k > 1 && (now == 1 || (!g_seen && !font_absent()))) break; /* the old font is still there and whole: both ways were tried */
+        if (k) svcSleepThread(500000000LL);
+        int over = !(k & 1) && !font_absent();
+        r = kr_put(over), now = font_now(look);
+        note("restore: %s: %08lX, font %s", over ? "overwrite" : "install", r, now == 2 ? "original" : now ? "another" : "missing or damaged");
+        if (R_SUCCEEDED(r) && now != 2) r = (Result)0xE1090000u;
+    }
+    if (!now && (g_seen || font_absent())) { snprintf(err, cap, T(T_LOST), r); return -2; } /* what was downloaded stays in memory */
+    free(g_kr), g_kr = NULL, g_krnh = 0;
+    if (now != 2) { snprintf(err, cap, T(T_E_RESTORE), r); return -1; }
+    return 0;
 }

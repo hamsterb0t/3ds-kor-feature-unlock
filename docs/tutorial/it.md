@@ -106,6 +106,9 @@ Un menu HOME personalizzato è stato installato come CIA. Rimuovilo prima (vedi 
 **L'app dice che un file copiato non è l'originale**  
 Esegui di nuovo lo script di GodMode9 (sezione 4). Se il messaggio resta, un'app di sistema della console è stata sostituita, per esempio da un menu HOME personalizzato installato come CIA. Vedi la sezione 2.
 
+**L'app dice che il font coreano non è l'originale**  
+Sopra il font coreano della console ne è stato installato un altro, per esempio uno combinato coreano e giapponese. **Keep the current font** crea le lettere per le pagine web dal font presente e non tocca la memoria della console. **Restore the original font** scarica il font di Nintendo dal server di aggiornamento e lo installa al posto dell'altro (serve il Wi-Fi, funzione di prova). Prima fai un backup della NAND e carica la console; dopo, riavviala. Se l'app dice di non spegnere, lascia la console accesa e premi il pulsante per installare di nuovo il font.
+
 **L'app dice di aver scaricato il font coreano originale**  
 Il font coreano della console è stato sostituito o non è leggibile. L'app salva quello originale, dal server di Nintendo, sulla scheda SD. Il font della console non viene modificato. Esegui di nuovo lo script di GodMode9 (sezione 4), poi tocca lo stesso pulsante nell'app.
 

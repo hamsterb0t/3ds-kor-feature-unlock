@@ -106,6 +106,9 @@ Er is een aangepast HOME-menu als CIA geïnstalleerd. Verwijder dat eerst, zie d
 **De app zegt dat een gekopieerd bestand niet het origineel is**  
 Voer het GodMode9-script opnieuw uit (deel 4). Blijft de melding, dan is een systeemapp vervangen, bijvoorbeeld door een aangepast HOME-menu dat als CIA is geïnstalleerd. Zie deel 2.
 
+**De app zegt dat het Koreaanse lettertype niet het origineel is**  
+Er is een ander lettertype over het Koreaanse lettertype van de console geïnstalleerd, bijvoorbeeld een gecombineerd Koreaans en Japans lettertype. **Keep the current font** maakt de letters voor webpagina's uit het aanwezige lettertype en laat het systeemgeheugen met rust. **Restore the original font** downloadt het lettertype van Nintendo's updateserver en installeert het eroverheen (wifi nodig, testfunctie). Maak eerst een back-up van de NAND en laad de console op; start hem daarna opnieuw op. Zegt de app dat de stroom niet uit mag, laat de console dan aan en druk op de knop om het lettertype opnieuw te installeren.
+
 **De app zegt dat het originele Koreaanse lettertype is gedownload**  
 Het Koreaanse lettertype van de console is vervangen of kan niet worden gelezen. De app bewaart het origineel van Nintendo's server op de SD-kaart. Het lettertype in de console blijft zoals het is. Voer het GodMode9-script nog een keer uit (deel 4) en tik in de app opnieuw op dezelfde knop.
 

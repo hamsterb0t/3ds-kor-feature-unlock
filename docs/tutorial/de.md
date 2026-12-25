@@ -106,6 +106,9 @@ Ein eigenes HOME-Menü wurde als CIA installiert. Entferne es zuerst (siehe Absc
 **Die App meldet, eine kopierte Datei sei nicht das Original**  
 Führe das GodMode9-Skript noch einmal aus (Abschnitt 4). Bleibt die Meldung, wurde eine System-App ersetzt, zum Beispiel durch ein eigenes HOME-Menü, das als CIA installiert wurde. Siehe Abschnitt 2.
 
+**Die App meldet, die koreanische Schrift sei nicht das Original**  
+Über die koreanische Schrift der Konsole wurde eine andere installiert, zum Beispiel eine kombinierte koreanisch-japanische. **Keep the current font** erstellt die Zeichen für Webseiten aus der vorhandenen Schrift und lässt den Systemspeicher unberührt. **Restore the original font** lädt Nintendos Schrift vom Update-Server und installiert sie darüber (WLAN nötig, Testfunktion). Sichere vorher den NAND und lade die Konsole auf; starte sie danach neu. Meldet die App, dass der Strom nicht ausgeschaltet werden darf, lass die Konsole an und drücke die Schaltfläche, um die Schrift erneut zu installieren.
+
 **Die App meldet, sie habe die originale koreanische Schrift heruntergeladen**  
 Die koreanische Schrift der Konsole wurde ersetzt oder ist nicht lesbar. Die App speichert das Original von Nintendos Server auf der SD Card. Die Schrift in der Konsole bleibt, wie sie ist. Führe das GodMode9-Skript noch einmal aus (Abschnitt 4) und tippe in der App wieder auf dieselbe Schaltfläche.
 

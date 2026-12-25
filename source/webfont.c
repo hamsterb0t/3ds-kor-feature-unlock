@@ -1,5 +1,8 @@
 /* See webfont.h. One pixel of the picture is 15 x 15 units and its grey is kept as covered area: a grey pixel fills part of its square,
- * on the side of its darkest neighbour. The filled area is then traced. The pages refuse font files over about 2.6 MB; this makes 1.6 MB. */
+ * on the side of its darkest neighbour. The filled area is then traced. The pages refuse font files over about 2.6 MB; this makes 1.6 MB
+ * of the original font. Another font (one that somebody installed over it) may have another picture format, larger letters and more
+ * of them: then large letters are made smaller, and Chinese characters and rare Hangul are left out until it fits. */
+#include "ks1001.h"
 #include "webfont.h"
 #include <stdlib.h>
 #include <string.h>
@@ -9,7 +12,8 @@
 #define GRID (MAXPX * S)
 #define WORDS ((GRID + 31) / 32)
 #define MAXNODE 16384
-#define MAXGLYPH 8192
+#define MAXGLYPH 8192             /* in the new font */
+#define LIMIT 2600000u
 
 static unsigned r16(const uint8_t *p) { return p[0] | p[1] << 8; }
 static uint32_t r32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
@@ -25,6 +29,7 @@ typedef struct {
     int nn;
     int16_t px[MAXNODE], py[MAXNODE], qx[MAXNODE], qy[MAXNODE];
     uint8_t xs[MAXNODE * 2], ys[MAXNODE * 2], fl[MAXNODE];
+    int maxp, maxc, x0, y0, x1, y1;       /* of all letters so far */
 } Work;
 
 static void fill(Work *w, int x0, int x1, int y0, int y1) {
@@ -62,7 +67,7 @@ static int next_run(const uint32_t *a, const uint32_t *b, int from, int *end) {
     return i;
 }
 
-/* bm: w x h greys 0..15. Writes the glyph (empty = 0 bytes); left/base place it. Returns its size or -1. */
+/* bm: w x h greys 0..15. Writes the glyph (empty = 0 bytes); left/base place it. Returns its size, -1 = cannot be traced, -2 = no room. */
 static long glyph(Work *w, const uint8_t *bm, int pw, int ph, int left, int base, uint8_t *out, size_t cap, int *xmin) {
     int W = pw * S, H = ph * S, e, any = 0;
     memset(w->row, 0, sizeof w->row);
@@ -117,6 +122,7 @@ static long glyph(Work *w, const uint8_t *bm, int pw, int ph, int left, int base
         if (nc >= MAXNODE / 4) return -1;
         ends[nc++] = (uint16_t)(np - 1);
     }
+    if (!nc) return 0;
     int x0 = w->px[0], x1 = x0, y0 = w->py[0], y1 = y0, nf = 0, nx = 0, ny = 0, lx = 0, ly = 0, last = -1, rep = 0;
     for (int i = 0; i < np; i++) {
         int x = w->px[i], y = w->py[i], f = 1, d = x - lx;
@@ -139,7 +145,13 @@ static long glyph(Work *w, const uint8_t *bm, int pw, int ph, int left, int base
         last = f;
     }
     size_t need = 10 + 2u * nc + 2 + nf + nx + ny;
-    if (need > cap) return -1;
+    if (need > cap) return -2;
+    if (np > w->maxp) w->maxp = np;
+    if (nc > w->maxc) w->maxc = nc;
+    if (x0 < w->x0) w->x0 = x0;
+    if (y0 < w->y0) w->y0 = y0;
+    if (x1 > w->x1) w->x1 = x1;
+    if (y1 > w->y1) w->y1 = y1;
     p16(out, nc), p16(out + 2, x0 & 0xFFFF), p16(out + 4, y0 & 0xFFFF), p16(out + 6, x1 & 0xFFFF), p16(out + 8, y1 & 0xFFFF);
     uint8_t *q = out + 10;
     for (int i = 0; i < nc; i++) p16(q, ends[i]), q += 2;
@@ -220,48 +232,108 @@ static const uint8_t HHEA[36] = {0, 1, 0, 0, 1, 0x73, 0xFF, 0xB3, 0, 0x0B, 1, 0x
 static const uint8_t MAXP[32] = {0, 1, 0, 0, 0, 0, 3, 0x4E, 0, 0x31, 0, 0, 0, 0, 0, 2};
 static const uint8_t OS2[96] = {[1] = 3, 1, 88, 1, 144, [7] = 5, [9] = 4, [42] = 128, [44] = 2, 239, 17, 215, 252, 251, [53] = 16, [58] = 63, 63, 63, 63, [65] = 32, 255, 230, 1, 115, 255, 179, [74] = 1, 115, [77] = 77, [93] = 32};
 
-uint8_t *webfont_make(const uint8_t *d, size_t n, const uint8_t *base, size_t nbase, size_t *size, void (*step)(int, int)) {
+/* ---- the pictures of the system font. Formats: RGBA8 RGB8 RGBA5551 RGB565 RGBA4 LA8 HILO8 L8 A8 LA4 L4 A4; the original has A4 (11) */
+static const uint8_t BPP[12] = {32, 24, 16, 16, 16, 16, 16, 8, 8, 8, 4, 4};
+typedef struct {
+    const uint8_t *sheets;
+    int cw, ch, base, ncol, per, cells, sw, fmt;
+    uint32_t ssize;
+    int num, den; /* letters are made smaller by den / num, 0 = not */
+} Pic;
+
+static int pixel(const Pic *f, int cell, int x, int y) { /* 0..15 */
+    int q = cell % f->per, X = q % f->ncol * (f->cw + 1) + 1 + x, Y = q / f->ncol * (f->ch + 1) + 1 + y;
+    uint32_t i = ((Y >> 3) * (f->sw >> 3) + (X >> 3)) * 64 + ((X & 1) | (X >> 1 & 1) << 2 | (X >> 2 & 1) << 4 | (Y & 1) << 1 | (Y >> 1 & 1) << 3 | (Y >> 2 & 1) << 5);
+    if ((i + 1) * BPP[f->fmt] > f->ssize * 8) return 0;
+    const uint8_t *p = f->sheets + cell / f->per * f->ssize;
+    if (f->fmt >= 10) return i & 1 ? p[i >> 1] >> 4 : p[i >> 1] & 15;
+    p += i * (BPP[f->fmt] / 8);
+    if (f->fmt == 9 || f->fmt == 4) return p[0] & 15; /* LA4 RGBA4: alpha is below */
+    if (f->fmt == 2) return p[0] & 1 ? 15 : 0;
+    if (f->fmt == 3) return p[1] >> 4;                /* RGB565: red */
+    return p[0] >> 4;                                 /* alpha is first, or there is only one value */
+}
+
+static int floordiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+static int smaller(const Pic *f, int v) { return f->num ? floordiv(v * f->den * 2 + f->num, f->num * 2) : v; }
+
+/* the letter in a picture of *w x *h, *base rows above the baseline */
+static void picture(const Pic *f, int cell, uint8_t *bm, int *w, int *h, int *base) {
+    *w = f->cw, *h = f->ch, *base = f->base;
+    if (!f->num) {
+        for (int y = 0; y < f->ch; y++) for (int x = 0; x < f->cw; x++) bm[y * f->cw + x] = (uint8_t)pixel(f, cell, x, y);
+        return;
+    }
+    *base = (f->base * f->den + f->num - 1) / f->num, *w = (f->cw * f->den + f->num - 1) / f->num;
+    *h = *base + ((f->ch - f->base) * f->den + f->num - 1) / f->num;
+    for (int y = 0; y < *h; y++) for (int x = 0; x < *w; x++) {
+        int sum = 0; /* 4 x 4 samples */
+        for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) {
+            int sx = (x * 8 + 2 * i + 1) * f->num / (f->den * 8), sy = floordiv(((y - *base) * 8 + 2 * j + 1) * f->num, f->den * 8) + f->base;
+            if (sx < f->cw && sy >= 0 && sy < f->ch) sum += pixel(f, cell, sx, sy);
+        }
+        bm[y * *w + x] = (uint8_t)((sum + 8) / 16);
+    }
+}
+
+/* less: 1 = no Chinese characters, 2 = of the Hangul only the 2350 usual syllables, too */
+static int left_out(unsigned c, int less) {
+    if (c >= 0xD800 && c < 0xE000) return 1;
+    if (less && ((c >= 0x3400 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF))) return 1;
+    return less > 1 && c >= 0xAC00 && c <= 0xD7A3 && !(KS1001[(c - 0xAC00) >> 3] >> ((c - 0xAC00) & 7) & 1);
+}
+
+/* *full = it did not fit */
+static uint8_t *make(const uint8_t *d, size_t n, const uint8_t *base, size_t nbase, size_t *size, void (*step)(int, int), int original, int less, int *full) {
     static const char TAG[10][5] = {"head", "hhea", "maxp", "OS/2", "hmtx", "cmap", "loca", "glyf", "name", "post"}; /* order in the file */
     static const uint8_t DIR[10] = {3, 5, 7, 0, 1, 4, 6, 2, 8, 9};                                                  /* order in the list */
+    static const uint8_t NONAME[6] = {0, 0, 0, 0, 0, 6};
+    *full = 0;
     if (n < 0x80 || n > 0x1000000 || memcmp(d, "CFNT\xFF\xFE", 6) || memcmp(d + 0x14, "FINF", 4)) return NULL;
-    uint32_t t = r32(d + 0x24), cap = 2600000, guard = 0;
+    uint32_t t = r32(d + 0x24), cap = LIMIT, guard = 0;
     if (t < 8 || t > n - 0x18 || memcmp(d + t - 8, "TGLP", 4)) return NULL;
-    const uint8_t *g = d + t, *name = NULL;
-    uint32_t nname = 0;
-    int cw = g[0], ch = g[1], bl = (int8_t)g[2], ncol = r16(g + 12), nrow = r16(g + 14), sw = r16(g + 16), per = ncol * nrow, ns = r16(g + 8);
-    uint32_t ss = r32(g + 4), off = r32(g + 20);
-    if (r16(g + 10) != 11 || cw > MAXPX || ch > MAXPX || !per || ns * per > MAXGLYPH || off > n || (uint64_t)ss * ns > n - off || ncol * (cw + 1) >= sw + 1 ||
-        (uint32_t)(nrow * (ch + 1) + 8) * sw / 2 > ss + 8 * (uint32_t)sw) return NULL;
-    if (nbase < 12) return NULL;
-    for (unsigned i = 0, k = base[4] << 8 | base[5]; i < k && 12 + 16 * (i + 1) <= nbase; i++) {
+    const uint8_t *g = d + t, *name = NONAME;
+    uint32_t nname = sizeof NONAME, off = r32(g + 20);
+    Pic f = {NULL, g[0], g[1], original ? (int8_t)g[2] : g[2], r16(g + 12), r16(g + 12) * r16(g + 14), 0, r16(g + 16), r16(g + 10), r32(g + 4), 0, 0};
+    int ns = r16(g + 8), nrow = r16(g + 14), sh = r16(g + 18);
+    if (f.fmt > 11 || !f.cw || !f.ch || !f.per || ns * (uint64_t)f.per > 0xFFFF || f.sw > 1024 || sh > 1024 || (f.sw & 7) || off > n || (uint64_t)f.ssize * ns > n - off ||
+        f.ncol * (f.cw + 1) > f.sw || nrow * (f.ch + 1) > sh + 8 || (uint32_t)f.sw * sh * BPP[f.fmt] / 8 > f.ssize || f.base > 2 * f.ch) return NULL;
+    f.cells = ns * f.per, f.sheets = d + off;
+    if (!original && (f.cw > 28 || f.ch > 32)) { /* the pages have room for lines of 30 pixels */
+        int wide = f.cw * 30 > f.ch * 24;
+        f.num = wide ? f.cw : f.ch, f.den = wide ? 24 : 30;
+    } else if (f.cw > MAXPX || f.ch > MAXPX) return NULL;
+    for (unsigned i = 0, k = nbase < 12 ? 0 : base[4] << 8 | base[5]; i < k && 12 + 16 * (i + 1) <= nbase; i++) {
         const uint8_t *e = base + 12 + 16 * i;
-        if (!memcmp(e, "name", 4) && b32(e + 8) <= nbase && b32(e + 12) <= nbase - b32(e + 8) && b32(e + 12) < 4096) name = base + b32(e + 8), nname = b32(e + 12);
+        if (!memcmp(e, "name", 4) && b32(e + 8) <= nbase && b32(e + 12) <= nbase - b32(e + 8) && b32(e + 12) < 4096 && b32(e + 12) >= 6) name = base + b32(e + 8), nname = b32(e + 12);
     }
     Work *w = calloc(1, sizeof *w);
-    uint16_t *gid = calloc(0x10000, 2), *map = malloc(0x10000 * 2), *seen = calloc(MAXGLYPH, 2);
-    uint8_t *wid = calloc(MAXGLYPH, 4), *out = calloc(1, cap), *body = malloc(cap), *met = malloc(4 * (MAXGLYPH + 1)), *loca = malloc(4 * (MAXGLYPH + 2)), bm[MAXPX * MAXPX], *ret = NULL;
+    uint16_t *gid = calloc(0x10000, 2), *map = malloc(0x10000 * 2), *seen = calloc(f.cells, 2);
+    uint8_t *wid = calloc(f.cells, 4), *out = calloc(1, cap), *body = malloc(cap), *met = malloc(4 * (MAXGLYPH + 1)), *loca = malloc(4 * (MAXGLYPH + 2)), bm[(MAXPX + 1) * (MAXPX + 1)], *ret = NULL;
     uint16_t *names = malloc(2 * MAXGLYPH + 2);
-    if (!name || !w || !gid || !map || !seen || !wid || !out || !body || !met || !loca || !names) goto end;
+    if (!w || !gid || !map || !seen || !wid || !out || !body || !met || !loca || !names) goto end;
     memset(map, 0xFF, 0x20000);
+    /* tables that are cut off: what could be read so far is used. Not of the original font: that one is whole */
     for (uint32_t o = r32(d + 0x28); o; o = r32(d + o + 4)) {
-        if (o > n - 8 || ++guard > 4096) goto end;
+        if (o > n - 8 || ++guard > 4096) { if (original) goto end; break; }
         unsigned s = r16(d + o), e = r16(d + o + 2);
-        if (e < s || 3u * (e - s + 1) > n - o - 8) goto end;
-        for (unsigned i = s; i <= e && i < MAXGLYPH; i++) memcpy(wid + 4 * i, d + o + 8 + 3 * (i - s), 3), wid[4 * i + 3] = 1;
+        if (e < s || 3u * (e - s + 1) > n - o - 8) { if (original) goto end; break; }
+        for (unsigned i = s; i <= e && i < (unsigned)f.cells; i++) memcpy(wid + 4 * i, d + o + 8 + 3 * (i - s), 3), wid[4 * i + 3] = 1;
+    }
+    for (int i = 0; !original && i < f.cells; i++) {
+        uint8_t *p = wid + 4 * i;
+        if (!p[3]) memcpy(p, d + 0x20, 3), p[3] = 1; /* the width for letters without one */
+        for (int j = 0; f.num && j < 3; j++) p[j] = (uint8_t)smaller(&f, j ? p[j] : (int8_t)p[j]);
     }
     for (uint32_t o = r32(d + 0x2C); o; o = r32(d + o + 8)) {
-        if (o > n - 16 || ++guard > 8192) goto end;
+        if (o > n - 16 || ++guard > 8192) { if (original) goto end; break; }
         unsigned s = r16(d + o), e = r16(d + o + 2), k = r16(d + o + 4), m = r16(d + o + 12);
         size_t room = n - o - 12;
-        if (k < 2 && e < s) goto end;
+        if ((k < 2 && e < s) || (k == 1 && 2u * (e - s + 1) > room) || (k > 1 && 4u * m + 2 > room)) { if (original) goto end; break; }
         if (k == 0) for (unsigned c = s; c <= e; c++) map[c] = (uint16_t)(m + c - s);
         else if (k == 1) {
-            if (2u * (e - s + 1) > room) goto end;
             for (unsigned c = s; c <= e; c++) if (r16(d + o + 12 + 2 * (c - s)) != 0xFFFF) map[c] = (uint16_t)r16(d + o + 12 + 2 * (c - s));
-        } else {
-            if (4u * m + 2 > room) goto end;
-            for (unsigned i = 0; i < m; i++) map[r16(d + o + 14 + 4 * i)] = (uint16_t)r16(d + o + 16 + 4 * i);
-        }
+        } else for (unsigned i = 0; i < m; i++) map[r16(d + o + 14 + 4 * i)] = (uint16_t)r16(d + o + 16 + 4 * i);
     }
     int ng = 1, total = 0, done = 0, x0;
     uint32_t nb = 0;
@@ -269,21 +341,17 @@ uint8_t *webfont_make(const uint8_t *d, size_t n, const uint8_t *base, size_t nb
     for (unsigned c = 0x20; c < 0xFFFE; c++) total += map[c] != 0xFFFF;
     for (unsigned c = 0x20; c < 0xFFFE; c++) {
         unsigned k = map[c];
-        if (k == 0xFFFF || (c >= 0xD800 && c < 0xE000)) continue;
+        if (k == 0xFFFF) continue;
         if (step && !(done++ & 31)) step(done, total);
-        if (k >= (unsigned)(ns * per)) goto end;
+        if (left_out(c, less)) continue;
+        if (k >= (unsigned)f.cells) { if (original) goto end; continue; }
         if (!wid[4 * k + 3]) continue;
         if (!seen[k]) {
-            const uint8_t *sheet = d + off + k / per * ss;
-            int q = (int)k % per, X = q % ncol * (cw + 1) + 1, Y = q / ncol * (ch + 1) + 1;
-            for (int y = 0; y < ch; y++) for (int x = 0; x < cw; x++) {
-                int a = X + x, b = Y + y;
-                uint32_t i = ((b >> 3) * (sw >> 3) + (a >> 3)) * 64 + ((a & 1) | (a >> 1 & 1) << 2 | (a >> 2 & 1) << 4 | (b & 1) << 1 | (b >> 1 & 1) << 3 | (b >> 2 & 1) << 5);
-                if (i / 2 >= ss) goto end;
-                bm[y * cw + x] = i & 1 ? sheet[i >> 1] >> 4 : sheet[i >> 1] & 15;
-            }
-            long z = glyph(w, bm, cw, ch, (int8_t)wid[4 * k], bl, body + nb, cap - nb, &x0);
-            if (z < 0 || ng >= MAXGLYPH) goto end;
+            int pw, ph, up;
+            picture(&f, (int)k, bm, &pw, &ph, &up);
+            long z = ng >= MAXGLYPH ? -2 : glyph(w, bm, pw, ph, (int8_t)wid[4 * k], up, body + nb, cap - nb, &x0);
+            if (z == -2) { *full = 1; goto end; }
+            if (z < 0) { if (original) goto end; continue; } /* a font without this letter is better than none */
             nb += (uint32_t)z;
             p16(met + 4 * ng, wid[4 * k + 2] * S), p16(met + 4 * ng + 2, (unsigned)x0 & 0xFFFF);
             names[ng] = (uint16_t)k;
@@ -293,17 +361,33 @@ uint8_t *webfont_make(const uint8_t *d, size_t n, const uint8_t *base, size_t nb
         gid[c] = seen[k];
     }
     if (!gid[0xA0]) gid[0xA0] = gid[0x20];
+    if (ng < 2) goto end;
     int nm = ng; /* equal widths at the end are stored once */
     while (nm > 1 && !memcmp(met + 4 * (nm - 2), met + 4 * (ng - 1), 2)) nm--;
     uint32_t at = 12 + 160, start[10], len[10];
+    *full = 1; /* what stops it from here on is the size */
     for (int i = 0; i < 10; i++) {
         uint32_t room = cap - at;
         uint8_t *p = out + at;
         start[i] = at, len[i] = 0;
 #define PUT(src, size) do { if ((size) > room) goto end; memcpy(p, src, size); len[i] = (size); } while (0)
         if (i == 0) PUT(HEAD, 54);
+        if (i == 0 && !original) for (int k = 0; k < 4; k++) { /* the box around all letters, not smaller than the usual one */
+            int v = k == 0 ? w->x0 : k == 1 ? w->y0 : k == 2 ? w->x1 : w->y1, u = (int16_t)(p[36 + 2 * k] << 8 | p[37 + 2 * k]);
+            if (k < 2 ? v < u : v > u) p16(p + 36 + 2 * k, (unsigned)v & 0xFFFF);
+        }
         if (i == 1) { PUT(HHEA, 36); p16(p + 34, nm); }
+        if (i == 1 && !original) {
+            int wide = 24 * S;
+            for (int k = 0; k < ng; k++) if ((met[4 * k] << 8 | met[4 * k + 1]) > wide) wide = met[4 * k] << 8 | met[4 * k + 1];
+            p16(p + 10, wide);
+            if (w->x1 > 24 * S) p16(p + 16, w->x1);
+        }
         if (i == 2) { PUT(MAXP, 32); p16(p + 4, ng); }
+        if (i == 2 && !original) {
+            if (w->maxp > (p[6] << 8 | p[7])) p16(p + 6, w->maxp);
+            if (w->maxc > (p[8] << 8 | p[9])) p16(p + 8, w->maxc);
+        }
         if (i == 3) {
             PUT(OS2, 96);
         }
@@ -347,8 +431,15 @@ uint8_t *webfont_make(const uint8_t *d, size_t n, const uint8_t *base, size_t nb
     }
     p32(out + start[0] + 8, 0xB1B0AFBAu - sum(out, at));
     *size = at;
-    ret = out, out = NULL;
+    ret = out, out = NULL, *full = 0;
 end:
     free(w), free(gid), free(map), free(seen), free(wid), free(out), free(body), free(met), free(loca), free(names);
     return ret;
+}
+
+uint8_t *webfont_make(const uint8_t *cfnt, size_t n, const uint8_t *base, size_t nbase, size_t *size, void (*step)(int, int), int original) {
+    int full = 1;
+    uint8_t *f = NULL;
+    for (int less = 0; !f && full && less < (original ? 1 : 3); less++) f = make(cfnt, n, base, nbase, size, step, original, less, &full);
+    return f;
 }
