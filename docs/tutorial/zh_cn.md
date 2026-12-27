@@ -35,7 +35,7 @@
 
 ## 3. 复制应用并设置 Luma3DS
 
-1. 关闭主机，把 SD 卡插入电脑。从 Releases 页面下载 `3ds-kor-feature-unlock-v1.1.zip` 并解压，然后把 `3ds` 和 `gm9` 两个文件夹复制到 SD 卡根目录。
+1. 关闭主机，把 SD 卡插入电脑。从 Releases 页面下载 `3ds-kor-feature-unlock-v1.4.zip` 并解压，然后把 `3ds` 和 `gm9` 两个文件夹复制到 SD 卡根目录。
 2. 把 SD 卡放回主机，**按住 SELECT** 开机。
 3. 在 Luma3DS 菜单中开启 **Enable game patching** 和 **Enable loading external FIRMs and modules**，然后按 START 保存。
 
@@ -58,7 +58,7 @@
 
 如果跳过了第 1 步（获取系统应用），之后又要开启 NNID 和 Miiverse，应用会在那时安装这些系统应用，并要求你再运行一次脚本。系统更新后，也请再运行一次脚本。
 
-应用和脚本只能在韩版固件上运行。如果使用 EmuNAND，请在运行脚本前先在 EmuNAND 中启动一次应用，这样脚本就会从 EmuNAND 复制文件。美版主机设置不会被安装。应用只是为了使用它的横幅，把它作为文件保存到 SD 卡，复制完成后就会删除这个文件。
+应用和脚本只能在韩版固件上运行。如果使用 EmuNAND，请在运行脚本前先在 EmuNAND 中启动一次应用，这样脚本就会从 EmuNAND 复制文件。从其他地区改为韩版的主机应该也可以使用。SysNAND 和 EmuNAND 共用同一个 `luma` 文件夹。要使用 NNID 和 Miiverse，请把 SysNAND 也保持在最新系统版本：版本较旧时，SysNAND 可能会因为这些补丁而无法启动。美版主机设置不会被安装。应用只是为了使用它的横幅，把它作为文件保存到 SD 卡，复制完成后就会删除这个文件。
 
 ## 5. 开启主题和徽章
 

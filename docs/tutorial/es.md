@@ -35,7 +35,7 @@ Si se te olvida, la aplicación detecta los otros archivos y te avisa. Si contin
 
 ## 3. Copia la aplicación y configura Luma3DS
 
-1. Apaga la consola e inserta la tarjeta SD en el PC. Descarga `3ds-kor-feature-unlock-v1.1.zip` de la página Releases, descomprímelo y copia las carpetas `3ds` y `gm9` a la raíz de la tarjeta SD.
+1. Apaga la consola e inserta la tarjeta SD en el PC. Descarga `3ds-kor-feature-unlock-v1.4.zip` de la página Releases, descomprímelo y copia las carpetas `3ds` y `gm9` a la raíz de la tarjeta SD.
 2. Vuelve a insertar la tarjeta SD en la consola. **Mantén pulsado SELECT** mientras la enciendes.
 3. En el menú de Luma3DS, activa **Enable game patching** y **Enable loading external FIRMs and modules** y pulsa START para guardar.
 
@@ -58,7 +58,7 @@ El script solo lee la memoria de la consola. Guarda unos 7 MB de copias en `3ds/
 
 Si te has saltado la descarga de las aplicaciones del sistema y activas NNID y Miiverse más adelante, la aplicación las instalará en ese momento y te pedirá que ejecutes el script otra vez. Si actualizas el sistema, vuelve a ejecutar el script. 
 
-La aplicación y el script solo funcionan con el firmware coreano. Si usas una EmuNAND, abre la aplicación allí una vez antes de ejecutar el script; así el script copiará los archivos desde la EmuNAND. La Configuración de la consola de EE. UU. no se instala: la aplicación solo la guarda como archivo en la tarjeta SD para usar su banner y borra ese archivo después de la copia.
+La aplicación y el script solo funcionan con el firmware coreano. Si usas una EmuNAND, abre la aplicación allí una vez antes de ejecutar el script; así el script copiará los archivos desde la EmuNAND. Una consola cambiada a la región coreana también debería funcionar. La SysNAND y la EmuNAND comparten la carpeta `luma`. Para NNID y Miiverse, mantén también la SysNAND en la última versión del sistema: una más antigua podría no arrancar con estos parches. La Configuración de la consola de EE. UU. no se instala: la aplicación solo la guarda como archivo en la tarjeta SD para usar su banner y borra ese archivo después de la copia.
 
 ## 5. Temas e insignias
 

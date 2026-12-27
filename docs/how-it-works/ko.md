@@ -151,9 +151,9 @@ Miiverse와 NNID 설정의 일부는 웹 화면이고, 그 브라우저는 트�
 
 실제 본체는 앱이 자기 파일만 읽게 합니다. 앱이 HOME 메뉴의 RomFS를 읽으려고 하면 오류 `D9004676`이 나옵니다. (에뮬레이터는 이것을 검사하지 않습니다.) [GodMode9](https://github.com/d0k3/GodMode9)는 시스템보다 먼저 실행되어 모든 파일을 읽을 수 있습니다.
 
-그래서 `gm9/kor-feature-unlock.gm9` 스크립트가 약 7 MB를 `3ds/kor-feature-unlock/source/`에 복사합니다. NAND는 읽기만 하고, 쓰는 곳은 그 폴더뿐입니다. 복사하기 전에 지역이 한국인지, 한국판 HOME 메뉴가 있는지 확인합니다.
+그래서 `gm9/kor-feature-unlock.gm9` 스크립트가 약 7 MB를 `3ds/kor-feature-unlock/source/`에 복사합니다. NAND는 읽기만 하고, 쓰는 곳은 그 폴더뿐입니다. 복사하기 전에 한국판 HOME 메뉴가 있는지 확인합니다.
 
-본체에는 SysNAND와 EmuNAND, 두 시스템이 있을 수 있습니다. 앱은 EmuNAND에서 실행되면 작은 표시 파일(`emunand`)을 남깁니다. 스크립트는 이 파일을 보고 같은 시스템에서 읽습니다.
+본체에는 SysNAND와 EmuNAND, 두 시스템이 있을 수 있습니다. 앱은 EmuNAND에서 실행되면 작은 표시 파일(`emunand`)을 남깁니다. 스크립트는 이 파일을 보고 같은 시스템에서 읽습니다. 그곳에 한국판 HOME 메뉴가 없으면 다른 쪽 시스템과 나머지 EmuNAND도 찾아봅니다. `SecureInfo_A`의 지역은 보지 않습니다. 한국판으로 바꾼 본체에는 여기에 예전 지역이 그대로 남아 있고, Luma3DS는 대신 `SecureInfo_C`를 읽게 하기 때문입니다.
 
 ## 앱이 스스로 고치는 것
 

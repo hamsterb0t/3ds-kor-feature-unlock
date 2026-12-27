@@ -35,7 +35,7 @@ Si vous oubliez, l'application détecte les autres fichiers et vous prévient. S
 
 ## 3. Copier l'application et régler Luma3DS
 
-1. Éteignez la console et insérez la carte SD dans votre PC. Téléchargez `3ds-kor-feature-unlock-v1.1.zip` depuis la page Releases, décompressez-le et copiez les dossiers `3ds` et `gm9` à la racine de la carte SD.
+1. Éteignez la console et insérez la carte SD dans votre PC. Téléchargez `3ds-kor-feature-unlock-v1.4.zip` depuis la page Releases, décompressez-le et copiez les dossiers `3ds` et `gm9` à la racine de la carte SD.
 2. Remettez la carte SD dans la console. **Maintenez SELECT** enfoncé en allumant la console.
 3. Dans le menu Luma3DS, activez **Enable game patching** et **Enable loading external FIRMs and modules**, puis appuyez sur START pour enregistrer.
 
@@ -58,7 +58,7 @@ Le script ne fait que lire la mémoire de la console. Il écrit environ 7 Mo de 
 
 Si vous sautez l'étape des applications système et activez NNID et Miiverse plus tard, l'application les installera à ce moment-là. Elle vous demandera alors de relancer le script une fois. Relancez aussi le script après chaque mise à jour du système. 
 
-L'application et le script ne fonctionnent qu'avec le firmware coréen. Si vous utilisez une EmuNAND, lancez l'application une fois sur l'EmuNAND avant le script. Le script copiera alors les fichiers depuis l'EmuNAND. Les Paramètres de la console de la version américaine ne sont pas installés. L'application les enregistre seulement sous forme de fichier sur la carte SD, pour leur bannière, et supprime ce fichier une fois la copie terminée.
+L'application et le script ne fonctionnent qu'avec le firmware coréen. Si vous utilisez une EmuNAND, lancez l'application une fois sur l'EmuNAND avant le script. Le script copiera alors les fichiers depuis l'EmuNAND. Une console passée en région coréenne devrait fonctionner aussi. La SysNAND et l'EmuNAND partagent le dossier `luma`. Pour NNID et Miiverse, gardez aussi la SysNAND à la dernière version du système : une version plus ancienne pourrait ne pas démarrer avec ces patchs. Les Paramètres de la console de la version américaine ne sont pas installés. L'application les enregistre seulement sous forme de fichier sur la carte SD, pour leur bannière, et supprime ce fichier une fois la copie terminée.
 
 ## 5. Thèmes et badges
 

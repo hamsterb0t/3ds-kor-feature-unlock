@@ -251,8 +251,10 @@ int main(void) {
     u8 lang = CFG_LANGUAGE_KO;
     CFGU_GetSystemLanguage(&lang);
     int bad = kit_start();
-    if (on_emunand()) fclose(fopen(EMU_MARK, "w"));
-    else remove(EMU_MARK);
+    int emu = on_emunand();
+    FILE *f = emu ? fopen(EMU_MARK, "w") : NULL;
+    if (f) fputc('0' + emu, f), fclose(f);
+    else if (!emu) remove(EMU_MARK);
     status_get(&st);
     if (st.korean) script_fix();
     g_lang = lang != CFG_LANGUAGE_KO || !st.korean; /* other consoles have no Korean letters */

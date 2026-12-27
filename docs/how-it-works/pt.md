@@ -151,9 +151,9 @@ A aplicação lê o original da tua consola, verifica o seu SHA-256, segue os pa
 
 Uma consola real só deixa uma aplicação ler os seus próprios ficheiros. Se uma aplicação pedir o RomFS do Menu HOME, a resposta é o erro `D9004676`. (Os emuladores não verificam isto.) O [GodMode9](https://github.com/d0k3/GodMode9) é executado antes de o sistema arrancar e pode ler tudo.
 
-Por isso, o script `gm9/kor-feature-unlock.gm9` copia cerca de 7 MB para `3ds/kor-feature-unlock/source/`. Só lê a NAND e só escreve nessa pasta. Antes disso, verifica se a região é a Coreia e se o Menu HOME coreano está lá.
+Por isso, o script `gm9/kor-feature-unlock.gm9` copia cerca de 7 MB para `3ds/kor-feature-unlock/source/`. Só lê a NAND e só escreve nessa pasta. Antes disso, verifica se o Menu HOME coreano está lá.
 
-Uma consola pode ter dois sistemas, SysNAND e EmuNAND. A aplicação deixa um pequeno ficheiro (`emunand`) se foi iniciada numa EmuNAND. O script procura-o e lê a partir do mesmo sistema.
+Uma consola pode ter dois sistemas, SysNAND e EmuNAND. A aplicação deixa um pequeno ficheiro (`emunand`) se foi iniciada numa EmuNAND. O script procura-o e lê a partir do mesmo sistema. Se o Menu HOME coreano não estiver lá, procura no outro sistema e nas outras EmuNAND. Não olha para a região em `SecureInfo_A`: uma consola mudada para a região coreana mantém aí a antiga, e o Luma3DS faz o sistema ler `SecureInfo_C`.
 
 ## 8. Ordem do trabalho
 

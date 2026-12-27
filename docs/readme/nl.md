@@ -38,7 +38,7 @@ Gemaakt op een echte Koreaanse 3DS. De ID en de bijnaam zijn afgedekt:
 
 ## Installatie in het kort
 
-1. Je hebt een **Koreaans** systeem nodig met de Koreaanse firmware 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 of nieuwer en [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 of nieuwer. (SysNAND of een EmuNAND van Luma3DS: de app en het GodMode9-script gebruiken de NAND waarop de app het laatst is gestart, en stoppen bij elke andere firmware.)
+1. Je hebt een **Koreaans** systeem nodig met de Koreaanse firmware 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 of nieuwer en [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 of nieuwer. (SysNAND of een EmuNAND van Luma3DS: de app en het GodMode9-script gebruiken de NAND waarop de app het laatst is gestart, en stoppen bij elke andere firmware. Een systeem dat naar de Koreaanse regio is omgezet, zou ook moeten werken.)
 2. Verwijder andere mods voor het HOME-menu (zie hierboven).
 3. Download de zip bij **Releases** en kopieer `3ds` en `gm9` naar de hoofdmap van de SD-kaart.
 4. Houd SELECT ingedrukt terwijl je het systeem aanzet, zet **Enable game patching** en **Enable loading external FIRMs and modules** aan en druk op START.
@@ -67,7 +67,7 @@ De teksten van de app zijn na deze tests herzien. De nieuwe teksten zijn alleen 
 
 **Verder is er niets op een echt systeem getest.** Dat geldt ook voor:
 
-- een EmuNAND, en het stoppen bij firmware die niet Koreaans is. Hiervoor is alleen het GodMode9-script uitgevoerd, in een simulatie op een pc
+- een EmuNAND, een systeem dat naar de Koreaanse regio is omgezet, en het stoppen bij firmware die niet Koreaans is. Hiervoor is alleen het GodMode9-script uitgevoerd, in een simulatie op een pc
 - New 3DS- en 2DS-modellen en andere versies van het systeem of van Luma3DS
 - vanuit een spel een bericht op Miiverse plaatsen
 

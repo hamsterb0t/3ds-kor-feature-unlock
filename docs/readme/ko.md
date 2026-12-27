@@ -38,7 +38,7 @@
 
 ## 간단한 설치 방법
 
-1. 한국판 펌웨어 11.16.0-42K를 쓰는 **한국판** 본체에 [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 이상과 [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 이상이 있어야 합니다. (SysNAND 또는 Luma3DS의 EmuNAND. 앱과 GodMode9 스크립트는 앱을 마지막으로 실행한 쪽의 NAND를 쓰고, 다른 펌웨어에서는 멈춥니다.)
+1. 한국판 펌웨어 11.16.0-42K를 쓰는 **한국판** 본체에 [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 이상과 [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 이상이 있어야 합니다. (SysNAND 또는 Luma3DS의 EmuNAND. 앱과 GodMode9 스크립트는 앱을 마지막으로 실행한 쪽의 NAND를 쓰고, 다른 펌웨어에서는 멈춥니다. 다른 지역판에서 한국판으로 바꾼 본체에서도 될 것으로 보입니다.)
 2. 다른 HOME 메뉴 개조를 제거합니다(위의 안내 참고).
 3. **Releases**에서 zip을 받아 `3ds`와 `gm9` 폴더를 SD 카드의 맨 위(루트)에 복사합니다.
 4. SELECT를 누른 채 전원을 켜고, **Enable game patching**과 **Enable loading external FIRMs and modules**를 켠 뒤 START를 누릅니다.
@@ -67,7 +67,7 @@ HOME 메뉴가 켜지지 않으면 SELECT를 누른 채 전원을 켜고, **Enab
 
 **그 밖의 환경은 실제 본체에서 시험하지 않았습니다.** 예를 들면 다음과 같습니다.
 
-- EmuNAND, 그리고 한국판이 아닌 펌웨어에서 멈추는 기능. 이 두 가지는 PC에서 GodMode9 스크립트만 모의 실행해 보았습니다
+- EmuNAND, 다른 지역판에서 한국판으로 바꾼 본체, 그리고 한국판이 아닌 펌웨어에서 멈추는 기능. 이 세 가지는 PC에서 GodMode9 스크립트만 모의 실행해 보았습니다
 - New 3DS와 2DS 기종, 다른 버전의 시스템이나 Luma3DS
 - 게임 안에서 Miiverse에 글 올리기
 

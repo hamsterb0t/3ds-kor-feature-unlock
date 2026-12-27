@@ -38,7 +38,7 @@
 
 ## 安裝概要
 
-1. 需要一台使用韓版韌體 11.16.0-42K 的**韓版**主機，並裝有 [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 以上版本，以及 [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 以上版本。（SysNAND 或 Luma3DS 的 EmuNAND 皆可：應用程式和 GodMode9 腳本會使用上次啟動應用程式時所在的 NAND，在其他韌體上會停止執行。）
+1. 需要一台使用韓版韌體 11.16.0-42K 的**韓版**主機，並裝有 [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 以上版本，以及 [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 以上版本。（SysNAND 或 Luma3DS 的 EmuNAND 皆可：應用程式和 GodMode9 腳本會使用上次啟動應用程式時所在的 NAND，在其他韌體上會停止執行。從其他地區改為韓版的主機應該也可以使用。）
 2. 移除其他 HOME 選單改造（見上文）。
 3. 從 **Releases** 下載 zip，把 `3ds` 和 `gm9` 複製到 SD 卡的根目錄。
 4. 按住 SELECT 開機，開啟 **Enable game patching** 和 **Enable loading external FIRMs and modules**，然後按 START。
@@ -67,7 +67,7 @@
 
 **其他環境都沒有在實機上測試過。** 其中包括：
 
-- EmuNAND，以及在非韓版韌體上停止執行的功能。這兩項只在電腦上模擬執行過 GodMode9 腳本
+- EmuNAND、從其他地區改為韓版的主機，以及在非韓版韌體上停止執行的功能。這三項只在電腦上模擬執行過 GodMode9 腳本
 - New 3DS 和 2DS 機型，以及其他版本的系統或 Luma3DS
 - 在遊戲中向 Miiverse 發文
 

@@ -35,7 +35,7 @@ If you forget, the app finds the other mod's files and warns you. If you continu
 
 ## 3. Copy the app and set up Luma3DS
 
-1. Download `3ds-kor-feature-unlock-v1.1.zip` from the Releases page and unzip it. Turn the console off, put the SD Card into your PC and copy the folders `3ds` and `gm9` to the root of the SD Card.
+1. Download `3ds-kor-feature-unlock-v1.4.zip` from the Releases page and unzip it. Turn the console off, put the SD Card into your PC and copy the folders `3ds` and `gm9` to the root of the SD Card.
 2. Put the SD Card back. **Hold SELECT** while you turn the console on.
 3. In the Luma3DS menu, turn on **Enable game patching** and **Enable loading external FIRMs and modules**, then press START to save.
 
@@ -58,7 +58,7 @@ The script only reads the console's memory. It writes about 7 MB of copies to `3
 
 If you skip the system apps now and turn on NNID and Miiverse later, the app installs the system apps at that point and asks you to run the script once more. Run the script again after a system update. 
 
-The app and the script work on the Korean firmware only. If you use an EmuNAND, start the app there once before you run the script. The script then copies from the EmuNAND. The US System Settings are not installed. The app only saves them as a file on the SD Card, for their banner, and deletes that file after the copy.
+The app and the script work on the Korean firmware only. If you use an EmuNAND, start the app there once before you run the script. The script then copies from the EmuNAND. A console that was changed to the Korean region should work too. The SysNAND and the EmuNAND share the `luma` folder. For NNID and Miiverse, keep the SysNAND on the latest system version as well: an older one may not start with these patches. The US System Settings are not installed. The app only saves them as a file on the SD Card, for their banner, and deletes that file after the copy.
 
 ## 5. Themes and badges
 

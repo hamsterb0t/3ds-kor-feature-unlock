@@ -5,7 +5,7 @@
 
 Why: a real console does not let an app read the RomFS of another program, such as the HOME Menu
 (FS refuses it with D9004676; emulators do not check this). GodMode9 can read it. The script only reads
-the console's memory (the NAND the app was last started on, 1: SysNAND or 4: EmuNAND) and writes only to
+the console's memory (1: SysNAND or 4: EmuNAND, see find_nand) and writes only to
 0:/3ds/kor-feature-unlock/source/<TID>/<path>, where the app looks first. The app checks the SHA-256 of
 every file, so a wrong or old copy is never used.
 
@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "gm9" / "kor-feature-unlock.gm9"
 APP = "0:/3ds/kor-feature-unlock"
 DST = APP + "/source"
+HOME = 0x000400300000A902   # the Korean HOME Menu
+EMUNANDS = 4                # Luma3DS starts up to four
 SAFE = re.compile(r"[A-Za-z0-9_./-]+")  # no spaces or quotes: one argument each, as GodMode9 splits them
 
 
@@ -57,6 +59,36 @@ def in_image(path: str) -> str:
     return path if path.startswith("exefs/") else "romfs/" + path
 
 
+def find_nand() -> list[str]:
+    """Sets NAND to the drive with a Korean HOME Menu: first the NAND the app was last started on, then the others.
+    The region in SecureInfo_A is not looked at: a console that was changed to the Korean region keeps its old one there
+    (GodMode9 writes the new one to SecureInfo_C, and Luma3DS lets the system read that)."""
+    def look(drive: str) -> list[str]:
+        return [f"if exist {drive}/title/{HOME >> 32:08x}/{HOME & 0xFFFFFFFF:08x}/content", f'\tset NAND "{drive}"', "\tgoto Found", "end"]
+    L = [
+        "# The NAND to copy from: the one with a Korean HOME Menu. First the one the app was last started on: when Luma3DS started",
+        "# the console from an EmuNAND, the app leaves a file with the number of that EmuNAND (1 to 4). Then the others.",
+        'set NAND ""',
+        'set EMU ""',
+        f"if exist {APP}/emunand",
+        f"\tfget -o -s {APP}/emunand@0:1 EMU",
+        "else",
+        *["\t" + x for x in look("1:")],
+        "end",
+    ]
+    for n in range(2, EMUNANDS + 1):    # nextemu: 4: becomes the next EmuNAND, after the last one the first again
+        L += [f'if chk "$[EMU]" "{ord(str(n)):02X}"', *["\tnextemu"] * (n - 1), "end"]
+    for n in range(EMUNANDS):
+        L += [*(["nextemu"] if n else []), *look("4:")]
+    L += [
+        *look("1:"),
+        'echo "The Korean HOME Menu was not found\\nin the SysNAND or an EmuNAND.\\nThis script works on the Korean\\nfirmware only.\\n \\nNothing was changed."',
+        "goto Stop",
+        "@Found",
+    ]
+    return L
+
+
 def script(files: list[tuple[int, str]]) -> str:
     by_tid: dict[int, list[str]] = {}
     for tid, path in files:
@@ -77,31 +109,7 @@ def script(files: list[tuple[int, str]]) -> str:
         'set SUCCESSMSG ""',
         f'set OUT "{DST}"',
         "",
-        "# the NAND the app runs on: it leaves this file when Luma3DS started the console from the EmuNAND",
-        'set NAND "1:"',
-        f"if exist {APP}/emunand",
-        '\tset NAND "4:"',
-        "end",
-        "",
-        "# the Korean firmware only: region 5 (KOR) in SecureInfo and the Korean HOME Menu",
-        'set KREG ""',
-        "if exist $[NAND]/rw/sys/SecureInfo_A",
-        "\tfget $[NAND]/rw/sys/SecureInfo_A@100:1 KREG",
-        "elif exist $[NAND]/rw/sys/SecureInfo_B",
-        "\tfget $[NAND]/rw/sys/SecureInfo_B@100:1 KREG",
-        "end",
-        'if chk "$[KREG]" ""',
-        '\techo "The region could not be read\\nfrom $[NAND] (1: SysNAND, 4: EmuNAND).\\nStart 3DS KOR Feature Unlock once,\\nthen run this script again.\\n \\nNothing was changed."',
-        "\tgoto Stop",
-        "end",
-        'if not chk "$[KREG]" "05"',
-        '\techo "This is not a Korean firmware.\\nThis script works on the Korean\\nfirmware only.\\n \\nNothing was changed."',
-        "\tgoto Stop",
-        "end",
-        "if not exist $[NAND]/title/00040030/00008a02/content",
-        '\techo "The Korean HOME Menu is not there.\\nThis script works on the Korean\\nfirmware only.\\n \\nNothing was changed."',
-        "\tgoto Stop",
-        "end",
+        *find_nand(),
         "",
         f"allow -a {DST.rsplit('/', 1)[0]}",
         "# old copies go, except what came from a file the app saved: that file is gone by now",

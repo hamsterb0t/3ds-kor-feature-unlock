@@ -8,31 +8,56 @@ set ERRORMSG "Copying failed.\nNothing in the console was changed.\n \nTake a ph
 set SUCCESSMSG ""
 set OUT "0:/3ds/kor-feature-unlock/source"
 
-# the NAND the app runs on: it leaves this file when Luma3DS started the console from the EmuNAND
-set NAND "1:"
+# The NAND to copy from: the one with a Korean HOME Menu. First the one the app was last started on: when Luma3DS started
+# the console from an EmuNAND, the app leaves a file with the number of that EmuNAND (1 to 4). Then the others.
+set NAND ""
+set EMU ""
 if exist 0:/3ds/kor-feature-unlock/emunand
+	fget -o -s 0:/3ds/kor-feature-unlock/emunand@0:1 EMU
+else
+	if exist 1:/title/00040030/0000a902/content
+		set NAND "1:"
+		goto Found
+	end
+end
+if chk "$[EMU]" "32"
+	nextemu
+end
+if chk "$[EMU]" "33"
+	nextemu
+	nextemu
+end
+if chk "$[EMU]" "34"
+	nextemu
+	nextemu
+	nextemu
+end
+if exist 4:/title/00040030/0000a902/content
 	set NAND "4:"
+	goto Found
 end
-
-# the Korean firmware only: region 5 (KOR) in SecureInfo and the Korean HOME Menu
-set KREG ""
-if exist $[NAND]/rw/sys/SecureInfo_A
-	fget $[NAND]/rw/sys/SecureInfo_A@100:1 KREG
-elif exist $[NAND]/rw/sys/SecureInfo_B
-	fget $[NAND]/rw/sys/SecureInfo_B@100:1 KREG
+nextemu
+if exist 4:/title/00040030/0000a902/content
+	set NAND "4:"
+	goto Found
 end
-if chk "$[KREG]" ""
-	echo "The region could not be read\nfrom $[NAND] (1: SysNAND, 4: EmuNAND).\nStart 3DS KOR Feature Unlock once,\nthen run this script again.\n \nNothing was changed."
-	goto Stop
+nextemu
+if exist 4:/title/00040030/0000a902/content
+	set NAND "4:"
+	goto Found
 end
-if not chk "$[KREG]" "05"
-	echo "This is not a Korean firmware.\nThis script works on the Korean\nfirmware only.\n \nNothing was changed."
-	goto Stop
+nextemu
+if exist 4:/title/00040030/0000a902/content
+	set NAND "4:"
+	goto Found
 end
-if not exist $[NAND]/title/00040030/00008a02/content
-	echo "The Korean HOME Menu is not there.\nThis script works on the Korean\nfirmware only.\n \nNothing was changed."
-	goto Stop
+if exist 1:/title/00040030/0000a902/content
+	set NAND "1:"
+	goto Found
 end
+echo "The Korean HOME Menu was not found\nin the SysNAND or an EmuNAND.\nThis script works on the Korean\nfirmware only.\n \nNothing was changed."
+goto Stop
+@Found
 
 allow -a 0:/3ds/kor-feature-unlock
 # old copies go, except what came from a file the app saved: that file is gone by now

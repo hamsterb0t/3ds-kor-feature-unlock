@@ -38,7 +38,7 @@
 
 ## インストールの流れ
 
-1. 韓国版ファームウェア11.16.0-42Kの**韓国版**本体と、[Luma3DS](https://github.com/LumaTeam/Luma3DS) 13以降、[GodMode9](https://github.com/d0k3/GodMode9) 2.1.1以降が必要です。(SysNANDとLuma3DSのEmuNANDのどちらでもかまいません。アプリとGodMode9のスクリプトは、アプリを最後に起動したほうのNANDを使い、ほかのファームウェアでは停止します。)
+1. 韓国版ファームウェア11.16.0-42Kの**韓国版**本体と、[Luma3DS](https://github.com/LumaTeam/Luma3DS) 13以降、[GodMode9](https://github.com/d0k3/GodMode9) 2.1.1以降が必要です。(SysNANDとLuma3DSのEmuNANDのどちらでもかまいません。アプリとGodMode9のスクリプトは、アプリを最後に起動したほうのNANDを使い、ほかのファームウェアでは停止します。ほかの地域から韓国版に変更した本体でも動作する見込みです。)
 2. ほかのHOMEメニュー改造を取りのぞきます(上の注意をご覧ください)。
 3. **Releases** からzipをダウンロードし、`3ds` と `gm9` をSDカードのルート(いちばん上)にコピーします。
 4. SELECTを押しながら電源を入れ、**Enable game patching** と **Enable loading external FIRMs and modules** をオンにしてSTARTを押します。
@@ -67,7 +67,7 @@ HOMEメニューが起動しないときは、SELECTを押しながら電源を�
 
 **これ以外の環境は実機でテストしていません。** たとえば次のものです。
 
-- EmuNANDと、韓国版ではないファームウェアで停止する動作。この2つは、GodMode9のスクリプトだけをPC上のシミュレーションで動かしました
+- EmuNAND、ほかの地域から韓国版に変更した本体、韓国版ではないファームウェアで停止する動作。この3つは、GodMode9のスクリプトだけをPC上のシミュレーションで動かしました
 - New 3DSと2DSの各機種、ほかの本体バージョンやLuma3DSのバージョン
 - ゲームの中からのMiiverseへの投稿
 

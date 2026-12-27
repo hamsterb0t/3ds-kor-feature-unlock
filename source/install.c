@@ -57,9 +57,9 @@ int title_there(u64 tid) {
 
 int on_emunand(void) {
     s64 out = 0;
-    /* Luma3DS: bootConfig, bit 0 = the NAND it started (what System Settings shows as Sys or Emu).
+    /* Luma3DS: bootConfig, bit 0 = the NAND it started (what System Settings shows as Sys or Emu), bits 1 and 2 = which EmuNAND.
      * Not 0x203: that one only says that Luma3DS itself came from the SD Card. */
-    return R_SUCCEEDED(svcGetSystemInfo(&out, 0x10000, 5)) && out & 1;
+    return R_SUCCEEDED(svcGetSystemInfo(&out, 0x10000, 5)) && out & 1 ? 1 + (int)(out >> 1 & 3) : 0;
 }
 
 int title_version(u64 tid) {

@@ -220,7 +220,7 @@ static int home_features(void) {
  * Titles that only hold data need none (the app reads them itself); titles that are not installed yet do not count. */
 static int copies_ready(void) {
     char p[320];
-    if (exists(SRC "emunand") != on_emunand()) return 0; /* copied from the other NAND */
+    if (exists(SRC "emunand") != !!on_emunand()) return 0; /* copied from the other NAND */
     u64 seen[48];
     int n = 0;
     for (int i = 0; i < K.nsrc; i++) {

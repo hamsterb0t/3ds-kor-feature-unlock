@@ -38,7 +38,7 @@ Capturas feitas numa 3DS coreana real. O ID e a alcunha estão tapados:
 
 ## Instalação em resumo
 
-1. Precisas de uma consola **coreana** com o firmware coreano 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 ou mais recente e [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 ou mais recente. (SysNAND ou uma EmuNAND do Luma3DS: a aplicação e o script do GodMode9 usam a NAND em que a aplicação foi iniciada pela última vez e param em qualquer outro firmware.)
+1. Precisas de uma consola **coreana** com o firmware coreano 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 ou mais recente e [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 ou mais recente. (SysNAND ou uma EmuNAND do Luma3DS: a aplicação e o script do GodMode9 usam a NAND em que a aplicação foi iniciada pela última vez e param em qualquer outro firmware. Uma consola mudada para a região coreana também deverá funcionar.)
 2. Remove outros mods do Menu HOME (vê acima).
 3. Transfere o zip em **Releases** e copia `3ds` e `gm9` para a raiz do cartão SD.
 4. Liga a consola mantendo SELECT premido, ativa **Enable game patching** e **Enable loading external FIRMs and modules** e prime START.
@@ -67,7 +67,7 @@ Os textos da aplicação foram revistos depois destes testes. Os novos textos s�
 
 **Mais nada foi testado numa consola real.** Isto inclui:
 
-- uma EmuNAND e a interrupção quando o firmware não é coreano. Para estes dois casos só foi executado o script do GodMode9, numa simulação num PC
+- uma EmuNAND, uma consola mudada para a região coreana e a interrupção quando o firmware não é coreano. Para estes três casos só foi executado o script do GodMode9, numa simulação num PC
 - os modelos New 3DS e 2DS e outras versões do sistema ou do Luma3DS
 - publicar no Miiverse a partir de um jogo
 

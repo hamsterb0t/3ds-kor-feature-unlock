@@ -151,9 +151,9 @@ Miiverse 和 NNID 設定有一部分是網頁，它們的瀏覽器只能讀取 T
 
 在實機上，應用程式只能讀取自己的檔案。如果應用程式要求讀取 HOME 選單的 RomFS，得到的回應是錯誤 `D9004676`。（模擬器不做這項檢查。）[GodMode9](https://github.com/d0k3/GodMode9) 在系統啟動之前執行，可以讀取所有內容。
 
-因此腳本 `gm9/kor-feature-unlock.gm9` 會把約 7 MB 的檔案複製到 `3ds/kor-feature-unlock/source/`。它對 NAND 只會讀取，也只會寫入這一個資料夾。複製之前，它會檢查地區是否為韓國，以及韓版 HOME 選單是否存在。
+因此腳本 `gm9/kor-feature-unlock.gm9` 會把約 7 MB 的檔案複製到 `3ds/kor-feature-unlock/source/`。它對 NAND 只會讀取，也只會寫入這一個資料夾。複製之前，它會檢查韓版 HOME 選單是否存在。
 
-一台主機可以有兩個系統：SysNAND 和 EmuNAND。如果應用程式是在 EmuNAND 上啟動的，它會留下一個小檔案（`emunand`）。腳本會尋找這個檔案，並從同一個系統讀取。
+一台主機可以有兩個系統：SysNAND 和 EmuNAND。如果應用程式是在 EmuNAND 上啟動的，它會留下一個小檔案（`emunand`）。腳本會尋找這個檔案，並從同一個系統讀取。如果那裡沒有韓版 HOME 選單，腳本會繼續尋找另一個系統和其他 EmuNAND。它不看 `SecureInfo_A` 中的地區：改為韓版的主機在那裡仍保留原來的地區，Luma3DS 會讓系統改讀 `SecureInfo_C`。
 
 ## 8. 工作順序
 

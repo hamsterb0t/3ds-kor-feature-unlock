@@ -38,7 +38,7 @@ Aufgenommen auf einem echten koreanischen 3DS. ID und Nickname sind verdeckt:
 
 ## Installation in Kürze
 
-1. Du brauchst ein **koreanisches** System mit der koreanischen Firmware 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 oder neuer und [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 oder neuer. (SysNAND oder eine EmuNAND von Luma3DS: App und GodMode9-Skript benutzen die NAND, auf der die App zuletzt gestartet wurde, und brechen bei jeder anderen Firmware ab.)
+1. Du brauchst ein **koreanisches** System mit der koreanischen Firmware 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 oder neuer und [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 oder neuer. (SysNAND oder eine EmuNAND von Luma3DS: App und GodMode9-Skript benutzen die NAND, auf der die App zuletzt gestartet wurde, und brechen bei jeder anderen Firmware ab. Eine Konsole, die auf die koreanische Region umgestellt wurde, sollte auch funktionieren.)
 2. Entferne andere HOME-Menü-Mods (siehe oben).
 3. Lade die Zip-Datei unter **Releases** herunter und kopiere `3ds` und `gm9` ins Hauptverzeichnis der SD Card.
 4. Halte beim Einschalten SELECT gedrückt, aktiviere **Enable game patching** und **Enable loading external FIRMs and modules** und drücke START.
@@ -67,7 +67,7 @@ Die Texte der App wurden nach diesen Tests überarbeitet. Die neuen Texte wurden
 
 **Alles andere wurde nicht auf einem echten System getestet.** Dazu gehören:
 
-- eine EmuNAND und der Abbruch bei einer nicht koreanischen Firmware. Dafür lief nur das GodMode9-Skript in einer Simulation am PC
+- eine EmuNAND, eine auf die koreanische Region umgestellte Konsole und der Abbruch bei einer nicht koreanischen Firmware. Dafür lief nur das GodMode9-Skript in einer Simulation am PC
 - New 3DS- und 2DS-Modelle sowie andere Versionen des Systems oder von Luma3DS
 - Miiverse-Beiträge aus einem Spiel heraus
 

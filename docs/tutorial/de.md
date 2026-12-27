@@ -35,7 +35,7 @@ Falls du es vergisst, bemerkt die App die fremden Dateien und warnt dich. Machst
 
 ## 3. App kopieren und Luma3DS einstellen
 
-1. Schalte das System aus und stecke die SD Card in den PC. Lade `3ds-kor-feature-unlock-v1.1.zip` von der Releases-Seite herunter, entpacke es und kopiere die Ordner `3ds` und `gm9` in das Hauptverzeichnis der SD Card.
+1. Schalte das System aus und stecke die SD Card in den PC. Lade `3ds-kor-feature-unlock-v1.4.zip` von der Releases-Seite herunter, entpacke es und kopiere die Ordner `3ds` und `gm9` in das Hauptverzeichnis der SD Card.
 2. Setze die SD Card wieder ein. **Halte SELECT gedrückt**, während du das System einschaltest.
 3. Aktiviere im Luma3DS-Menü **Enable game patching** und **Enable loading external FIRMs and modules** und drücke START zum Speichern.
 
@@ -58,7 +58,7 @@ Das Skript liest den Systemspeicher nur aus. Es schreibt etwa 7 MB Kopien nach `
 
 Wenn du die System-Apps überspringst und NNID und Miiverse erst später einschaltest, installiert die App sie zu diesem Zeitpunkt und bittet dich, das Skript noch einmal auszuführen. Nach einem Systemupdate musst du das Skript ebenfalls noch einmal ausführen. 
 
-App und Skript funktionieren nur mit der koreanischen Firmware. Wenn du eine EmuNAND benutzt, starte die App vor dem Skript einmal in der EmuNAND. Dann kopiert das Skript aus der EmuNAND. Die US-Systemeinstellungen werden nicht installiert. Die App speichert sie nur wegen ihres Banners als Datei auf der SD Card und löscht diese Datei nach dem Kopieren.
+App und Skript funktionieren nur mit der koreanischen Firmware. Wenn du eine EmuNAND benutzt, starte die App vor dem Skript einmal in der EmuNAND. Dann kopiert das Skript aus der EmuNAND. Eine Konsole, die auf die koreanische Region umgestellt wurde, sollte auch funktionieren. SysNAND und EmuNAND benutzen denselben Ordner `luma`. Halte für NNID und Miiverse auch die SysNAND auf der neuesten Systemversion: Eine ältere startet mit diesen Patches möglicherweise nicht. Die US-Systemeinstellungen werden nicht installiert. Die App speichert sie nur wegen ihres Banners als Datei auf der SD Card und löscht diese Datei nach dem Kopieren.
 
 ## 5. Designs und Marken
 

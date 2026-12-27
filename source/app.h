@@ -14,7 +14,7 @@
 #define KR_FONT_TID 0x0004009B00014202ULL
 #define KR_FONT_CIA APP_DIR "/0004009B00014202.cia"
 #define KR_FONT_COPY SRC "stock/cbf_ko-Hang-KR.bcfnt.lz"
-#define EMU_MARK APP_DIR "/emunand" /* there while the app runs on an EmuNAND: the GodMode9 script then copies from it */
+#define EMU_MARK APP_DIR "/emunand" /* there while the app runs on an EmuNAND, with its number (1 to 4) in it: the GodMode9 script then copies from that one */
 #define MARK "kor-feature-unlock.txt" /* in every title folder that is ours */
 
 /* ---- text.c: Korean and English */

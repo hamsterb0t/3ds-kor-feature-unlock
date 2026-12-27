@@ -35,7 +35,7 @@ Se te esqueceres, a aplicação deteta os outros ficheiros e avisa-te. Se contin
 
 ## 3. Copia a aplicação e configura o Luma3DS
 
-1. Desliga a consola e põe o cartão SD no PC. Transfere `3ds-kor-feature-unlock-v1.1.zip` da página Releases, extrai-o e copia as pastas `3ds` e `gm9` para a raiz do cartão SD.
+1. Desliga a consola e põe o cartão SD no PC. Transfere `3ds-kor-feature-unlock-v1.4.zip` da página Releases, extrai-o e copia as pastas `3ds` e `gm9` para a raiz do cartão SD.
 2. Volta a pôr o cartão SD na consola. **Mantém SELECT premido** enquanto ligas a consola.
 3. No menu do Luma3DS, ativa **Enable game patching** e **Enable loading external FIRMs and modules** e prime START para guardar.
 
@@ -58,7 +58,7 @@ O script só lê a memória da consola. Escreve cerca de 7 MB de cópias em `3ds
 
 Se saltares o passo das aplicações do sistema e ativares o NNID e o Miiverse mais tarde, a aplicação instala-as nessa altura. Depois, pede-te que executes o script mais uma vez. Volta também a executar o script depois de uma atualização do sistema. 
 
-A aplicação e o script só funcionam no firmware coreano. Se usares uma EmuNAND, abre a aplicação nela uma vez antes de executar o script: assim, o script copia a partir da EmuNAND. As Definições da Consola dos EUA não são instaladas. A aplicação só as guarda como ficheiro no cartão SD, por causa do banner, e apaga esse ficheiro depois da cópia.
+A aplicação e o script só funcionam no firmware coreano. Se usares uma EmuNAND, abre a aplicação nela uma vez antes de executar o script: assim, o script copia a partir da EmuNAND. Uma consola mudada para a região coreana também deverá funcionar. A SysNAND e a EmuNAND partilham a pasta `luma`. Para NNID e Miiverse, mantém também a SysNAND na versão mais recente do sistema: uma mais antiga pode não arrancar com estes patches. As Definições da Consola dos EUA não são instaladas. A aplicação só as guarda como ficheiro no cartão SD, por causa do banner, e apaga esse ficheiro depois da cópia.
 
 ## 5. Temas e crachás
 

@@ -38,7 +38,7 @@ Schermate di un vero 3DS coreano. L'ID e il nickname sono coperti:
 
 ## Installazione in breve
 
-1. Serve una console **coreana** con il firmware coreano 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 o successivo e [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 o successivo. (SysNAND o una EmuNAND di Luma3DS: l'app e lo script di GodMode9 usano la NAND su cui l'app è stata avviata l'ultima volta e si fermano con qualsiasi altro firmware.)
+1. Serve una console **coreana** con il firmware coreano 11.16.0-42K, [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 o successivo e [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 o successivo. (SysNAND o una EmuNAND di Luma3DS: l'app e lo script di GodMode9 usano la NAND su cui l'app è stata avviata l'ultima volta e si fermano con qualsiasi altro firmware. Dovrebbe funzionare anche una console passata alla regione coreana.)
 2. Rimuovi le altre mod del menu HOME (vedi sopra).
 3. Scarica lo zip da **Releases** e copia `3ds` e `gm9` nella cartella principale della scheda SD.
 4. Accendi la console tenendo premuto SELECT, attiva **Enable game patching** e **Enable loading external FIRMs and modules** e premi START.
@@ -67,7 +67,7 @@ I testi dell'app sono stati rivisti dopo queste prove. I nuovi testi sono stati 
 
 **Nient'altro è stato provato su una console vera.** In particolare:
 
-- una EmuNAND e l'arresto con un firmware non coreano. Per questi due casi è stato eseguito solo lo script di GodMode9, in una simulazione su PC
+- una EmuNAND, una console passata alla regione coreana e l'arresto con un firmware non coreano. Per questi tre casi è stato eseguito solo lo script di GodMode9, in una simulazione su PC
 - i modelli New 3DS e 2DS e altre versioni del sistema o di Luma3DS
 - la pubblicazione su Miiverse dall'interno di un gioco
 

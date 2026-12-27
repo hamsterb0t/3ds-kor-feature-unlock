@@ -38,7 +38,7 @@ Captured on a real Korean 3DS. The ID and the nickname are covered:
 
 ## Install in short
 
-1. You need a **Korean** console on the Korean firmware 11.16.0-42K (SysNAND or an EmuNAND of Luma3DS: the app and the GodMode9 script use the NAND the app was last started on, and stop on any other firmware) with [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 or newer and [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 or newer.
+1. You need a **Korean** console on the Korean firmware 11.16.0-42K (SysNAND or an EmuNAND of Luma3DS: the app and the GodMode9 script use the NAND the app was last started on, and stop on any other firmware. A console that was changed to the Korean region should work too) with [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 or newer and [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 or newer.
 2. Remove other HOME Menu mods (see above).
 3. Download the zip from **Releases** and copy `3ds` and `gm9` to the root of the SD Card.
 4. Hold SELECT while turning the console on, switch on **Enable game patching** and **Enable loading external FIRMs and modules** and press START.
@@ -67,7 +67,7 @@ The wording on the app's screens was revised after these tests. The new wording 
 
 **Nothing else has been tested on a real console.** That includes:
 
-- an EmuNAND, and the stop on a firmware that is not Korean. Only the GodMode9 script was run for these, in a simulation on a PC
+- an EmuNAND, a console that was changed to the Korean region, and the stop on a firmware that is not Korean. Only the GodMode9 script was run for these, in a simulation on a PC
 - New 3DS and 2DS models, and other versions of the system or of Luma3DS
 - posting to Miiverse from inside a game
 

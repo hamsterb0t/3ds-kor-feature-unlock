@@ -35,7 +35,7 @@ Se te ne dimentichi, l'app trova gli altri file e ti avvisa. Se continui, li spo
 
 ## 3. Copia l'app e imposta Luma3DS
 
-1. Spegni la console e inserisci la scheda SD nel PC. Scarica `3ds-kor-feature-unlock-v1.1.zip` dalla pagina Releases, estrailo e copia le cartelle `3ds` e `gm9` nella cartella principale (root) della scheda SD.
+1. Spegni la console e inserisci la scheda SD nel PC. Scarica `3ds-kor-feature-unlock-v1.4.zip` dalla pagina Releases, estrailo e copia le cartelle `3ds` e `gm9` nella cartella principale (root) della scheda SD.
 2. Rimetti la scheda SD nella console. **Tieni premuto SELECT** mentre la accendi.
 3. Nel menu di Luma3DS attiva **Enable game patching** e **Enable loading external FIRMs and modules**, poi premi START per salvare.
 
@@ -58,7 +58,7 @@ Lo script si limita a leggere la memoria della console. Scrive sulla scheda SD c
 
 Se salti il download delle app di sistema e attivi NNID e Miiverse più tardi, l'app le installa in quel momento e ti chiede di eseguire di nuovo lo script. Esegui di nuovo lo script anche dopo ogni aggiornamento di sistema. 
 
-L'app e lo script funzionano solo con il firmware coreano. Se usi una EmuNAND, prima di eseguire lo script avvia una volta l'app nella EmuNAND: così lo script copierà i file dalla EmuNAND. La versione americana delle Impostazioni della console non viene installata: l'app la salva solo come file sulla scheda SD per usarne il banner, e cancella il file al termine della copia.
+L'app e lo script funzionano solo con il firmware coreano. Se usi una EmuNAND, prima di eseguire lo script avvia una volta l'app nella EmuNAND: così lo script copierà i file dalla EmuNAND. Dovrebbe funzionare anche una console passata alla regione coreana. SysNAND ed EmuNAND usano la stessa cartella `luma`. Per NNID e Miiverse tieni anche la SysNAND all'ultima versione di sistema: una più vecchia potrebbe non avviarsi con queste patch. La versione americana delle Impostazioni della console non viene installata: l'app la salva solo come file sulla scheda SD per usarne il banner, e cancella il file al termine della copia.
 
 ## 5. Temi e stemmi
 

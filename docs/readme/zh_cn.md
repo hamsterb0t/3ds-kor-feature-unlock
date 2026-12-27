@@ -38,7 +38,7 @@
 
 ## 安装概要
 
-1. 需要一台使用韩版固件 11.16.0-42K 的**韩版**主机，并装有 [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 或更高版本，以及 [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 或更高版本。（SysNAND 或 Luma3DS 的 EmuNAND 均可：应用和 GodMode9 脚本使用上次启动应用时所在的 NAND，在其他固件上会停止运行。）
+1. 需要一台使用韩版固件 11.16.0-42K 的**韩版**主机，并装有 [Luma3DS](https://github.com/LumaTeam/Luma3DS) 13 或更高版本，以及 [GodMode9](https://github.com/d0k3/GodMode9) 2.1.1 或更高版本。（SysNAND 或 Luma3DS 的 EmuNAND 均可：应用和 GodMode9 脚本使用上次启动应用时所在的 NAND，在其他固件上会停止运行。从其他地区改为韩版的主机应该也可以使用。）
 2. 移除其他 HOME 菜单修改（见上文）。
 3. 从 **Releases** 下载 zip，把 `3ds` 和 `gm9` 复制到 SD 卡根目录。
 4. 按住 SELECT 开机，开启 **Enable game patching** 和 **Enable loading external FIRMs and modules**，然后按 START。
@@ -67,7 +67,7 @@
 
 **其他环境都没有在实机上测试过。** 其中包括：
 
-- EmuNAND，以及在非韩版固件上停止运行的功能。对于这两项，只在电脑上模拟运行过 GodMode9 脚本
+- EmuNAND、从其他地区改为韩版的主机，以及在非韩版固件上停止运行的功能。对于这三项，只在电脑上模拟运行过 GodMode9 脚本
 - New 3DS 和 2DS 机型，以及其他版本的系统或 Luma3DS
 - 在游戏中向 Miiverse 发帖
 

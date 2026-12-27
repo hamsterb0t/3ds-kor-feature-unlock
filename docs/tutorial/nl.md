@@ -35,7 +35,7 @@ Vergeet je dat, dan ziet de app de andere bestanden en waarschuwt hij je. Ga je 
 
 ## 3. Kopieer de app en stel Luma3DS in
 
-1. Zet het systeem uit en plaats de SD-kaart in je pc. Download `3ds-kor-feature-unlock-v1.1.zip` van de pagina Releases, pak het uit en kopieer de mappen `3ds` en `gm9` naar de hoofdmap van de SD-kaart.
+1. Zet het systeem uit en plaats de SD-kaart in je pc. Download `3ds-kor-feature-unlock-v1.4.zip` van de pagina Releases, pak het uit en kopieer de mappen `3ds` en `gm9` naar de hoofdmap van de SD-kaart.
 2. Plaats de SD-kaart weer in het systeem. **Houd SELECT ingedrukt** terwijl je het systeem aanzet.
 3. Zet in het Luma3DS-menu **Enable game patching** en **Enable loading external FIRMs and modules** aan en druk op START om op te slaan.
 
@@ -58,7 +58,7 @@ Het script leest het systeemgeheugen alleen uit. Het schrijft ongeveer 7 MB aan 
 
 Sla je de systeemapps over en zet je NNID en Miiverse later aan, dan installeert de app ze op dat moment en vraagt hij je het script nog een keer uit te voeren. Na een systeemupdate moet je het script opnieuw uitvoeren. 
 
-De app en het script werken alleen op de Koreaanse firmware. Gebruik je een EmuNAND, start de app dan één keer in de EmuNAND vóór het script. Het script kopieert dan uit de EmuNAND. De Amerikaanse Systeeminstellingen worden niet geïnstalleerd. De app slaat ze alleen als bestand op de SD-kaart op, om de banner ervan te gebruiken, en verwijdert dat bestand na het kopiëren.
+De app en het script werken alleen op de Koreaanse firmware. Gebruik je een EmuNAND, start de app dan één keer in de EmuNAND vóór het script. Het script kopieert dan uit de EmuNAND. Een systeem dat naar de Koreaanse regio is omgezet, zou ook moeten werken. SysNAND en EmuNAND gebruiken dezelfde map `luma`. Houd voor NNID en Miiverse ook de SysNAND op de nieuwste systeemversie: een oudere start met deze patches mogelijk niet op. De Amerikaanse Systeeminstellingen worden niet geïnstalleerd. De app slaat ze alleen als bestand op de SD-kaart op, om de banner ervan te gebruiken, en verwijdert dat bestand na het kopiëren.
 
 ## 5. Thema's en badges
 

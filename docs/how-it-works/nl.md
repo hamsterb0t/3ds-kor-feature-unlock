@@ -151,9 +151,9 @@ De app leest het origineel van je systeem, controleert de SHA-256 ervan, voert d
 
 Een echt systeem laat een app alleen zijn eigen bestanden lezen. Vraagt een app om de RomFS van het HOME-menu, dan krijgt die foutcode `D9004676`. (Emulators controleren dit niet.) [GodMode9](https://github.com/d0k3/GodMode9) draait voordat het besturingssysteem start en mag alles lezen.
 
-Daarom kopieert het script `gm9/kor-feature-unlock.gm9` ongeveer 7 MB naar `3ds/kor-feature-unlock/source/`. Het leest de NAND alleen uit en schrijft alleen naar die map. Vooraf controleert het of de regio Korea is en of het Koreaanse HOME-menu aanwezig is.
+Daarom kopieert het script `gm9/kor-feature-unlock.gm9` ongeveer 7 MB naar `3ds/kor-feature-unlock/source/`. Het leest de NAND alleen uit en schrijft alleen naar die map. Vooraf controleert het of het Koreaanse HOME-menu aanwezig is.
 
-Een 3DS kan twee systemen hebben, SysNAND en EmuNAND. Is de app in een EmuNAND gestart, dan laat hij een klein bestand achter (`emunand`). Het script zoekt dat bestand en leest uit hetzelfde systeem.
+Een 3DS kan twee systemen hebben, SysNAND en EmuNAND. Is de app in een EmuNAND gestart, dan laat hij een klein bestand achter (`emunand`). Het script zoekt dat bestand en leest uit hetzelfde systeem. Staat het Koreaanse HOME-menu daar niet, dan zoekt het in het andere systeem en in de overige EmuNANDs. Het kijkt niet naar de regio in `SecureInfo_A`: een naar Korea omgezet systeem houdt daar zijn oude regio, en Luma3DS laat het systeem `SecureInfo_C` lezen.
 
 ## 8. Volgorde van het werk
 
